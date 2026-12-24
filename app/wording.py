@@ -70,7 +70,14 @@ def summary(result: dict) -> dict:
         one = len(problems) == 1
         en.append(f"{len(problems)} {'promise does' if one else 'promises do'} not match your policy.")
         te.append("ఒక హామీ మీ పాలసీతో సరిపోలడం లేదు." if one else f"{len(problems)} హామీలు మీ పాలసీతో సరిపోలడం లేదు.")
+        absent = sum(f["verdict"] == "missing" for f in problems)
+        if absent and not one:
+            # "This promise" makes no sense when only heard, so give a count.
+            en.append(f"We could not find {'one' if absent == 1 else absent} of them in the policy at all.")
+            te.append(f"వాటిలో {'ఒకటి' if absent == 1 else absent} పాలసీలో అసలు కనిపించలేదు.")
         for finding in problems:
+            if finding["verdict"] == "missing" and not one:
+                continue
             line = headline(finding)
             if line["en"] not in en:
                 en.append(line["en"])

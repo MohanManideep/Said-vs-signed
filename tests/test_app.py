@@ -118,6 +118,14 @@ def test_letter_matches_its_evidence(answers):
     assert "As I recall" in retold and "recording" not in retold and "[date you received the policy]" in retold
 
 
+def test_spoken_summary_makes_sense_without_the_screen(answers):
+    result = run(answers)
+    assert "one of them in the policy at all" in wording.summary(result)["en"]
+    assert "this promise" not in wording.summary(result)["en"]
+    result["findings"] = result["findings"][:1]
+    assert wording.summary(result)["en"].startswith("1 promise does not match your policy. We could not find this promise")
+
+
 def test_rupees():
     assert [wording.rupees(n) for n in (5, 1000, 100_000, 12_345_678)] == ["₹5", "₹1,000", "₹1,00,000", "₹1,23,45,678"]
 
