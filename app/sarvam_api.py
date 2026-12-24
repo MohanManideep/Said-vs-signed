@@ -1,0 +1,192 @@
+"""The only module that talks to Sarvam."""
+import base64
+import hashlib
+import io
+import json
+import os
+import re
+import tempfile
+import time
+from pathlib import Path
+
+from pypdf import PdfReader, PdfWriter
+
+PAGES_PER_JOB = 20  # Document AI Parse limit
+DONE = {"completed", "partially_completed", "failed", "rejected"}
+KEYTERMS = ["premium", "policy", "FD", "guaranteed", "maturity", "surrender", "bonus", "life cover", "loan", "lock-in"]
+
+
+class SarvamError(RuntimeError):
+    pass
+
+
+def has_key() -> bool:
+    return bool(os.environ.get("SARVAM_API_KEY"))
+
+
+def _client():
+    from sarvamai import SarvamAI
+
+    return SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"], timeout=180)
+
+
+def _cached(kind: str, key: bytes, make):
+    """Reuse replies while developing. Off unless SVS_CACHE_DIR is set."""
+    folder = os.environ.get("SVS_CACHE_DIR")
+    if not folder:
+        return make()
+    path = Path(folder) / f"{kind}-{hashlib.sha256(key).hexdigest()[:32]}.json"
+    if path.exists():
+        return json.loads(path.read_text("utf-8"))
+    value = make()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False), "utf-8")
+    return value
+
+
+def lines_from_output(output: dict) -> list[dict]:
+    entries = (output.get("diarized_transcript") or {}).get("entries") or []
+    lines = [
+        {
+            "id": f"L{i}",
+            "speaker": str(e.get("speaker_id", "")),
+            "start": e.get("start_time_seconds"),
+            "end": e.get("end_time_seconds"),
+            "text": e["transcript"].strip(),
+        }
+        for i, e in enumerate(entries, 1)
+        if e.get("transcript", "").strip()
+    ]
+    if not lines and output.get("transcript", "").strip():
+        lines = [{"id": "L1", "speaker": "", "start": None, "end": None, "text": output["transcript"].strip()}]
+    return lines
+
+
+def transcribe(audio: bytes, suffix: str, speakers: int) -> list[dict]:
+    def call():
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / f"audio{suffix}"
+            path.write_bytes(audio)
+            job = _client().speech_to_text_job.create_job(
+                model="saaras:v4",
+                mode="codemix",
+                language_code="te-IN",
+                with_diarization=True,
+                num_speakers=speakers,
+                keyterms=KEYTERMS,
+            )
+            job.upload_files([str(path)])
+            job.start()
+            job.wait_until_complete(timeout=900)
+            if not job.get_file_results()["successful"]:
+                raise SarvamError("Sarvam could not transcribe this audio.")
+            out = Path(folder) / "out"
+            out.mkdir()
+            job.download_outputs(str(out))
+            return json.loads(next(out.glob("*.json")).read_text("utf-8"))
+
+    output = _cached("speech", audio + str(speakers).encode(), call)
+    lines = lines_from_output(output)
+    if not lines:
+        raise SarvamError("We could not hear any words in this audio.")
+    return lines
+
+
+def split_pdf(pdf: bytes, size: int = PAGES_PER_JOB) -> list[tuple[int, int, bytes]]:
+    """Return (first page number, page count, pdf bytes) for each part."""
+    pages = PdfReader(io.BytesIO(pdf)).pages
+    parts = []
+    for first in range(0, len(pages), size):
+        writer = PdfWriter()
+        chunk = pages[first : first + size]
+        for page in chunk:
+            writer.add_page(page)
+        buffer = io.BytesIO()
+        writer.write(buffer)
+        parts.append((first + 1, len(chunk), buffer.getvalue()))
+    return parts
+
+
+def pages_from_results(results: list[dict], first: int, count: int) -> list[dict]:
+    """Every expected page appears in the output, so a lost page is never silent."""
+    found = {}
+    for document in results:
+        for page in document.get("pages") or []:
+            blocks = sorted(page.get("blocks") or [], key=lambda b: b.get("reading_order") or 0)
+            texts = [b["text"] for b in blocks if (b.get("text") or "").strip()]
+            found[page["page_num"]] = {"ok": page.get("status") == "completed", "blocks": texts}
+    missing = {"ok": False, "blocks": []}
+    return [{"page": first + i, **found.get(i + 1, missing)} for i in range(count)]
+
+
+def read_policy(pdf: bytes) -> list[dict]:
+    pages = []
+    for first, count, part in split_pdf(pdf):
+
+        def call(part=part):
+            client = _client()
+            job = client.doc_ai.parse(file=[("policy.pdf", part, "application/pdf")], language="en-IN", output_format="json")
+            deadline = time.monotonic() + 900
+            while True:
+                status = client.doc_ai.get_status(job_id=job.job_id).status
+                if status in DONE:
+                    break
+                if time.monotonic() > deadline:
+                    raise SarvamError("Reading the policy took too long.")
+                time.sleep(3)
+            if status in ("failed", "rejected"):
+                return []
+            documents, cursor = [], None
+            while True:
+                options = {"cursor": cursor} if cursor else {}
+                result = client.doc_ai.get_results(job.job_id, format="json", **options)
+                body = json.loads(result.json())
+                documents += body.get("documents") or []
+                cursor = body.get("next_cursor")
+                if not cursor:
+                    return documents
+
+        pages += pages_from_results(_cached("policy", part, call), first, count)
+    if not any(p["ok"] for p in pages):
+        raise SarvamError("Sarvam could not read this policy.")
+    return pages
+
+
+def parse_reply(content: str) -> dict:
+    content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip())
+    return json.loads(content)
+
+
+def ask(name: str, system: str, user: str, schema: dict) -> dict:
+    def call():
+        reply = _client().chat.completions_v2(
+            model="sarvam-105b",
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            temperature=0,
+            reasoning_effort="low",
+            max_tokens=4096,
+            response_format={"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}},
+        )
+        choice = reply.choices[0]
+        if choice.finish_reason == "length":
+            raise SarvamError("The answer was cut short. Try a shorter recording.")
+        try:
+            return parse_reply(choice.message.content or "")
+        except ValueError as error:
+            raise SarvamError("Sarvam's answer could not be read.") from error
+
+    return _cached(name, json.dumps([system, user, schema], ensure_ascii=False).encode(), call)
+
+
+def speak(text: str) -> bytes:
+    def call():
+        reply = _client().text_to_speech.convert(
+            text=text[:2500],
+            language_code="te-IN",
+            model="bulbul:v4-flash",
+            speaker="kavitha_te_conversation",
+            output_audio_codec="mp3",
+        )
+        return "".join(reply.audios)
+
+    return base64.b64decode(_cached("voice", text.encode(), call))
