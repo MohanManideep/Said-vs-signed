@@ -93,7 +93,8 @@ const local = message => (lang === "te" && ERRORS_TE[message]) || message;
 
 const $ = s => document.querySelector(s);
 const view = $("#view"), player = $("#player"), statusBox = $("#status");
-let lang = localStorage.getItem("lang") === "en" ? "en" : "te";
+let lang = "te";
+try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch { /* storage is blocked */ }
 let live = false, screen = start, mode = "file", sound = null, soundUrl = null, stopAt = null, run = 0;
 const t = () => TEXT[lang];
 
@@ -334,6 +335,6 @@ function results() {
   ];
 }
 
-document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("lang", lang); say(""); show(screen, false); }));
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch { /* storage is blocked */ } say(""); show(screen, false); }));
 live = (await call("api/status").catch(() => ({ live: false }))).live;
 show(start, false);
