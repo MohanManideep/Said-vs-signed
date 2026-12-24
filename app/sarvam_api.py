@@ -107,13 +107,19 @@ def split_pdf(pdf: bytes, size: int = PAGES_PER_JOB) -> list[tuple[int, int, byt
     return parts
 
 
+def _box(block: dict) -> list[float] | None:
+    """[left, top, right, bottom], each from 0 to 1 of the page."""
+    box = block.get("bbox_norm")
+    return box if box and len(box) == 4 and all(0 <= n <= 1 for n in box) else None
+
+
 def pages_from_results(results: list[dict], first: int, count: int) -> list[dict]:
     """Every expected page appears in the output, so a lost page is never silent."""
     found = {}
     for document in results:
         for page in document.get("pages") or []:
             blocks = sorted(page.get("blocks") or [], key=lambda b: b.get("reading_order") or 0)
-            texts = [b["text"] for b in blocks if (b.get("text") or "").strip()]
+            texts = [{"text": b["text"], "box": _box(b)} for b in blocks if (b.get("text") or "").strip()]
             found[page["page_num"]] = {"ok": page.get("status") == "completed", "blocks": texts}
     missing = {"ok": False, "blocks": []}
     return [{"page": first + i, **found.get(i + 1, missing)} for i in range(count)]

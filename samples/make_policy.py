@@ -11,6 +11,28 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, 
 
 HERE = Path(__file__).parent
 NOTE = "SAMPLE DOCUMENT. Sample Life Insurance is not a real company. This is not a real policy."
+WIDTH, HEIGHT = A4
+
+
+def as_html(rows):
+    return "<table>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows) + "</table>"
+
+
+def record_place(flowable, block):
+    """Note where a paragraph or table is drawn, as Document AI would report it."""
+    draw = flowable.drawOn
+
+    def draw_on(canvas, x, y, *args, **options):
+        if isinstance(flowable, Table):
+            w, h = flowable._width, flowable._height
+        else:
+            w, h = flowable.width, flowable.height
+        block["box"] = [round(n, 4) for n in (x / WIDTH, 1 - (y + h) / HEIGHT, (x + w) / WIDTH, 1 - y / HEIGHT)]
+        return draw(canvas, x, y, *args, **options)
+
+    flowable.drawOn = draw_on
+
+
 PAGES = [
     ("Your policy at a glance", [
         "Dear Policyholder, thank you for choosing the Sample Secure Savings Plan, a participating life insurance savings policy.",
@@ -46,24 +68,24 @@ PAGES = [
 ]
 
 
-def as_html(rows):
-    return "<table>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows) + "</table>"
-
-
 def main():
     styles = getSampleStyleSheet()
     story, pages = [], []
     for number, (title, items) in enumerate(PAGES, 1):
-        story += [Paragraph(NOTE, styles["Italic"]), Spacer(1, 16), Paragraph(title, styles["Heading1"])]
-        blocks = [NOTE, title]
+        blocks = []
+
+        def add(flowable, text, gap, blocks=blocks):
+            blocks.append({"text": text, "box": None})
+            record_place(flowable, blocks[-1])
+            story.extend([flowable, Spacer(1, gap)])
+
+        add(Paragraph(NOTE, styles["Italic"]), NOTE, 16)
+        add(Paragraph(title, styles["Heading1"]), title, 1)
         for item in items:
             if isinstance(item, list):
-                story.append(Table(item, style=[("GRID", (0, 0), (-1, -1), 0.5, "grey")], hAlign="LEFT"))
-                blocks.append(as_html(item))
+                add(Table(item, style=[("GRID", (0, 0), (-1, -1), 0.5, "grey")], hAlign="LEFT"), as_html(item), 10)
             else:
-                story.append(Paragraph(item, styles["BodyText"]))
-                blocks.append(item)
-            story.append(Spacer(1, 10))
+                add(Paragraph(item, styles["BodyText"]), item, 10)
         if number < len(PAGES):
             story.append(PageBreak())
         pages.append({"page": number, "ok": True, "blocks": blocks})

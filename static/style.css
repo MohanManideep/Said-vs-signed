@@ -70,6 +70,16 @@ textarea { resize: vertical; field-sizing: content; }
 blockquote { margin: 0; font-size: 1.1875rem; overflow-wrap: anywhere; }
 .english { margin: .6rem 0 0; color: var(--soft); }
 .empty { border: 1px dashed var(--soft); border-left-width: 0; }
+.see { margin-top: 1rem; }
+dialog { width: min(52rem, 100% - 1.5rem); max-height: 92dvh; border: 0; border-radius: 8px; padding: 1rem; color: inherit; }
+dialog::backdrop { background: #14302bb3; }
+dialog .where { position: sticky; top: -1rem; z-index: 1; background: var(--paper); padding: .5rem 0; font-size: 1.0625rem; }
+.sheet { position: relative; border: 1px solid var(--line); }
+.sheet canvas { display: block; width: 100%; height: auto; }
+.mark-box { position: absolute; background: #f2b01e59; outline: 3px solid var(--said-line); outline-offset: 3px; }
+.ticks { list-style: none; padding: 0; }
+.ticks label { display: flex; gap: .75rem; align-items: center; margin: 0; min-height: 2.75rem; }
+.ticks input { width: 1.25rem; height: 1.25rem; accent-color: var(--ink); flex: none; }
 .rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 3rem; max-width: 48rem; }
 .rates b { display: block; font-size: 2.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .letter { width: 100%; max-width: 48rem; min-height: 28rem; padding: 1.5rem; font: 1rem/1.6 Tiro, serif; }

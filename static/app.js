@@ -17,7 +17,9 @@ const TEXT = {
     left: n => n === 1 ? "day left to cancel" : "days left to cancel", until: d => `Last day: ${d}. Check this date with the insurer.`,
     late: "The cancel period is over", lateHint: "You can still complain to the insurer in writing.",
     window: n => `days to cancel after you receive the policy`, noWindow: "Check the cancel period", noWindowHint: "We could not find it in this policy. Ask the insurer today.",
-    listen: "Listen in Telugu", findings: "Said and signed, side by side", page: n => `Page ${n}`,
+    listen: "Listen in Telugu", findings: "Said and signed, side by side", page: n => `Page ${n}`, seePage: "Show on the page", close: "Close", noPage: "We could not open this page.",
+    proposal: "Check your details in the proposal form", proposalHint: "Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong.",
+    proposalItems: ["Is the mobile number yours?", "Is the email yours?", "Are your income and job correct?", "Are your age and health answers correct?", "Is the signature yours?", "Is the nominee the person you chose?"],
     recalled: "What you remember", notFound: "We could not find this in the policy.", noClause: "We could not find a clear clause for this.",
     money: "What your money earns", guaranteed: "guaranteed, per year", projected: "a year if bonuses are paid, which is not guaranteed",
     moneyLine: (paid, amount, term) => `You pay ${paid} in total. After ${term} years you get ${amount} guaranteed.`,
@@ -48,7 +50,9 @@ const TEXT = {
     left: n => "రోజుల్లోపు రద్దు చేసుకోవచ్చు", until: d => `చివరి తేదీ: ${d}. ఈ తేదీని కంపెనీతో నిర్ధారించుకోండి.`,
     late: "రద్దు గడువు ముగిసింది", lateHint: "మీరు ఇప్పటికీ కంపెనీకి రాతపూర్వకంగా ఫిర్యాదు చేయవచ్చు.",
     window: n => "రోజుల్లోపు రద్దు చేసుకోవచ్చు, పాలసీ అందిన తేదీ నుంచి", noWindow: "రద్దు గడువు తెలుసుకోండి", noWindowHint: "ఇది ఈ పాలసీలో మాకు కనిపించలేదు. ఈ రోజే కంపెనీని అడగండి.",
-    listen: "తెలుగులో వినండి", findings: "చెప్పింది, సంతకం చేసింది పక్కపక్కన", page: n => `పేజీ ${n}`,
+    listen: "తెలుగులో వినండి", findings: "చెప్పింది, సంతకం చేసింది పక్కపక్కన", page: n => `పేజీ ${n}`, seePage: "పేజీలో చూపించండి", close: "మూసివేయండి", noPage: "ఈ పేజీ తెరవలేకపోయాం.",
+    proposal: "ప్రపోజల్ ఫారంలో మీ వివరాలు చూసుకోండి", proposalHint: "కొందరికి తాము ఇవ్వని వివరాలు కనిపించాయి. మీ పత్రాల్లో వీటిని చూడండి. ఏదైనా తప్పుగా ఉంటే కంపెనీకి రాయండి.",
+    proposalItems: ["మొబైల్ నంబర్ మీదేనా?", "ఈమెయిల్ మీదేనా?", "మీ ఆదాయం, ఉద్యోగం సరిగ్గా ఉన్నాయా?", "మీ వయసు, ఆరోగ్య వివరాలు సరిగ్గా ఉన్నాయా?", "సంతకం మీదేనా?", "నామినీ మీరు ఎంచుకున్న వ్యక్తేనా?"],
     recalled: "మీకు గుర్తున్నది", notFound: "ఈ మాట పాలసీలో మాకు కనిపించలేదు.", noClause: "దీని గురించి స్పష్టమైన నిబంధన కనిపించలేదు.",
     money: "మీ డబ్బుకు వచ్చే రాబడి", guaranteed: "సంవత్సరానికి, గ్యారంటీగా", projected: "సంవత్సరానికి, బోనస్‌లు వస్తే. ఇది గ్యారంటీ కాదు",
     moneyLine: (paid, amount, term) => `మీరు మొత్తం ${paid} కడతారు. ${term} సంవత్సరాల తర్వాత గ్యారంటీగా ${amount} వస్తుంది.`,
@@ -183,20 +187,20 @@ function recorder() {
     sound && !on && h("span", {}, t().recorded));
 }
 
-let read = null, received = null, sample = false;
+let read = null, received = null, sample = false, policyFile = null;
 async function submit(event) {
   event.preventDefault();
   if (mode === "type" ? !draft.typed.trim() : !sound) return fail(t().needSaid);
   if (!draft.pdf) return fail(t().needPdf);
   view.querySelector(".error")?.remove();
-  const body = new FormData();
+  const body = new FormData(), chosen = draft.pdf;
   body.set("policy", draft.pdf);
   body.set("source", mode === "file" ? "recording" : "retelling");
   if (mode === "type") body.set("typed", draft.typed); else body.set("audio", sound);
   await busy(event.submitter || view.querySelector("[type=submit]"), t().reading, async mine => {
     const { job } = await call("api/read", { method: "POST", body });
     const result = await finish(job, mine);
-    if (result) { read = result; received = draft.received || null; sample = false; show(review); }
+    if (result) { read = result; received = draft.received || null; sample = false; policyFile = chosen; show(review); }
   });
 }
 async function trySample(event) {
@@ -238,6 +242,31 @@ function deadline() {
   if (d.days_left < 0) return h("div", { className: "deadline late" }, h("b", {}, t().late), t().lateHint);
   return h("div", { className: "deadline" }, h("b", {}, d.days_left), h("strong", {}, t().left(d.days_left)), h("div", { className: "soft" }, t().until(day(d.last_day))));
 }
+async function showPage(clause) {
+  const canvas = h("canvas", { "aria-label": t().page(clause.page), role: "img" });
+  const sheet = h("div", { className: "sheet" }, canvas);
+  const box = h("dialog", { onclose: () => box.remove(), onclick: e => { if (e.target === box) box.close(); } },
+    h("div", { className: "where" }, h("strong", {}, t().page(clause.page)), h("button", { type: "button", onclick: () => box.close() }, t().close)), sheet);
+  document.body.append(box); box.showModal();
+  let pdf;
+  try {
+    const pdfjs = await import("./pdfjs/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs/pdf.worker.min.mjs", document.baseURI).href;
+    const data = await (sample ? await fetch("api/sample/policy.pdf") : policyFile).arrayBuffer();
+    pdf = await pdfjs.getDocument({ data, wasmUrl: new URL("pdfjs/wasm/", document.baseURI).href, isEvalSupported: false }).promise;
+    const page = await pdf.getPage(clause.page);
+    const wide = sheet.clientWidth * Math.min(devicePixelRatio || 1, 2);
+    const viewport = page.getViewport({ scale: wide / page.getViewport({ scale: 1 }).width });
+    canvas.width = viewport.width; canvas.height = viewport.height;
+    await page.render({ canvas, viewport }).promise;
+    if (clause.box) {
+      const [x1, y1, x2, y2] = clause.box.map(n => n * 100);
+      const mark = h("div", { className: "mark-box", style: `left:${x1}%;top:${y1}%;width:${x2 - x1}%;height:${y2 - y1}%` });
+      sheet.append(mark); mark.scrollIntoView({ block: "center" });
+    }
+  } catch (error) { console.warn(error); sheet.replaceChildren(h("p", { className: "error" }, t().noPage)); }
+  finally { pdf?.destroy?.(); }
+}
 function finding(f) {
   const p = f.promise;
   return h("article", { className: `finding ${f.verdict}` }, h("h3", {}, f.headline[lang]),
@@ -246,7 +275,8 @@ function finding(f) {
         h("div", { className: "where" }, result.source === "recording" ? t().said : t().recalled, playButton(p) || (p.start !== null && h("span", {}, clock(p.start)))),
         h("blockquote", { lang: "te" }, p.quote), lang === "en" && h("p", { className: "english" }, p.english)),
       f.clause
-        ? h("div", { className: "paper" }, h("div", { className: "where" }, t().signed, h("span", {}, t().page(f.clause.page))), h("blockquote", { className: "clause", lang: "en" }, f.clause.quote))
+        ? h("div", { className: "paper" }, h("div", { className: "where" }, t().signed, h("span", {}, t().page(f.clause.page))), h("blockquote", { className: "clause", lang: "en" }, f.clause.quote),
+            h("button", { type: "button", className: "see", onclick: () => showPage(f.clause) }, t().seePage))
         : h("div", { className: "empty" }, h("div", { className: "where" }, t().signed), f.verdict === "missing" ? t().notFound : t().noClause)));
 }
 function returnsBlock() {
@@ -275,6 +305,8 @@ function results() {
     } }, t().listen)),
     result.findings.length > 0 && h("section", {}, h("h2", {}, t().findings), result.findings.map(finding)),
     returnsBlock(),
+    h("section", {}, h("h2", {}, t().proposal), h("p", {}, t().proposalHint),
+      h("ul", { className: "ticks" }, t().proposalItems.map(item => h("li", {}, h("label", {}, h("input", { type: "checkbox" }), item))))),
     bad > 0 && h("section", {}, h("h2", {}, t().letter), h("p", {}, t().letterHint), area),
     h("div", { className: "actions" },
       bad > 0 && h("button", { type: "button", className: "main", async onclick(e) {

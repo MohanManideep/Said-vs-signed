@@ -1,4 +1,5 @@
 import logging
+import os
 import threading
 import time
 import uuid
@@ -7,7 +8,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -50,6 +51,20 @@ def _start(work) -> dict:
     return {"job": job_id}
 
 
+_spent: dict[str, tuple[date, int]] = {}
+
+
+def _spend(kind: str):
+    """Stop a public site from using up the Sarvam credit in one day."""
+    today, limit = datetime.now(IST).date(), int(os.environ.get("SVS_DAILY_LIMIT", "30"))
+    with _lock:
+        day, used = _spent.get(kind, (today, 0))
+        used = used if day == today else 0
+        if used >= limit:
+            raise HTTPException(429, "We have reached today's limit. Please come back tomorrow, or try the sample.")
+        _spent[kind] = (today, used + 1)
+
+
 def _need_key():
     if not sarvam_api.has_key():
         raise HTTPException(503, "Add a Sarvam API key to check your own files. You can try the sample without one.")
@@ -78,6 +93,11 @@ def sample():
     }
 
 
+@app.get("/api/sample/policy.pdf")
+def sample_policy():
+    return FileResponse(samples.FOLDER / "policy.pdf", media_type="application/pdf")
+
+
 @app.post("/api/read")
 async def read(
     policy: UploadFile = File(),
@@ -101,6 +121,7 @@ async def read(
         sound = await _read_upload(audio)
     elif not typed.strip():
         raise HTTPException(400, "Add a recording, or tell us what the agent promised.")
+    _spend("read")
 
     def work():
         if sound:
@@ -121,10 +142,15 @@ class Line(BaseModel):
     text: str = Field(max_length=5000)
 
 
+class Block(BaseModel):
+    text: str
+    box: list[float] | None = Field(None, min_length=4, max_length=4)
+
+
 class Page(BaseModel):
     page: int
     ok: bool
-    blocks: list[str]
+    blocks: list[Block]
 
 
 class CheckRequest(BaseModel):
@@ -146,6 +172,7 @@ def check(request: CheckRequest):
         lines, pages, ask = samples.conversation(), samples.pages(), samples.ask
     else:
         _need_key()
+        _spend("check")
         lines, pages, ask = data["lines"], data["pages"], sarvam_api.ask
 
     def work():
@@ -165,17 +192,21 @@ def job(job_id: str):
     found = _jobs.get(job_id)
     if not found:
         raise HTTPException(404, "This check has expired. Please start again.")
-    return {k: v for k, v in found.items() if k != "created"}
+    return {k: v for k, v in found.items() if k in ("status", "result", "error")}
 
 
 @app.get("/api/jobs/{job_id}/voice")
 def voice(job_id: str):
     """Speaks only summaries we wrote ourselves, so this cannot be used to read out any text."""
     _need_key()
-    result = (_jobs.get(job_id) or {}).get("result") or {}
+    found = _jobs.get(job_id) or {}
+    result = found.get("result") or {}
     if "summary" not in result:
         raise HTTPException(404, "This check has expired. Please start again.")
-    return Response(sarvam_api.speak(result["summary"]["te"]), media_type="audio/mpeg")
+    if "voice" not in found:
+        _spend("voice")
+        found["voice"] = sarvam_api.speak(result["summary"]["te"])
+    return Response(found["voice"], media_type="audio/mpeg")
 
 
 app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")

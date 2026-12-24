@@ -4,7 +4,7 @@ Check what an insurance agent told you, in Telugu, against the policy you signed
 
 - Add a recording of the sale, say what you were promised, or type it.
 - Add the policy PDF.
-- See each promise beside the clause that agrees with it or differs from it.
+- See each promise beside the clause that agrees with it or differs from it, and open that clause on the policy page.
 - See the real yearly return, the days left to cancel, and a draft cancellation letter.
 
 Built for the Sarvam Year-End Hackathon, Save More Money track.
@@ -44,6 +44,14 @@ Open http://127.0.0.1:8000 and try the sample. To check your own files, copy `.e
 
 Tests: `pip install -r requirements-dev.txt && pytest`
 
+## Measure it
+
+`python -m evals.run` scores the checker on made-up sales talks, including an honest agent who should not be accused of anything. It uses Sarvam credit. Add `--policy` or `--audio call.mp3` to test reading and listening too.
+
+## Put it online
+
+The `Dockerfile` runs the app on the port in `PORT`. Set `SARVAM_API_KEY` as a secret on the host, and use HTTPS, which browsers need for the microphone. Run a single instance, because results are kept in memory. `SVS_DAILY_LIMIT` (30 by default) caps how many files, checks and voice summaries it makes a day.
+
 ## Privacy
 
 - Files are sent to Sarvam for reading. Our server keeps no copy of them after that.
@@ -55,9 +63,9 @@ Tests: `pip install -r requirements-dev.txt && pytest`
 
 - Life insurance savings policies only, up to 100 pages.
 - No return is shown for money-back or income policies.
-- There is no login or rate limit. Add one before putting a server with a real key on the public internet.
+- There is no login. One visitor could use up the daily limit.
 - It can make mistakes. It is not legal or financial advice.
 
-## Fonts
+## Other people's work
 
-Anek Telugu and Tiro Telugu, under the SIL Open Font License. The licences are in `static/fonts`.
+PDF.js (Apache 2.0) draws the policy pages. Its licences are in `static/pdfjs`. Anek Telugu and Tiro Telugu are under the SIL Open Font License. The licences are in `static/fonts`.

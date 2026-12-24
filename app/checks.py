@@ -20,7 +20,7 @@ class TooLong(ValueError):
 
 
 def page_text(page: dict) -> str:
-    return "\n".join(plain(block) for block in page["blocks"])
+    return "\n".join(plain(block["text"]) for block in page["blocks"])
 
 
 def _policy_for_model(pages: list[dict]) -> str:
@@ -32,6 +32,14 @@ def _policy_for_model(pages: list[dict]) -> str:
 
 def _clause_ok(pages: dict[int, dict], page, quote) -> bool:
     return bool(quote) and page in pages and contains(page_text(pages[page]), quote)
+
+
+def _clause(pages: dict[int, dict], page, quote) -> dict | None:
+    """The clause with its place on the page, or None if it is not really there."""
+    if not _clause_ok(pages, page, quote):
+        return None
+    box = next((b["box"] for b in pages[page]["blocks"] if contains(b["text"], quote)), None)
+    return {"page": page, "quote": quote, "box": box}
 
 
 def verified_facts(raw: dict, pages: dict[int, dict]) -> dict:
@@ -112,11 +120,11 @@ def _judge(ask, promises, page_list, facts, all_pages_read) -> list[dict]:
             again = rechecked.get(promise["id"], {})
             if again.get("verdict") == "not_found":
                 verdict = "missing"
-            elif _clause_ok(pages, again.get("page"), again.get("quote")):
-                clause = {"page": again["page"], "quote": again["quote"]}
-        elif _clause_ok(pages, found.get("page"), found.get("quote")):
-            clause = {"page": found["page"], "quote": found["quote"]}
-            if found["verdict"] in ("agrees", "differs"):
+            else:
+                clause = _clause(pages, again.get("page"), again.get("quote"))
+        else:
+            clause = _clause(pages, found.get("page"), found.get("quote"))
+            if clause and found["verdict"] in ("agrees", "differs"):
                 verdict = found["verdict"]
 
         finding = {"promise": promise, "check": promise["check"], "verdict": verdict, "clause": clause}
@@ -124,7 +132,7 @@ def _judge(ask, promises, page_list, facts, all_pages_read) -> list[dict]:
         if promise["check"] == "payment_years" and said is not None and years:
             # Two verified numbers: compare them in code, whatever the model said.
             finding["verdict"] = "agrees" if said == years["value"] else "differs"
-            finding["clause"] = {"page": years["page"], "quote": years["quote"]}
+            finding["clause"] = _clause(pages, years["page"], years["quote"])
             finding["policy_years"] = int(years["value"])
         elif verdict == "differs":
             contested.append(finding)

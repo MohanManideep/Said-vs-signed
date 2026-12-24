@@ -123,9 +123,25 @@ def test_rupees():
 
 def test_lost_pages_are_reported():
     results = [{"pages": [{"page_num": 2, "status": "completed", "blocks": [
-        {"text": "b", "reading_order": 2}, {"text": "a", "reading_order": 1}]}]}]
+        {"text": "b", "reading_order": 2, "bbox_norm": [0, 0, 1, 0.5]}, {"text": "a", "reading_order": 1}]}]}]
     assert sarvam_api.pages_from_results(results, 21, 3) == [
-        {"page": 21, "ok": False, "blocks": []}, {"page": 22, "ok": True, "blocks": ["a", "b"]}, {"page": 23, "ok": False, "blocks": []}]
+        {"page": 21, "ok": False, "blocks": []}, {"page": 22, "ok": True, "blocks": [{"text": "a", "box": None}, {"text": "b", "box": [0, 0, 1, 0.5]}]}, {"page": 23, "ok": False, "blocks": []}]
+
+
+def test_daily_limit(monkeypatch):
+    monkeypatch.setenv("SVS_DAILY_LIMIT", "1")
+    monkeypatch.setattr(main, "_spent", {})
+    main._spend("check")
+    with pytest.raises(main.HTTPException) as stopped:
+        main._spend("check")
+    assert stopped.value.status_code == 429
+    main._spent["check"] = (date(2020, 1, 1), 1)
+    main._spend("check")
+
+
+def test_every_sample_clause_has_a_place_on_the_page(answers):
+    boxes = [f["clause"]["box"] for f in run(answers)["findings"] if f["clause"]]
+    assert len(boxes) == 4 and all(0 < b[0] < b[2] < 1 and 0 < b[1] < b[3] < 1 for b in boxes)
 
 
 def test_split_pdf():
@@ -211,5 +227,5 @@ def test_sarvam_calls_match_the_sdk(monkeypatch):
     assert b'"json_schema"' in seen[-1][2] and seen[-1][1] == "k"
     assert sarvam_api.speak("నమస్తే") == b"mp3"
     pages = sarvam_api.read_policy((samples.FOLDER / "policy.pdf").read_bytes())
-    assert pages[0] == {"page": 1, "ok": True, "blocks": ["Hello"]}
+    assert pages[0] == {"page": 1, "ok": True, "blocks": [{"text": "Hello", "box": [0, 0, 1, 1]}]}
     assert len(pages) == 6 and not pages[5]["ok"]
