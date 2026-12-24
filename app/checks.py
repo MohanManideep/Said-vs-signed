@@ -15,7 +15,7 @@ VERDICT_ORDER = {"missing": 0, "differs": 0, "not_sure": 1, "agrees": 2}
 MAX_POLICY_CHARS = 250_000
 
 
-class TooLong(ValueError):
+class CannotCheck(ValueError):
     pass
 
 
@@ -26,7 +26,7 @@ def page_text(page: dict) -> str:
 def _policy_for_model(pages: list[dict]) -> str:
     text = "\n\n".join(f"[Page {p['page']}]\n{page_text(p)}" for p in pages)
     if len(text) > MAX_POLICY_CHARS:
-        raise TooLong("This policy is too long to check in one go.")
+        raise CannotCheck("This policy is too long to check in one go.")
     return text
 
 
@@ -160,7 +160,7 @@ def run(ask, lines: list[dict], pages: list[dict], source: str, received: date |
     """ask(name, system, user, schema) -> dict is the only way to reach a model."""
     good_pages = [p for p in pages if p["ok"]]
     if not good_pages:
-        raise ValueError("No page of the policy could be read.")
+        raise CannotCheck("Sarvam could not read this policy.")
     all_pages_read = len(good_pages) == len(pages)
     raw_facts = ask("facts", prompts.READ_FACTS, _policy_for_model(good_pages), prompts.FACTS_SCHEMA)
     facts = verified_facts(raw_facts, {p["page"]: p for p in good_pages})

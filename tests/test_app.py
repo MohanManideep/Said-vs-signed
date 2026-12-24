@@ -1,4 +1,5 @@
 import copy
+import re
 from datetime import date
 
 import pytest
@@ -229,3 +230,12 @@ def test_sarvam_calls_match_the_sdk(monkeypatch):
     pages = sarvam_api.read_policy((samples.FOLDER / "policy.pdf").read_bytes())
     assert pages[0] == {"page": 1, "ok": True, "blocks": [{"text": "Hello", "box": [0, 0, 1, 1]}]}
     assert len(pages) == 6 and not pages[5]["ok"]
+
+
+def test_every_error_has_telugu():
+    root = main.STATIC.parent
+    server = "".join((root / "app" / f"{name}.py").read_text("utf-8") for name in ("main", "checks", "sarvam_api"))
+    messages = re.findall(r'(?:SarvamError|CannotCheck)\("([^"]+)"', server) + re.findall(r'HTTPException\(\d+, "([^"]+)"', server)
+    messages += re.findall(r'"error": "([^"]+)"', server)
+    translated = (main.STATIC / "app.js").read_text("utf-8")
+    assert len(messages) >= 18 and not [m for m in messages if f'"{m}": "' not in translated]

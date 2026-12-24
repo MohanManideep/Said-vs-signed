@@ -1,3 +1,5 @@
+import { drawPage } from "./page.js";
+
 const TEXT = {
   en: {
     title: "Did the agent’s promise make it into your policy?",
@@ -67,6 +69,28 @@ const TEXT = {
   },
 };
 
+// Server messages in Telugu. tests/test_app.py checks that none is missing.
+const ERRORS_TE = {
+  "This policy is too long to check in one go.": "ఈ పాలసీ చాలా పెద్దది. ఒకేసారి పరిశీలించలేం.",
+  "Sarvam could not read this policy.": "ఈ పాలసీని Sarvam చదవలేకపోయింది.",
+  "Something went wrong on our side. Please try again.": "మా వైపు ఏదో పొరపాటు జరిగింది. మళ్ళీ ప్రయత్నించండి.",
+  "We have reached today's limit. Please come back tomorrow, or try the sample.": "ఈ రోజు పరిమితి అయిపోయింది. రేపు రండి, లేదా నమూనా చూడండి.",
+  "Add a Sarvam API key to check your own files. You can try the sample without one.": "మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు.",
+  "This file is larger than 50 MB.": "ఈ ఫైల్ 50 MB కంటే పెద్దది.",
+  "We could not open this PDF. If it has a password, remove it first.": "ఈ PDF తెరవలేకపోయాం. పాస్‌వర్డ్ ఉంటే ముందు దాన్ని తీసేయండి.",
+  "The policy must have between 1 and 100 pages.": "పాలసీలో 1 నుంచి 100 పేజీలు మాత్రమే ఉండాలి.",
+  "We cannot read this kind of audio file.": "ఈ రకం ఆడియో ఫైల్ మేము చదవలేం.",
+  "Add a recording, or tell us what the agent promised.": "రికార్డింగ్ ఇవ్వండి, లేదా ఏజెంట్ ఏం హామీ ఇచ్చారో చెప్పండి.",
+  "The date you received the policy cannot be in the future.": "పాలసీ అందిన తేదీ రాబోయే తేదీ కాకూడదు.",
+  "This check has expired. Please start again.": "ఈ పరిశీలన గడువు ముగిసింది. మళ్ళీ మొదలుపెట్టండి.",
+  "Sarvam could not transcribe this audio.": "ఈ ఆడియోలోని మాటలను Sarvam రాయలేకపోయింది.",
+  "We could not hear any words in this audio.": "ఈ ఆడియోలో మాటలేవీ వినిపించలేదు.",
+  "Reading the policy took too long.": "పాలసీ చదవడానికి చాలా సమయం పట్టింది. మళ్ళీ ప్రయత్నించండి.",
+  "The answer was cut short. Try a shorter recording.": "సమాధానం మధ్యలో ఆగిపోయింది. చిన్న రికార్డింగ్‌తో ప్రయత్నించండి.",
+  "Sarvam's answer could not be read.": "Sarvam ఇచ్చిన సమాధానం చదవలేకపోయాం. మళ్ళీ ప్రయత్నించండి.",
+};
+const local = message => (lang === "te" && ERRORS_TE[message]) || message;
+
 const $ = s => document.querySelector(s);
 const view = $("#view"), player = $("#player"), statusBox = $("#status");
 let lang = localStorage.getItem("lang") === "en" ? "en" : "te";
@@ -115,7 +139,7 @@ async function call(url, options) {
   let response;
   try { response = await fetch(url, options); } catch { throw new Error(t().offline); }
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : t().offline);
+  if (!response.ok) throw new Error(typeof body.detail === "string" ? local(body.detail) : t().offline);
   return body;
 }
 async function finish(job, mine) {
@@ -123,7 +147,7 @@ async function finish(job, mine) {
     const state = await call(`api/jobs/${job}`);
     if (mine !== run) return null;
     if (state.status === "done") return state.result;
-    if (state.status === "failed") throw new Error(state.error);
+    if (state.status === "failed") throw new Error(local(state.error));
     await new Promise(r => setTimeout(r, wait));
   }
 }
@@ -248,24 +272,14 @@ async function showPage(clause) {
   const box = h("dialog", { onclose: () => box.remove(), onclick: e => { if (e.target === box) box.close(); } },
     h("div", { className: "where" }, h("strong", {}, t().page(clause.page)), h("button", { type: "button", onclick: () => box.close() }, t().close)), sheet);
   document.body.append(box); box.showModal();
-  let pdf;
   try {
-    const pdfjs = await import("./pdfjs/pdf.min.mjs");
-    pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs/pdf.worker.min.mjs", document.baseURI).href;
-    const data = await (sample ? await fetch("api/sample/policy.pdf") : policyFile).arrayBuffer();
-    pdf = await pdfjs.getDocument({ data, wasmUrl: new URL("pdfjs/wasm/", document.baseURI).href, isEvalSupported: false }).promise;
-    const page = await pdf.getPage(clause.page);
-    const wide = sheet.clientWidth * Math.min(devicePixelRatio || 1, 2);
-    const viewport = page.getViewport({ scale: wide / page.getViewport({ scale: 1 }).width });
-    canvas.width = viewport.width; canvas.height = viewport.height;
-    await page.render({ canvas, viewport }).promise;
+    await drawPage(canvas, clause.page, sheet.clientWidth, sample ? null : policyFile);
     if (clause.box) {
       const [x1, y1, x2, y2] = clause.box.map(n => n * 100);
       const mark = h("div", { className: "mark-box", style: `left:${x1}%;top:${y1}%;width:${x2 - x1}%;height:${y2 - y1}%` });
       sheet.append(mark); mark.scrollIntoView({ block: "center" });
     }
   } catch (error) { console.warn(error); sheet.replaceChildren(h("p", { className: "error" }, t().noPage)); }
-  finally { pdf?.destroy?.(); }
 }
 function finding(f) {
   const p = f.promise;

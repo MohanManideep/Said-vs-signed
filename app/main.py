@@ -38,7 +38,7 @@ def _start(work) -> dict:
     def run():
         try:
             update = {"status": "done", "result": work()}
-        except (sarvam_api.SarvamError, checks.TooLong) as error:
+        except (sarvam_api.SarvamError, checks.CannotCheck) as error:
             update = {"status": "failed", "error": str(error)}
         except Exception:
             log.exception("job failed")
@@ -112,7 +112,7 @@ async def read(
     except Exception:
         raise HTTPException(400, "We could not open this PDF. If it has a password, remove it first.") from None
     if not 0 < count <= MAX_PAGES:
-        raise HTTPException(400, f"The policy must have between 1 and {MAX_PAGES} pages.")
+        raise HTTPException(400, "The policy must have between 1 and 100 pages.")
     sound, suffix = None, ""
     if audio and audio.filename:
         suffix = Path(audio.filename).suffix.lower()

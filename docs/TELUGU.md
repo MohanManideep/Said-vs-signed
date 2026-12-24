@@ -1,0 +1,140 @@
+# Telugu to check
+
+Claude wrote this Telugu. A Telugu speaker should read all of it before the app goes public. Mark anything that sounds unnatural or wrong. [1], [2] and [3] stand for numbers, dates or amounts.
+
+## Result headlines
+
+| English | తెలుగు |
+| --- | --- |
+| We could not find this promise in the policy. | ఈ మాట పాలసీలో మాకు కనిపించలేదు. |
+| We are not sure about this one. Ask the insurer in writing. | దీని గురించి మాకు కచ్చితంగా తెలియడం లేదు. కంపెనీని రాతపూర్వకంగా అడగండి. |
+| This matches the policy. | ఇది పాలసీతో సరిపోతోంది. |
+| The policy describes the return differently. | తిరిగి వచ్చే డబ్బు గురించి పాలసీలో వేరేగా ఉంది. |
+| The policy does not guarantee everything you were told. | గ్యారంటీ అని చెప్పినదంతా పాలసీలో గ్యారంటీగా లేదు. |
+| The policy limits when you can take money out. | డబ్బు ఎప్పుడు తీసుకోవచ్చో పాలసీలో పరిమితి ఉంది. |
+| Under the policy, leaving early can cost you money. | పాలసీ ప్రకారం, మధ్యలో ఆపేస్తే మీరు డబ్బు నష్టపోవచ్చు. |
+| The policy has different payment terms. | ఎన్ని సంవత్సరాలు కట్టాలో పాలసీలో వేరేగా ఉంది. |
+| The policy says something different. | పాలసీలో వేరేగా ఉంది. |
+| You were told to pay once. The policy asks for payments for 10 years. | ఒక్కసారి కడితే చాలని చెప్పారు. పాలసీ ప్రకారం 10 సంవత్సరాలు కట్టాలి. |
+| You were told to pay for 5 years. The policy asks for one payment. | 5 సంవత్సరాలు కట్టాలని చెప్పారు. పాలసీ ప్రకారం ఒక్కసారి కడితే చాలు. |
+| You were told to pay for 5 years. The policy says 10 years. | 5 సంవత్సరాలు కట్టాలని చెప్పారు. పాలసీలో 10 సంవత్సరాలు అని ఉంది. |
+
+## Spoken summary, four examples
+
+| English | తెలుగు |
+| --- | --- |
+| 4 promises do not match your policy. We could not find this promise in the policy. You were told to pay once. The policy asks for payments for 10 years. The policy does not guarantee everything you were told. Under the policy, leaving early can cost you money. The guaranteed amount works out to about 1.2% a year. You have 26 days left to cancel. | 4 హామీలు మీ పాలసీతో సరిపోలడం లేదు. ఈ మాట పాలసీలో మాకు కనిపించలేదు. ఒక్కసారి కడితే చాలని చెప్పారు. పాలసీ ప్రకారం 10 సంవత్సరాలు కట్టాలి. గ్యారంటీ అని చెప్పినదంతా పాలసీలో గ్యారంటీగా లేదు. పాలసీ ప్రకారం, మధ్యలో ఆపేస్తే మీరు డబ్బు నష్టపోవచ్చు. గ్యారంటీ ఉన్న మొత్తం మీద రాబడి సంవత్సరానికి సుమారు 1.2 శాతం మాత్రమే. పాలసీ రద్దు చేసుకోవడానికి మీకు ఇంకా 26 రోజులు ఉన్నాయి. |
+| 1 promise does not match your policy. We could not find this promise in the policy. We are not sure about 3 more. You have 26 days left to cancel. | ఒక హామీ మీ పాలసీతో సరిపోలడం లేదు. ఈ మాట పాలసీలో మాకు కనిపించలేదు. 3 విషయాల గురించి మాకు కచ్చితంగా తెలియడం లేదు. పాలసీ రద్దు చేసుకోవడానికి మీకు ఇంకా 26 రోజులు ఉన్నాయి. |
+| Every promise we checked matches your policy. Today is the last day to cancel. | మేము చూసిన హామీలన్నీ మీ పాలసీతో సరిపోతున్నాయి. పాలసీ రద్దు చేసుకోవడానికి ఈ రోజే చివరి రోజు. |
+| We did not find any clear promises to check. The guaranteed amount works out to about 1.2% a year. You have 26 days left to cancel. | పరిశీలించడానికి స్పష్టమైన హామీలు మాకు కనిపించలేదు. గ్యారంటీ ఉన్న మొత్తం మీద రాబడి సంవత్సరానికి సుమారు 1.2 శాతం మాత్రమే. పాలసీ రద్దు చేసుకోవడానికి మీకు ఇంకా 26 రోజులు ఉన్నాయి. |
+
+## Promises in the sample call
+
+| English | తెలుగు |
+| --- | --- |
+| Pay one lakh rupees once and that is enough. You do not have to pay again. | ఒక్కసారి లక్ష రూపాయలు కడితే చాలు, మళ్ళీ కట్టక్కర్లేదు |
+| Your money will double, and that is guaranteed. | మీ డబ్బు రెట్టింపు అవుతుంది, అది guaranteed |
+| You can take all your money back at any time. Not even one rupee will be cut. | ఎప్పుడు కావాలన్నా మొత్తం డబ్బు వెనక్కి తీసుకోవచ్చు, ఒక్క రూపాయి కూడా cut అవ్వదు |
+| If you take this policy, we will give you an interest-free loan of five lakh within a month. | ఈ policy తీసుకుంటే నెల రోజుల్లో మీకు ఐదు లక్షల వడ్డీ లేని loan ఇస్తాం |
+| There is a life cover of ten lakh. | పది లక్షల life cover ఉంటుంది |
+
+## Screen text
+
+| English | తెలుగు |
+| --- | --- |
+| Did the agent’s promise make it into your policy? | ఏజెంట్ చెప్పిన మాట మీ పాలసీలో ఉందా? |
+| Add what the agent told you and the policy you got. We show where the two differ. | ఏజెంట్ చెప్పింది, మీకు వచ్చిన పాలసీ ఇవ్వండి. రెండింటికీ తేడా ఎక్కడుందో చూపిస్తాం. |
+| What the agent said | ఏజెంట్ చెప్పింది |
+| What you signed | మీరు సంతకం చేసింది |
+| I have a recording | రికార్డింగ్ ఉంది |
+| I’ll say it | నేను చెబుతాను |
+| I’ll type it | టైప్ చేస్తాను |
+| Call or meeting recording | కాల్ లేదా మీటింగ్ రికార్డింగ్ |
+| Start recording | రికార్డ్ చేయండి |
+| Stop recording | ఆపండి |
+| Recorded | రికార్డ్ అయింది |
+| Say what the agent promised, in Telugu. | ఏజెంట్ ఏం హామీ ఇచ్చారో తెలుగులో చెప్పండి. |
+| What did the agent promise? One promise per line. | ఏజెంట్ ఏం హామీ ఇచ్చారు? ఒక్కో లైన్‌లో ఒక్కటి రాయండి. |
+| Policy PDF | పాలసీ PDF |
+| Date you received the policy (optional) | పాలసీ మీకు అందిన తేదీ (తప్పనిసరి కాదు) |
+| We use this to count the days left to cancel. | రద్దు చేసుకోవడానికి ఎన్ని రోజులున్నాయో దీనితో లెక్కిస్తాం. |
+| Check my policy | నా పాలసీని పరిశీలించండి |
+| Try a sample | నమూనా చూడండి |
+| Checking your own files is not switched on yet. You can try the sample. | మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు. |
+| Reading your files. This can take a few minutes. | మీ ఫైళ్లు చదువుతున్నాం. కొన్ని నిమిషాలు పట్టవచ్చు. |
+| Comparing every promise with the policy. | ప్రతి హామీని పాలసీతో పోలుస్తున్నాం. |
+| Did we hear this right? | మేము సరిగ్గా విన్నామా? |
+| Fix any wrong words before we compare them with the policy. | పాలసీతో పోల్చే ముందు తప్పు పదాలు ఉంటే సరిచేయండి. |
+| Compare with the policy | పాలసీతో పోల్చండి |
+| Start again | మళ్ళీ మొదలుపెట్టండి |
+| Agent | ఏజెంట్ |
+| You | మీరు |
+| Speaker | వ్యక్తి |
+| [1] promises do not match | [1] హామీలు సరిపోలడం లేదు |
+| We found no mismatch | తేడా ఏదీ కనిపించలేదు |
+| We found no clear promises | స్పష్టమైన హామీలు కనిపించలేదు |
+| days left to cancel | రోజుల్లోపు రద్దు చేసుకోవచ్చు |
+| Last day: [1]. Check this date with the insurer. | చివరి తేదీ: [1]. ఈ తేదీని కంపెనీతో నిర్ధారించుకోండి. |
+| The cancel period is over | రద్దు గడువు ముగిసింది |
+| You can still complain to the insurer in writing. | మీరు ఇప్పటికీ కంపెనీకి రాతపూర్వకంగా ఫిర్యాదు చేయవచ్చు. |
+| days to cancel after you receive the policy | రోజుల్లోపు రద్దు చేసుకోవచ్చు, పాలసీ అందిన తేదీ నుంచి |
+| Check the cancel period | రద్దు గడువు తెలుసుకోండి |
+| We could not find it in this policy. Ask the insurer today. | ఇది ఈ పాలసీలో మాకు కనిపించలేదు. ఈ రోజే కంపెనీని అడగండి. |
+| Listen in Telugu | తెలుగులో వినండి |
+| Said and signed, side by side | చెప్పింది, సంతకం చేసింది పక్కపక్కన |
+| Page [1] | పేజీ [1] |
+| Show on the page | పేజీలో చూపించండి |
+| Close | మూసివేయండి |
+| We could not open this page. | ఈ పేజీ తెరవలేకపోయాం. |
+| Check your details in the proposal form | ప్రపోజల్ ఫారంలో మీ వివరాలు చూసుకోండి |
+| Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong. | కొందరికి తాము ఇవ్వని వివరాలు కనిపించాయి. మీ పత్రాల్లో వీటిని చూడండి. ఏదైనా తప్పుగా ఉంటే కంపెనీకి రాయండి. |
+| Is the mobile number yours? | మొబైల్ నంబర్ మీదేనా? |
+| Is the email yours? | ఈమెయిల్ మీదేనా? |
+| Are your income and job correct? | మీ ఆదాయం, ఉద్యోగం సరిగ్గా ఉన్నాయా? |
+| Are your age and health answers correct? | మీ వయసు, ఆరోగ్య వివరాలు సరిగ్గా ఉన్నాయా? |
+| Is the signature yours? | సంతకం మీదేనా? |
+| Is the nominee the person you chose? | నామినీ మీరు ఎంచుకున్న వ్యక్తేనా? |
+| What you remember | మీకు గుర్తున్నది |
+| We could not find this in the policy. | ఈ మాట పాలసీలో మాకు కనిపించలేదు. |
+| We could not find a clear clause for this. | దీని గురించి స్పష్టమైన నిబంధన కనిపించలేదు. |
+| What your money earns | మీ డబ్బుకు వచ్చే రాబడి |
+| guaranteed, per year | సంవత్సరానికి, గ్యారంటీగా |
+| a year if bonuses are paid, which is not guaranteed | సంవత్సరానికి, బోనస్‌లు వస్తే. ఇది గ్యారంటీ కాదు |
+| You pay [1] in total. After [3] years you get [2] guaranteed. | మీరు మొత్తం [1] కడతారు. [3] సంవత్సరాల తర్వాత గ్యారంటీగా [2] వస్తుంది. |
+| You pay [1] in total. After [3] years the policy shows [2], which is not guaranteed. | మీరు మొత్తం [1] కడతారు. [3] సంవత్సరాల తర్వాత [2] రావచ్చని పాలసీలో ఉంది. ఇది గ్యారంటీ కాదు. |
+| This is before tax. It does not count the value of the life cover. | ఇది పన్నుకు ముందు లెక్క. లైఫ్ కవర్ విలువ ఇందులో కలపలేదు. |
+| Your cancellation letter | పాలసీ రద్దు లేఖ |
+| Fill in the parts in [brackets] and read it before you send it. We do not send it for you. | [బ్రాకెట్లలో] ఉన్నవి నింపి, పంపే ముందు చదవండి. మేము దీన్ని పంపము. |
+| Copy letter | లేఖ కాపీ చేయండి |
+| Copied | కాపీ అయింది |
+| Download letter | లేఖ డౌన్‌లోడ్ చేయండి |
+| This is a made-up sale and policy. The transcript and matches were written by hand. No Sarvam model has run on this sample. | ఇది కల్పిత సంభాషణ, కల్పిత పాలసీ. మాటలు, పోలికలు చేతితో రాసినవి. ఈ నమూనాపై Sarvam మోడల్ ఇంకా పని చేయలేదు. |
+| We could read only [1] of [2] pages, so we cannot say that a promise is missing. | [2] పేజీల్లో [1] మాత్రమే చదవగలిగాం. అందుకే ఏదైనా హామీ పాలసీలో లేదని చెప్పలేం. |
+| Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed పొరపాట్లు చేయవచ్చు. ఇది న్యాయ లేదా ఆర్థిక సలహా కాదు. |
+| We could not reach the server. Please try again. | సర్వర్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి. |
+| We could not use your microphone. Allow it in the browser, or type instead. | మీ మైక్ వాడలేకపోయాం. బ్రౌజర్‌లో అనుమతించండి లేదా టైప్ చేయండి. |
+| Add your policy PDF. | మీ పాలసీ PDF ఇవ్వండి. |
+| Add what the agent said. | ఏజెంట్ చెప్పింది ఇవ్వండి. |
+
+## Error messages
+
+| English | తెలుగు |
+| --- | --- |
+| This policy is too long to check in one go. | ఈ పాలసీ చాలా పెద్దది. ఒకేసారి పరిశీలించలేం. |
+| Sarvam could not read this policy. | ఈ పాలసీని Sarvam చదవలేకపోయింది. |
+| Something went wrong on our side. Please try again. | మా వైపు ఏదో పొరపాటు జరిగింది. మళ్ళీ ప్రయత్నించండి. |
+| We have reached today's limit. Please come back tomorrow, or try the sample. | ఈ రోజు పరిమితి అయిపోయింది. రేపు రండి, లేదా నమూనా చూడండి. |
+| Add a Sarvam API key to check your own files. You can try the sample without one. | మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు. |
+| This file is larger than 50 MB. | ఈ ఫైల్ 50 MB కంటే పెద్దది. |
+| We could not open this PDF. If it has a password, remove it first. | ఈ PDF తెరవలేకపోయాం. పాస్‌వర్డ్ ఉంటే ముందు దాన్ని తీసేయండి. |
+| The policy must have between 1 and 100 pages. | పాలసీలో 1 నుంచి 100 పేజీలు మాత్రమే ఉండాలి. |
+| We cannot read this kind of audio file. | ఈ రకం ఆడియో ఫైల్ మేము చదవలేం. |
+| Add a recording, or tell us what the agent promised. | రికార్డింగ్ ఇవ్వండి, లేదా ఏజెంట్ ఏం హామీ ఇచ్చారో చెప్పండి. |
+| The date you received the policy cannot be in the future. | పాలసీ అందిన తేదీ రాబోయే తేదీ కాకూడదు. |
+| This check has expired. Please start again. | ఈ పరిశీలన గడువు ముగిసింది. మళ్ళీ మొదలుపెట్టండి. |
+| Sarvam could not transcribe this audio. | ఈ ఆడియోలోని మాటలను Sarvam రాయలేకపోయింది. |
+| We could not hear any words in this audio. | ఈ ఆడియోలో మాటలేవీ వినిపించలేదు. |
+| Reading the policy took too long. | పాలసీ చదవడానికి చాలా సమయం పట్టింది. మళ్ళీ ప్రయత్నించండి. |
+| The answer was cut short. Try a shorter recording. | సమాధానం మధ్యలో ఆగిపోయింది. చిన్న రికార్డింగ్‌తో ప్రయత్నించండి. |
+| Sarvam's answer could not be read. | Sarvam ఇచ్చిన సమాధానం చదవలేకపోయాం. మళ్ళీ ప్రయత్నించండి. |
+
