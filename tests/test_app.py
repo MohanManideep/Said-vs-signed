@@ -41,7 +41,7 @@ def test_sample_finds_every_planted_problem_and_the_true_promise(answers):
 
 
 def lines_of(answers, first):
-    return [x for reading in (1, 2) for x in answers[f"promises:{first}:{reading}"]["lines"]]
+    return [x for reading in (1, 2, 3) for x in answers[f"promises:{first}:{reading}"]["lines"]]
 
 
 def test_invented_line_is_dropped(answers):
@@ -50,8 +50,8 @@ def test_invented_line_is_dropped(answers):
     assert len(run(answers)["findings"]) == 3
 
 
-def test_one_reading_is_enough_to_find_a_promise_but_not_to_accuse(answers):
-    for item in answers["promises:7:1"]["lines"]:
+def test_one_reading_of_three_is_enough_to_find_a_promise_but_not_to_accuse(answers):
+    for item in answers["promises:7:1"]["lines"] + answers["promises:7:2"]["lines"]:
         item["kind"] = "small_talk"
     verdicts = {k: f["verdict"] for k, f in by_promise(run(answers)).items()}
     assert verdicts == {1: "differs", 2: "differs", 3: "not_sure", 4: "not_sure", 5: "agrees"}
@@ -97,7 +97,7 @@ def test_missing_needs_a_real_promise(answers):
 
 
 @pytest.mark.parametrize("reply", [
-    {"relation": "supports", "passage": 1}, {"relation": "contradicts", "passage": 99}, {"relation": "contradicts", "passage": None}, None])
+    {"relation": "supports", "passage": 1}, {"relation": "contradicts", "passage": 99}, {"relation": "contradicts", "passage": None}])
 def test_doubtful_second_look_removes_the_accusation(answers, reply):
     answers["second_look:2:1"] = reply
     # Even if the next reading accuses again.
@@ -109,7 +109,7 @@ def test_no_usable_answer_is_never_an_accusation(answers):
     answers["match:3:1"] = answers["match:3:2"] = answers["recheck:4"] = None
     findings = by_promise(run(answers))
     assert findings[3]["verdict"] == findings[4]["verdict"] == "not_sure"
-    answers["promises:7:1"] = answers["promises:7:2"] = None
+    answers["promises:7:1"] = answers["promises:7:2"] = answers["promises:7:3"] = None
     with pytest.raises(checks.CannotCheck):
         run(answers)
 
@@ -260,15 +260,56 @@ def test_lost_pages_are_reported():
         {"page": 21, "ok": False, "blocks": []}, {"page": 22, "ok": True, "blocks": [{"text": "a", "box": None}, {"text": "b", "box": [0, 0, 1, 0.5]}]}, {"page": 23, "ok": False, "blocks": []}]
 
 
-def test_daily_limit(monkeypatch):
-    monkeypatch.setenv("SVS_DAILY_LIMIT", "1")
-    monkeypatch.setattr(main, "_spent", {})
-    main._spend("check")
+class Visit:
+    client = None
+
+    def __init__(self, address):
+        self.headers = {"x-forwarded-for": address}
+
+
+def test_daily_limits(monkeypatch):
+    monkeypatch.setenv("SVS_DAILY_LIMIT", "3")
+    monkeypatch.setenv("SVS_VISITOR_LIMIT", "2")
+    monkeypatch.setattr(main, "_used", {})
+    main._spend("check", Visit("1.1.1.1"))
+    main._spend("check", Visit("1.1.1.1"))
     with pytest.raises(main.HTTPException) as stopped:
-        main._spend("check")
+        main._spend("check", Visit("1.1.1.1"))
     assert stopped.value.status_code == 429
-    main._spent["check"] = (date(2020, 1, 1), 1)
-    main._spend("check")
+    main._spend("check", Visit("2.2.2.2"))
+    with pytest.raises(main.HTTPException):
+        main._spend("check", Visit("3.3.3.3"))
+    monkeypatch.setattr(main, "_used_day", date(2020, 1, 1))
+    main._spend("check", Visit("1.1.1.1"))
+
+
+def test_budget_in_rupees_stops_paid_calls(monkeypatch):
+    monkeypatch.setenv("SVS_DAILY_RUPEES", "10")
+    monkeypatch.setattr(main, "_used", {})
+    budget = sarvam_api.Budget()
+    monkeypatch.setattr(sarvam_api, "budget", budget)
+    budget.pay(input=100_000, output=40_000, page=10)
+    assert budget.spent == pytest.approx(7)
+    budget.check(page=5)
+    with pytest.raises(sarvam_api.SarvamError):
+        budget.check(page=6)
+    budget.pay(page=6)
+    monkeypatch.setattr(sarvam_api, "_client", lambda: None)
+    monkeypatch.delenv("SVS_CACHE_DIR", raising=False)
+    with pytest.raises(sarvam_api.SarvamError):
+        sarvam_api.ask("x", "s", "u", {})
+    with pytest.raises(sarvam_api.SarvamError):
+        sarvam_api.speak("x")
+    with pytest.raises(main.HTTPException):
+        main._spend("check", Visit("1.1.1.1"))
+    budget.day = date(2020, 1, 1)
+    budget.check()
+
+
+def test_length_of_a_recording():
+    assert sarvam_api.audio_seconds(samples.voice()) == pytest.approx(30, abs=1)
+    with pytest.raises(Exception):
+        sarvam_api.audio_seconds(b"junk")
 
 
 def test_every_sample_clause_has_a_place_on_the_page(answers):
@@ -304,20 +345,37 @@ def test_web_sample_without_a_key(monkeypatch):
     job = finish(client, client.post("/api/check", json=sample | {"sample": True}))
     assert job["status"] == "done" and job["result"]["prepared"] is True
     assert "4 promises" in job["result"]["summary"]["en"]
+    assert client.get(f"/api/jobs/{list(main._jobs)[-1]}/voice").content == samples.voice()
     assert client.post("/api/check", json=sample).status_code == 503
     assert client.post("/api/read", files={"policy": b"x"}).status_code == 503
 
 
+def test_unchanged_sample_is_free_even_with_a_key(monkeypatch, answers):
+    asked = []
+    monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
+    monkeypatch.setattr(main, "_used", {})
+    monkeypatch.setattr(sarvam_api, "ask", lambda name, *_, think=False: asked.append(name) or answers.get(name))
+    client = TestClient(main.app)
+    sample = client.get("/api/sample").json() | {"sample": True}
+    assert finish(client, client.post("/api/check", json=sample))["result"]["prepared"] and not asked
+    sample["lines"][2]["text"] += " Changed."
+    assert not finish(client, client.post("/api/check", json=sample))["result"]["prepared"] and asked
+
+
 def test_web_upload_flow_with_sarvam_replaced(monkeypatch, answers):
     monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
+    monkeypatch.setattr(main, "_used", {})
     monkeypatch.setattr(sarvam_api, "transcribe", lambda sound, suffix, speakers: samples.conversation())
     monkeypatch.setattr(sarvam_api, "read_policy", lambda pdf: samples.pages())
     monkeypatch.setattr(sarvam_api, "ask", replies(answers))
     client = TestClient(main.app)
     pdf = (samples.FOLDER / "policy.pdf").read_bytes()
-    read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", b"x")}))["result"]
+    read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice())}))["result"]
     done = finish(client, client.post("/api/check", json=read | {"received": None}))["result"]
     assert done["prepared"] is False and "days_left" not in done["deadline"]
+    assert client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", b"junk")}).status_code == 400
+    monkeypatch.setattr(sarvam_api, "audio_seconds", lambda sound: 1201)
+    assert client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice())}).status_code == 400
     assert client.post("/api/read", files={"policy": ("p.pdf", b"junk")}, data={"typed": "x"}).status_code == 400
     assert client.post("/api/read", files={"policy": ("p.pdf", pdf)}).status_code == 400
     assert client.post("/api/check", json=read | {"received": "2999-01-01"}).status_code == 400

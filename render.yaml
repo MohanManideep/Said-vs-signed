@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: said-vs-signed
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /api/status
+    # Update the live app only after the tests pass on GitHub.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false # Render asks for it. It is never stored in this repository.
+      - key: SVS_DAILY_RUPEES
+        value: "40"
+      - key: SVS_DAILY_LIMIT
+        value: "30"
+      - key: SVS_VISITOR_LIMIT
+        value: "5"

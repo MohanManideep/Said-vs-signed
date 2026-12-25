@@ -13,13 +13,11 @@ Built for the Sarvam Year-End Hackathon, Save More Money track.
 
 The app works from start to finish on real Sarvam models: a recorded Telugu call and a PDF go in, and the comparison comes out. So far it has been tried only on made-up policies and calls.
 
-| 25 December 2026, last two full runs | Result |
+| Last full run, 25 December 2026 | Result |
 |---|---|
-| Promises judged right by Sarvam 105B (11 made-up sales talks, two policies, 43 promises, each run twice) | 80 of 86 |
-| Shown as "not sure" | 3 |
-| Overlooked | 2 |
-| Called "differs" when "not in the policy" was the right answer | 1 |
-| Honest agents accused | 0 |
+| Promises judged right by Sarvam 105B (11 made-up sales talks, two policies) | 42 of 43 |
+| Shown as "not sure" | 1 |
+| Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
 
 Most of these cases were used to tune the prompts, so expect lower scores on new material. Answers also vary a little from run to run. The sample inside the app replays Sarvam 105B's saved answers, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
@@ -62,7 +60,15 @@ Tests: `pip install -r requirements-dev.txt && pytest`
 
 ## Put it online
 
-The `Dockerfile` runs the app on the port in `PORT`. Set `SARVAM_API_KEY` as a secret on the host, and use HTTPS, which browsers need for the microphone. Run a single instance, because results are kept in memory. `SVS_DAILY_LIMIT` (30 by default) caps how many files, checks and voice summaries it makes a day.
+`render.yaml` sets the app up on [Render](https://render.com)'s free plan. The steps are in [docs/HOSTING.md](docs/HOSTING.md). The `Dockerfile` works on any other host with HTTPS, which browsers need for the microphone. Run a single instance, because results are kept in memory.
+
+The Sarvam key stays on the server. Three limits protect the credit, and all start again at midnight in India:
+
+- `SVS_DAILY_RUPEES` (40): paid work stops when the day's estimated cost reaches this.
+- `SVS_DAILY_LIMIT` (30): most files, checks and voice summaries a day.
+- `SVS_VISITOR_LIMIT` (5): the same for one visitor.
+
+The counts live in memory, so a restart also resets them. The unchanged sample uses saved answers and costs nothing.
 
 ## Privacy
 
@@ -73,9 +79,9 @@ The `Dockerfile` runs the app on the port in `PORT`. Set `SARVAM_API_KEY` as a s
 
 ## Limits
 
-- Life insurance savings policies only, up to 100 pages.
+- Life insurance savings policies only, up to 100 pages. Recordings up to 20 minutes.
 - No return is shown for money-back or income policies.
-- There is no login. One visitor could use up the daily limit.
+- There is no login. A few determined visitors could use up the daily limit.
 - It can make mistakes. It is not legal or financial advice.
 
 ## Other people's work

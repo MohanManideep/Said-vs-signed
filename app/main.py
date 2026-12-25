@@ -3,11 +3,12 @@ import os
 import threading
 import time
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -16,10 +17,11 @@ from . import checks, samples, sarvam_api, wording
 
 log = logging.getLogger("said-vs-signed")
 app = FastAPI(title="Said vs Signed")
-IST = timezone(timedelta(hours=5, minutes=30))
+IST = sarvam_api.IST
 STATIC = Path(__file__).parent.parent / "static"
 MAX_UPLOAD = 50 * 1024 * 1024
 MAX_PAGES = 100
+MAX_MINUTES = 20
 KEEP_SECONDS = 3600
 AUDIO = {".mp3", ".wav", ".m4a", ".mp4", ".aac", ".ogg", ".opus", ".webm", ".amr", ".flac"}
 
@@ -51,18 +53,32 @@ def _start(work) -> dict:
     return {"job": job_id}
 
 
-_spent: dict[str, tuple[date, int]] = {}
+_used: dict[str, int] = {}
+_used_day: date | None = None
 
 
-def _spend(kind: str):
-    """Stop a public site from using up the Sarvam credit in one day."""
-    today, limit = datetime.now(IST).date(), int(os.environ.get("SVS_DAILY_LIMIT", "30"))
+def _count(name: str, limit: int):
+    global _used_day
+    today = datetime.now(IST).date()
     with _lock:
-        day, used = _spent.get(kind, (today, 0))
-        used = used if day == today else 0
-        if used >= limit:
+        if _used_day != today:
+            _used_day = today
+            _used.clear()
+        if _used.get(name, 0) >= limit:
             raise HTTPException(429, "We have reached today's limit. Please come back tomorrow, or try the sample.")
-        _spent[kind] = (today, used + 1)
+        _used[name] = _used.get(name, 0) + 1
+
+
+def _spend(kind: str, request: Request):
+    """Share the day between visitors. sarvam_api.budget is the hard stop, because it counts rupees."""
+    # The host's proxy adds the visitor's address. A visitor can fake it, but still cannot pass the other two limits.
+    visitor = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "")
+    _count(f"{kind} {visitor}", int(os.environ.get("SVS_VISITOR_LIMIT", "5")))
+    _count(kind, int(os.environ.get("SVS_DAILY_LIMIT", "30")))
+    try:
+        sarvam_api.budget.check()
+    except sarvam_api.SarvamError as error:
+        raise HTTPException(429, str(error)) from None
 
 
 def _need_key():
@@ -100,6 +116,7 @@ def sample_policy():
 
 @app.post("/api/read")
 async def read(
+    request: Request,
     policy: UploadFile = File(),
     audio: UploadFile | None = File(None),
     source: Literal["recording", "retelling"] = Form("recording"),
@@ -119,9 +136,15 @@ async def read(
         if suffix not in AUDIO:
             raise HTTPException(400, "We cannot read this kind of audio file.")
         sound = await _read_upload(audio)
+        try:
+            seconds = await run_in_threadpool(sarvam_api.audio_seconds, sound)
+        except Exception:
+            raise HTTPException(400, "We cannot read this kind of audio file.") from None
+        if seconds > MAX_MINUTES * 60:
+            raise HTTPException(400, "The recording must be 20 minutes or shorter. Cut out the part with the promises.")
     elif not typed.strip():
         raise HTTPException(400, "Add a recording, or tell us what the agent promised.")
-    _spend("read")
+    _spend("read", request)
 
     def work():
         if sound:
@@ -162,17 +185,18 @@ class CheckRequest(BaseModel):
 
 
 @app.post("/api/check")
-def check(request: CheckRequest):
+def check(request: CheckRequest, visit: Request):
     today = datetime.now(IST).date()
     if request.received and request.received > today:
         raise HTTPException(400, "The date you received the policy cannot be in the future.")
     data = request.model_dump()
-    if request.sample and not sarvam_api.has_key():
-        # The prepared answers fit only the prepared sample.
+    unchanged = [x["text"] for x in data["lines"]] == [x["text"] for x in samples.conversation()]
+    if request.sample and (unchanged or not sarvam_api.has_key()):
+        # The saved answers fit only the unchanged sample. They cost nothing, so the sample always works.
         lines, pages, ask = samples.conversation(), samples.pages(), samples.ask
     else:
         _need_key()
-        _spend("check")
+        _spend("check", visit)
         lines, pages, ask = data["lines"], data["pages"], sarvam_api.ask
 
     def work():
@@ -196,15 +220,17 @@ def job(job_id: str):
 
 
 @app.get("/api/jobs/{job_id}/voice")
-def voice(job_id: str):
+def voice(job_id: str, request: Request):
     """Speaks only summaries we wrote ourselves, so this cannot be used to read out any text."""
-    _need_key()
     found = _jobs.get(job_id) or {}
     result = found.get("result") or {}
     if "summary" not in result:
         raise HTTPException(404, "This check has expired. Please start again.")
+    if "voice" not in found and result["summary"]["te"] == samples.spoken_text():
+        found["voice"] = samples.voice()
     if "voice" not in found:
-        _spend("voice")
+        _need_key()
+        _spend("voice", request)
         found["voice"] = sarvam_api.speak(result["summary"]["te"])
     return Response(found["voice"], media_type="audio/mpeg")
 

@@ -7,18 +7,51 @@ import os
 import random
 import re
 import tempfile
+import threading
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
 PAGES_PER_JOB = 20  # Document AI Parse limit
+IST = timezone(timedelta(hours=5, minutes=30))
 DONE = {"completed", "partially_completed", "failed", "rejected"}
 KEYTERMS = ["premium", "policy", "FD", "guaranteed", "maturity", "surrender", "bonus", "life cover", "loan", "lock-in"]
 
 
 class SarvamError(RuntimeError):
     pass
+
+
+class Budget:
+    """Count what Sarvam costs and stop for the day at SVS_DAILY_RUPEES, so that a public site cannot use up the credit."""
+
+    PRICES = {"input": 10 / 1e6, "output": 25 / 1e6, "page": 0.5, "second": 0.59 / 60, "letter": 2 / 1000}
+
+    def __init__(self):
+        self.day, self.spent, self.lock = None, 0.0, threading.Lock()
+
+    def _today(self):
+        today = datetime.now(IST).date()
+        if self.day != today:
+            self.day, self.spent = today, 0.0
+
+    def pay(self, **amounts):
+        with self.lock:
+            self._today()
+            self.spent += sum(self.PRICES[kind] * amount for kind, amount in amounts.items())
+
+    def check(self, **amounts):
+        """Call before spending. amounts is what the next step will use, where we know it."""
+        limit = float(os.environ.get("SVS_DAILY_RUPEES", "40"))
+        with self.lock:
+            self._today()
+            if self.spent + sum(self.PRICES[kind] * amount for kind, amount in amounts.items()) >= limit:
+                raise SarvamError("We have reached today's limit. Please come back tomorrow, or try the sample.")
+
+
+budget = Budget()
 
 
 def _patiently(call):
@@ -78,8 +111,23 @@ def lines_from_output(output: dict) -> list[dict]:
     return lines
 
 
+def audio_seconds(audio: bytes) -> float:
+    """Read through the file, because a browser recording does not say how long it is."""
+    import av
+
+    with av.open(io.BytesIO(audio)) as sound:
+        stream = sound.streams.audio[0]
+        times = [float(p.pts * p.time_base) for p in sound.demux(stream) if p.pts is not None]
+    if not times:
+        raise ValueError("no sound")
+    return max(times) - min(times)
+
+
 def transcribe(audio: bytes, suffix: str, speakers: int) -> list[dict]:
     def call():
+        seconds = audio_seconds(audio)
+        budget.check(second=seconds)
+        budget.pay(second=seconds)
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / f"audio{suffix}"
             path.write_bytes(audio)
@@ -145,7 +193,9 @@ def read_policy(pdf: bytes) -> list[dict]:
     pages = []
     for first, count, part in split_pdf(pdf):
 
-        def call(part=part):
+        def call(part=part, count=count):
+            budget.check(page=count)
+            budget.pay(page=count)
             client = _client()
             job = client.doc_ai.parse(file=[("policy.pdf", part, "application/pdf")], language="en-IN", output_format="json")
             deadline = time.monotonic() + 900
@@ -193,6 +243,7 @@ def ask(name: str, system: str, user: str, schema: dict, think: bool = False) ->
     def call():
         client = _client()
         for instructions, options, temperature in tries:
+            budget.check()
             reply = _patiently(lambda i=instructions, o=options, t=temperature: client.chat.completions_v2(
                 model="sarvam-105b",
                 messages=[{"role": "system", "content": i}, {"role": "user", "content": user}],
@@ -201,6 +252,9 @@ def ask(name: str, system: str, user: str, schema: dict, think: bool = False) ->
                 max_tokens=4096,
                 **o,
             ))
+            usage = getattr(reply, "usage", None)
+            if usage:
+                budget.pay(input=usage.prompt_tokens or 0, output=usage.completion_tokens or 0)
             try:
                 answer = parse_reply(reply.choices[0].message.content or "")
             except ValueError:
@@ -214,6 +268,8 @@ def ask(name: str, system: str, user: str, schema: dict, think: bool = False) ->
 
 def speak(text: str) -> bytes:
     def call():
+        budget.check(letter=len(text[:2500]))
+        budget.pay(letter=len(text[:2500]))
         reply = _client().text_to_speech.convert(
             text=text[:2500],
             language_code="te-IN",

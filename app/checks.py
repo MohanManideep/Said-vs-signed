@@ -11,6 +11,7 @@ from datetime import date
 
 from . import money, prompts
 from .text import normalise, numbers, passages, pieces, plain
+from .wording import rupees
 
 ORDER = ["missing", "payment_years", "return", "guaranteed", "lock_in", "exit_loss", "other"]
 VERDICT_ORDER = {"missing": 0, "differs": 0, "not_sure": 1, "agrees": 2}
@@ -149,20 +150,21 @@ def _find_promises(ask, lines: list[dict], source: str) -> list[dict]:
         last = min(first + LINES_AT_ONCE - 1, len(parts))
         shown = {i: f"{parts[i][0].get('speaker') or 'retelling'}: {parts[i][1]}" for i in range(max(1, first - LINES_BEFORE), last + 1)}
         question = f"This is part of {kind}. Report on lines {first} to {last}.\n\n{_numbered(shown)}"
-        found, doubtful = {}, set()
-        # Two readings, because one alone now and then overlooks a promise. The later checks weigh each promise anyway.
-        replies = [ask(f"promises:{first}:{reading}", prompts.FIND_PROMISES, question, prompts.LINES_SCHEMA) for reading in (1, 2)]
+        found = {}
+        # Three readings, because one alone now and then overlooks a promise. The later checks weigh each promise anyway.
+        replies = [ask(f"promises:{first}:{reading}", prompts.FIND_PROMISES, question, prompts.LINES_SCHEMA) for reading in (1, 2, 3)]
         if not any(replies):
             raise CannotCheck("Sarvam's answer could not be read.")
-        for item in [x for reply in replies if reply for x in reply["lines"]]:
-            if item["line"] not in range(first, last + 1):
-                continue  # invented
-            # The model sometimes calls the seller's answer to a question a question.
-            claim = item["kind"] == "claim" or (item["kind"] == "question" and "?" not in parts[item["line"]][1])
-            if not claim:
-                doubtful.add(item["line"])
-            elif (item["who"] == "seller" or source == "retelling"):
-                kept = found.setdefault(item["line"], item)
+        for reply in filter(None, replies):
+            for item in {x["line"]: x for x in reply["lines"]}.values():
+                if item["line"] not in range(first, last + 1):
+                    continue  # invented
+                # The model sometimes calls the seller's answer to a question a question.
+                claim = item["kind"] == "claim" or (item["kind"] == "question" and "?" not in parts[item["line"]][1])
+                if not claim or (item["who"] != "seller" and source != "retelling"):
+                    continue
+                kept = found.setdefault(item["line"], {**item, "readings": 0})
+                kept["readings"] += 1
                 if not _same_figures(parts[item["line"]][1], kept["english"]):
                     kept["english"] = item["english"]
                 if item["check"] == "payment_years":
@@ -171,8 +173,9 @@ def _find_promises(ask, lines: list[dict], source: str) -> list[dict]:
                     kept["firm"] = "yes"
                 if kept["said_paying_years"] != item["said_paying_years"]:
                     kept["said_paying_years"] = None
-        for line in doubtful & found.keys():
-            found[line]["firm"] = "no"  # the readings disagree, so never accuse on it
+        for item in found.values():
+            if item["readings"] < 2:
+                item["firm"] = "no"  # most readings saw no promise here, so never accuse on it
         return found
 
     found = {}
@@ -192,17 +195,19 @@ def _brief(promise) -> str:
     return json.dumps({"quote": promise["quote"], "english": promise["english"]}, ensure_ascii=False)
 
 
-def _worked_out(returned: dict | None) -> str:
-    """Sums the model gets wrong, done in code from verified figures."""
-    if not returned:
-        return ""
-    paid = returned["total_paid"]
-    notes = [f"All premiums together come to Rs. {paid:,.0f}."]
-    for kind, words in (("guaranteed", "The guaranteed amount at maturity"), ("projected", "The amount shown at maturity, not all guaranteed,")):
-        if kind in returned:
-            amount = returned[kind]["amount"]
-            notes.append(f"{words} is Rs. {amount:,.0f}, which is {amount / paid:.2f} times the premiums.")
-    return "\n\nWorked out from the policy:\n" + " ".join(notes)
+def _worked_out(facts: dict, returned: dict | None) -> str:
+    """The verified figures together, with the sums the model gets wrong done in code."""
+    notes = []
+    if all(name in facts for name in ("instalment", "frequency", "paying_years")):
+        often = facts["frequency"]["value"].replace("_", "-")
+        notes.append(f"The premium is {rupees(facts['instalment']['value'])}, paid {often}, for {facts['paying_years']['value']:.0f} years.")
+    if returned:
+        paid = returned["total_paid"]
+        notes.append(f"All premiums together come to {rupees(paid)}.")
+        if "guaranteed" in returned:
+            amount = returned["guaranteed"]["amount"]
+            notes.append(f"The guaranteed amount at maturity is {rupees(amount)}, which is {amount / paid:.2f} times the premiums.")
+    return "\n\nWorked out from the policy:\n" + " ".join(notes) if notes else ""
 
 
 def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
@@ -221,14 +226,17 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
         """The model reads the policy once or twice. We return a verdict and clause that a second reader confirmed."""
         # The policy comes first so that Sarvam can reuse it between questions.
         question = f"Policy:\n{policy}{sums}\n\nPromise:\n{_brief(promise)}"
-        doubtful, seen = False, None
+        doubtful, unread, seen = False, False, None
         for reading in (1, 2):
             found = ask(f"match:{promise['id']}:{reading}", prompts.MATCH, question, prompts.MATCH_SCHEMA)
             if not found:
                 doubtful = True
                 continue
             chosen = chosen_from(found)
-            if found["verdict"] == "not_found" or not chosen:
+            if found["verdict"] == "not_found":
+                continue
+            if not chosen:
+                unread = True  # a verdict without evidence says nothing
                 continue
             seen = seen or clauses[chosen[0]]
             if found["verdict"] == "unclear":
@@ -238,6 +246,9 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
             evidence = _numbered({i: clauses[i]["quote"] for i in sorted(chosen)})
             pair = f"Promise:\n{_brief(promise)}\n\nPassages:\n{evidence}{sums}"
             second = ask(f"second_look:{promise['id']}:{reading}", prompts.SECOND_LOOK, pair, prompts.SECOND_LOOK_SCHEMA, think=True) or {}
+            if not second:
+                unread = True  # no opinion; the next reading may settle it
+                continue
             wanted = {"agrees": "supports", "differs": "contradicts"}[found["verdict"]]
             if second.get("relation") == wanted and second.get("passage") in chosen:
                 if found["verdict"] == "differs" and doubtful:
@@ -245,7 +256,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
                 return found["verdict"], clauses[second["passage"]]
             if found["verdict"] == "agrees" or second.get("relation") != "neither":
                 doubtful = True
-        if doubtful or not all_pages_read:
+        if doubtful or unread or not all_pages_read:
             return "not_sure", seen
         # Both readings found nothing on the subject. A slower reader must say the same before we call it missing.
         again = ask(f"recheck:{promise['id']}", prompts.RECHECK_MISSING, question, prompts.RECHECK_SCHEMA, think=True) or {}
@@ -290,7 +301,7 @@ def run(ask, lines: list[dict], pages: list[dict], source: str, received: date |
     facts, pays_early = _read_facts(ask, clauses)
     returned = returns(facts, pays_early)
     promises = _find_promises(ask, lines, source)
-    findings = _judge(ask, promises, clauses, facts, _worked_out(returned), all_pages_read) if promises else []
+    findings = _judge(ask, promises, clauses, facts, _worked_out(facts, returned), all_pages_read) if promises else []
 
     free_look = facts.get("free_look_days")
     deadline = None

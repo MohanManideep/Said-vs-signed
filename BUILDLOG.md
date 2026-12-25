@@ -31,3 +31,11 @@ Written with Claude Code. What we learned from Sarvam 105B, and what we changed:
 - We passed the free tier's limit on requests per minute. Now the app waits and tries again.
 
 First score on the sample: 1 of 5 promises right, none wrong. Now: see the README. Document AI, Saaras v4 and Bulbul v4 Flash worked at the first try. The speech test used a call read by two Bulbul voices, so a call between real people is still to be tested.
+
+Later the same day, after a run with 80 of 86 right:
+
+- It sometimes overlooked a promise. Now it reads each part three times. One reading is enough to check a promise, but two must agree before we call it broken.
+- It mixed up the bonus of an old policy with the bonus of this one. The question now says that they are different subjects.
+- It could not confirm an amount that stood in another passage. Now it gets that passage too, and the figures we verified.
+- Ready to go online: a daily limit in rupees, a limit per visitor, a 20-minute limit for recordings, and a setup file for Render.
+- The unchanged sample now always uses saved answers and a saved voice, so it is free and quick for every visitor.

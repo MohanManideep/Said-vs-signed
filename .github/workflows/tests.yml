@@ -13,3 +13,9 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
       - run: python -m evals.run --prepared
+      - name: Build the image we host, and start it
+        run: |
+          docker build -t app .
+          docker run -d -p 8000:8000 app
+          curl --retry 10 --retry-delay 1 --retry-all-errors -fsS http://127.0.0.1:8000/api/status
+          curl -fsS -o /dev/null http://127.0.0.1:8000/

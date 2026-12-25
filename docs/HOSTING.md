@@ -1,0 +1,19 @@
+# Put the app online with Render
+
+Render's free plan needs no payment card. You can do this on a phone.
+
+1. Open [dashboard.render.com](https://dashboard.render.com) and sign up with the GitHub account that owns this repository.
+2. Open [this setup link](https://render.com/deploy?repo=https://github.com/MohanManideep/Said-vs-signed). If it does not open, tap **New**, then **Blueprint**, and connect `Said-vs-signed`.
+3. Give it any name. Paste the Sarvam key where it asks for `SARVAM_API_KEY`. Never put the key in a file or a chat.
+4. Tap **Deploy Blueprint** and wait until the service says **Live**.
+5. Open the `onrender.com` address at the top of the service page.
+
+If it does not ask for the key, add it later: open the service, tap **Environment**, add `SARVAM_API_KEY`, and save.
+
+## Good to know
+
+- The app sleeps after 15 minutes without visitors. The next visitor waits about a minute. Open it yourself before a demo.
+- A restart or sleep clears results in memory and resets the daily limits.
+- To change a limit, edit it under **Environment**. The names are in the [README](../README.md#put-it-online).
+- New code goes live by itself after the tests pass on GitHub.
+- To stop all paid use at once, delete the key under **Environment**. The sample keeps working.

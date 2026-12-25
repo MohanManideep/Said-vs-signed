@@ -76,6 +76,7 @@ const ERRORS_TE = {
   "Something went wrong on our side. Please try again.": "మా వైపు ఏదో పొరపాటు జరిగింది. మళ్ళీ ప్రయత్నించండి.",
   "We have reached today's limit. Please come back tomorrow, or try the sample.": "ఈ రోజు పరిమితి అయిపోయింది. రేపు రండి, లేదా నమూనా చూడండి.",
   "Add a Sarvam API key to check your own files. You can try the sample without one.": "మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు.",
+  "The recording must be 20 minutes or shorter. Cut out the part with the promises.": "రికార్డింగ్ 20 నిమిషాల లోపు ఉండాలి. హామీలు చెప్పిన భాగం మాత్రమే ఇవ్వండి.",
   "This file is larger than 50 MB.": "ఈ ఫైల్ 50 MB కంటే పెద్దది.",
   "We could not open this PDF. If it has a password, remove it first.": "ఈ PDF తెరవలేకపోయాం. పాస్‌వర్డ్ ఉంటే ముందు దాన్ని తీసేయండి.",
   "The policy must have between 1 and 100 pages.": "పాలసీలో 1 నుంచి 100 పేజీలు మాత్రమే ఉండాలి.",
@@ -311,7 +312,7 @@ function results() {
     h("section", { className: "top" }, h("h1", {}, title), deadline()),
     result.prepared && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().prepared),
     result.pages_read < result.pages_total && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().pages(result.pages_read, result.pages_total)),
-    live && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
+    (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
       busy(e.currentTarget, "", async () => {
         const response = await fetch(`api/jobs/${resultJob}/voice`);
         if (!response.ok) throw new Error(t().offline);
