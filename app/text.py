@@ -10,7 +10,9 @@ _NUMBER = re.compile(
     r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|\u0c32\u0c15\u0c4d\u0c37\u0c32?|\u0c15\u0c4b\u0c1f)?",
     re.I,
 )
-MIN_QUOTE = 8
+_ROW_END = re.compile(r"</tr>", re.I)
+# A full stop ends a sentence, except after a short form such as Rs. or No.
+_SENTENCE_END = re.compile(r"(?<!\bRs)(?<!\bNo)(?<!\bSec)(?<=[.?!\u0964])\s+", re.I)
 
 
 def plain(text: str) -> str:
@@ -23,9 +25,22 @@ def normalise(text: str) -> str:
     return re.sub(r"\s+", " ", _INVISIBLE.sub("", text)).casefold().strip()
 
 
-def contains(source: str, quote: str) -> bool:
-    wanted = normalise(quote).strip("\"' ")
-    return len(wanted) >= MIN_QUOTE and wanted in normalise(source)
+def pieces(text: str, shortest: int, longest: int) -> list[str]:
+    """Split text between sentences. Short sentences stay with the one before; longest is a target, not a hard limit."""
+    found = []
+    for sentence in _SENTENCE_END.split(plain(text)):
+        if found and (len(sentence) < shortest or len(found[-1]) < shortest) and len(found[-1]) + len(sentence) < longest:
+            found[-1] += " " + sentence
+        elif sentence:
+            found.append(sentence)
+    return found
+
+
+def passages(text: str) -> list[str]:
+    """Split one block of a policy: a table into its rows, a long paragraph into parts of about 400 characters."""
+    if _ROW_END.search(text):
+        return [row for row in map(plain, _ROW_END.split(text)) if row]
+    return pieces(text, 400, 400)
 
 
 def numbers(text: str) -> set[float]:

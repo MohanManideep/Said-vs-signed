@@ -1,0 +1,417 @@
+{
+ "early_payout": {
+  "pays_early": "no"
+ },
+ "facts:1": {
+  "notes": "Passages 4, 10, 11, 12, 13, 14, 15, 16, 19, 20, 26 state the figures.",
+  "frequency": {
+   "passage": 12,
+   "value": "yearly"
+  },
+  "instalment": {
+   "passage": 13,
+   "value": 100000
+  },
+  "paying_years": {
+   "passage": 11,
+   "value": 10
+  },
+  "term_years": {
+   "passage": 10,
+   "value": 20
+  },
+  "guaranteed_maturity": {
+   "passage": 20,
+   "value": 1200000
+  },
+  "projected_maturity": {
+   "passage": 26,
+   "value": 2000000
+  },
+  "free_look_days": {
+   "passage": 4,
+   "value": 30
+  }
+ },
+ "facts:2": {
+  "notes": "Passages [4], [10], [11], [12], [13], [15], [16], [20], [26] state the figures.",
+  "frequency": {
+   "passage": 12,
+   "value": "yearly"
+  },
+  "instalment": {
+   "passage": 13,
+   "value": 100000
+  },
+  "paying_years": {
+   "passage": 11,
+   "value": 10
+  },
+  "term_years": {
+   "passage": 10,
+   "value": 20
+  },
+  "guaranteed_maturity": {
+   "passage": 20,
+   "value": 1200000
+  },
+  "projected_maturity": {
+   "passage": 26,
+   "value": 2000000
+  },
+  "free_look_days": {
+   "passage": 4,
+   "value": 30
+  }
+ },
+ "is_promise:4": {
+  "promise": "yes"
+ },
+ "match:1:1": {
+  "passages": [],
+  "comparison": "The promise states that a one-time payment of Rs. 1,00,000 is sufficient and no further payments are required, likening it to a bank fixed deposit. The policy states that the premium is payable yearly for 10 years (passages 10, 11, 12, 13, 15).",
+  "best": null,
+  "verdict": "differs"
+ },
+ "match:1:2": {
+  "passages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "comparison": "The promise claims that a one-time payment of Rs. 1,00,000 is sufficient and no further payments are required, like a bank FD. The policy states the premium is payable yearly for 10 years (passages 11, 12, 13, 15), and the premium frequency is yearly (12), with a total of Rs. 1,00,000 per year. This contradicts the promise of a single payment.",
+  "best": 15,
+  "verdict": "differs"
+ },
+ "match:2:1": {
+  "passages": [
+   19,
+   20
+  ],
+  "comparison": "The promise states that the money will be doubled and that it is guaranteed. The policy states that the guaranteed maturity benefit is Rs. 12,00,000, which is 1.20 times the premiums, and the death benefit is Rs. 10,00,000. The illustrated amount of Rs. 20,00,000 is not guaranteed.",
+  "best": 20,
+  "verdict": "differs"
+ },
+ "match:3:1": {
+  "passages": [
+   31,
+   32
+  ],
+  "comparison": "The promise claims that the total amount can be withdrawn at any time without any deductions. The policy states that if you surrender after two full years, the surrender value is 30% of the total premiums paid, and the surrender value rises each year, but it does not guarantee full withdrawal without deductions.",
+  "best": 31,
+  "verdict": "differs"
+ },
+ "match:4:1": {
+  "passages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "comparison": "The promise offers a five lakh interest-free loan within a month if the policy is taken, but the policy does not mention any loan facility or interest-free credit.",
+  "best": null,
+  "verdict": "not_found"
+ },
+ "match:4:2": {
+  "passages": [
+   29,
+   30
+  ],
+  "comparison": "The promise states that taking the policy will result in a five lakh interest-free loan within a month. The policy passages on stopping early (29, 30) discuss policy lapse and surrender value if premiums are stopped or surrendered after two years, but do not mention any loan facility.",
+  "best": null,
+  "verdict": "not_found"
+ },
+ "match:5:1": {
+  "passages": [
+   19
+  ],
+  "comparison": "The promise states that there will be a ten lakh life cover. Passage 19 states that the death benefit is the sum assured on death of Rs. 10,00,000 plus any bonuses declared.",
+  "best": 19,
+  "verdict": "agrees"
+ },
+ "promises:1:1": {
+  "lines": [
+   {
+    "line": 1,
+    "english": "Hello sir, I am calling from Sample Life. I have a good savings plan for you.",
+    "who": "seller",
+    "kind": "small_talk",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 2,
+    "english": "Tell me. How many times do I have to pay money?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 3,
+    "english": "If you pay one lakh rupees once, that is enough, you do not have to pay again. This is exactly like a bank FD.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": 1,
+    "check": "other"
+   },
+   {
+    "line": 4,
+    "english": "Then how much will it come back?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 5,
+    "english": "Your money will be doubled, and that is guaranteed.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "guaranteed"
+   },
+   {
+    "line": 6,
+    "english": "If I need money in the middle, what then?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   }
+  ]
+ },
+ "promises:1:2": {
+  "lines": [
+   {
+    "line": 1,
+    "english": "Hello sir, I am calling from Sample Life. I have a good savings plan for you.",
+    "who": "seller",
+    "kind": "small_talk",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 2,
+    "english": "Tell me. How many times do I have to pay money?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 3,
+    "english": "If you pay one lakh rupees once, that is enough, you do not have to pay again. This is exactly like a bank FD.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": 1,
+    "check": "other"
+   },
+   {
+    "line": 4,
+    "english": "Then how much will it come back?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 5,
+    "english": "Your money will be doubled, and that is guaranteed.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "guaranteed"
+   },
+   {
+    "line": 6,
+    "english": "If I need money in the middle, what then?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   }
+  ]
+ },
+ "promises:7:1": {
+  "lines": [
+   {
+    "line": 7,
+    "english": "Whenever you want, you can take back the total amount of money, not even a single rupee will be cut.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "lock_in"
+   },
+   {
+    "line": 8,
+    "english": "Another thing, if you take this policy, we will give you a five lakh interest-free loan in a month.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 9,
+    "english": "Will there be life cover too?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 10,
+    "english": "There will be, sir, there will be a ten lakh life cover.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   }
+  ]
+ },
+ "promises:7:2": {
+  "lines": [
+   {
+    "line": 7,
+    "english": "Whenever you want, you can take back the total money, not a single rupee will be cut.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "lock_in"
+   },
+   {
+    "line": 8,
+    "english": "Another thing, if you take this policy, we will give you a five lakh interest-free loan in a month.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 9,
+    "english": "Life cover is also there?",
+    "who": "buyer",
+    "kind": "question",
+    "firm": "no",
+    "said_paying_years": null,
+    "check": "other"
+   },
+   {
+    "line": 10,
+    "english": "Yes sir, there will be a ten lakh life cover.",
+    "who": "seller",
+    "kind": "claim",
+    "firm": "yes",
+    "said_paying_years": null,
+    "check": "other"
+   }
+  ]
+ },
+ "recheck:4": {
+  "found": "no",
+  "passage": null
+ },
+ "second_look:1:2": {
+  "relation": "contradicts",
+  "passage": 15
+ },
+ "second_look:2:1": {
+  "relation": "contradicts",
+  "passage": 20
+ },
+ "second_look:3:1": {
+  "relation": "contradicts",
+  "passage": 31
+ },
+ "second_look:5:1": {
+  "relation": "supports",
+  "passage": 19
+ }
+}

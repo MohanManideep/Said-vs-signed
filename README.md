@@ -11,7 +11,18 @@ Built for the Sarvam Year-End Hackathon, Save More Money track.
 
 ## Status
 
-The app runs from start to finish on a made-up sample. **No Sarvam model has been run yet**, because we do not have an API key set up. The sample transcript and the model answers in `samples/` were written by hand. The app says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
+The app works from start to finish on real Sarvam models: a recorded Telugu call and a PDF go in, and the comparison comes out. So far it has been tried only on made-up policies and calls.
+
+| 25 December 2026, last two full runs | Result |
+|---|---|
+| Promises judged right by Sarvam 105B (11 made-up sales talks, two policies, 43 promises, each run twice) | 80 of 86 |
+| Shown as "not sure" | 3 |
+| Overlooked | 2 |
+| Called "differs" when "not in the policy" was the right answer | 1 |
+| Honest agents accused | 0 |
+| Sample policy read by Document AI | all 6 pages, tables included |
+
+Most of these cases were used to tune the prompts, so expect lower scores on new material. Answers also vary a little from run to run. The sample inside the app replays Sarvam 105B's saved answers, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
 
 ## How it works
 
@@ -20,11 +31,12 @@ The app runs from start to finish on a made-up sample. **No Sarvam model has bee
 3. You correct any wrong words.
 4. **Sarvam 105B** lists the promises, finds the clause for each, and reads the policy's figures.
 5. Our own code decides what to show:
-   - A promise or clause is used only if its exact words are in the source.
-   - A figure is used only if the number is in its quote.
+   - The model never writes a quote. We number the lines and policy passages, it answers with numbers, and we show the original words.
+   - A figure is used only if the number is in its passage and two readings agree.
    - Payment years are compared as numbers, whatever the model said.
-   - Other mismatches need a second, sceptical look by the model.
-   - "Not in the policy" needs two searches and every page read.
+   - Any other match or mismatch needs a second reader who does not see the first verdict.
+   - "Not in the policy" needs three searches, and every page read.
+   - "It may be more" is a hope, so it never counts against the agent.
    - Anything else is shown as "not sure".
 6. **Bulbul v4 Flash** reads the summary aloud in Telugu.
 

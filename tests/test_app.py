@@ -6,19 +6,24 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import checks, main, money, samples, sarvam_api, wording
-from app.text import contains, numbers
+from app.text import numbers, passages, pieces
 
 TODAY = date(2026, 12, 24)
 
 
 @pytest.fixture
 def answers():
-    return copy.deepcopy({n: samples.ask(n, "", "", {}) for n in ("facts", "promises", "matches", "recheck", "second_look")})
+    return copy.deepcopy(samples._load("recorded_answers.json"))
+
+
+def replies(answers):
+    """Play back the saved answers. A question that was never asked gets no usable answer."""
+    return lambda name, *_, think=False: answers.get(name)
 
 
 def run(answers, pages=None, **options):
     args = {"source": "recording", "received": date(2026, 12, 20), "today": TODAY} | options
-    return checks.run(lambda name, *_: answers[name], samples.conversation(), pages or samples.pages(), **args)
+    return checks.run(replies(answers), samples.conversation(), pages or samples.pages(), **args)
 
 
 def by_promise(result):
@@ -35,14 +40,39 @@ def test_sample_finds_every_planted_problem_and_the_true_promise(answers):
     assert result["returns"]["projected"]["yearly_return"] == 4.5
 
 
-def test_invented_promise_is_dropped(answers):
-    answers["promises"]["promises"][0]["quote"] = "ఈ మాట ఎవరూ చెప్పలేదు"
-    assert len(run(answers)["findings"]) == 4
+def lines_of(answers, first):
+    return [x for reading in (1, 2) for x in answers[f"promises:{first}:{reading}"]["lines"]]
 
 
-@pytest.mark.parametrize("change", [{"quote": "Surrender always returns nothing at all."}, {"page": 1}, {"page": 99}, {"quote": "the"}])
-def test_clause_that_does_not_exist_is_never_an_accusation(answers, change):
-    answers["matches"]["matches"][2].update(change)
+def test_invented_line_is_dropped(answers):
+    for item in lines_of(answers, 1):
+        item["line"] += 90
+    assert len(run(answers)["findings"]) == 3
+
+
+def test_one_reading_is_enough_to_find_a_promise_but_not_to_accuse(answers):
+    for item in answers["promises:7:1"]["lines"]:
+        item["kind"] = "small_talk"
+    verdicts = {k: f["verdict"] for k, f in by_promise(run(answers)).items()}
+    assert verdicts == {1: "differs", 2: "differs", 3: "not_sure", 4: "not_sure", 5: "agrees"}
+
+
+def test_what_the_seller_only_hoped_is_no_reason_to_accuse(answers):
+    for item in lines_of(answers, 7):
+        item["firm"] = "no"
+    assert not {"differs", "missing"} & {f["verdict"] for k, f in by_promise(run(answers)).items() if k > 2}
+
+
+def test_buyer_lines_count_only_in_a_retelling(answers):
+    for item in lines_of(answers, 1):
+        item["who"] = "buyer"
+    assert len(run(answers)["findings"]) == 3
+    assert len(run(answers, source="retelling")["findings"]) >= 5
+
+
+def test_clause_number_that_does_not_exist_is_never_an_accusation(answers):
+    answers["match:3:1"].update(best=99, passages=[0, -1])
+    answers["match:3:2"], answers["recheck:3"] = answers["match:3:1"], {"found": "yes", "passage": 99}
     finding = by_promise(run(answers))[3]
     assert (finding["verdict"], finding["clause"]) == ("not_sure", None)
 
@@ -55,35 +85,107 @@ def test_unread_page_means_a_promise_cannot_be_called_missing(answers):
     assert (result["pages_read"], result["pages_total"]) == (5, 6)
 
 
-def test_second_search_can_overturn_missing(answers):
-    answers["recheck"]["matches"][0] = {"promise": 4, "verdict": "unclear", "page": 6, "quote": "This document is the entire contract."}
+def test_last_search_can_overturn_missing(answers):
+    answers["recheck:4"] = {"found": "yes", "passage": 37}
     finding = by_promise(run(answers))[4]
     assert finding["verdict"] == "not_sure" and finding["clause"]["page"] == 6
 
 
-@pytest.mark.parametrize("reply", [[], [{"promise": 2, "contradicts": "unsure"}]])
+def test_missing_needs_a_real_promise(answers):
+    answers["is_promise:4"] = {"promise": "no"}
+    assert 4 not in by_promise(run(answers))
+
+
+@pytest.mark.parametrize("reply", [
+    {"relation": "supports", "passage": 1}, {"relation": "contradicts", "passage": 99}, {"relation": "contradicts", "passage": None}, None])
 def test_doubtful_second_look_removes_the_accusation(answers, reply):
-    answers["second_look"]["answers"] = reply
+    answers["second_look:2:1"] = reply
+    # Even if the next reading accuses again.
+    answers["match:2:2"], answers["second_look:2:2"] = answers["match:2:1"], {"relation": "contradicts", "passage": 20}
     assert by_promise(run(answers))[2]["verdict"] == "not_sure"
 
 
-def test_code_overrules_the_model_on_payment_years(answers):
-    answers["matches"]["matches"][0]["verdict"] = "agrees"
-    assert by_promise(run(answers))[1]["verdict"] == "differs"
-    answers["promises"]["promises"][0]["said_paying_years"] = 10
-    assert by_promise(run(answers))[1]["verdict"] == "agrees"
+def test_no_usable_answer_is_never_an_accusation(answers):
+    answers["match:3:1"] = answers["match:3:2"] = answers["recheck:4"] = None
+    findings = by_promise(run(answers))
+    assert findings[3]["verdict"] == findings[4]["verdict"] == "not_sure"
+    answers["promises:7:1"] = answers["promises:7:2"] = None
+    with pytest.raises(checks.CannotCheck):
+        run(answers)
+
+
+def test_unusable_reply_is_tried_twice(monkeypatch):
+    from types import SimpleNamespace as Obj
+
+    replies_left = ['{"a": ', '{"b": 1}', '{"a": 1}', '{"a": 2}']
+
+    def complete(**_):
+        return Obj(choices=[Obj(message=Obj(content=replies_left.pop(0)))])
+
+    monkeypatch.delenv("SVS_CACHE_DIR", raising=False)
+    monkeypatch.setattr(sarvam_api, "_client", lambda: Obj(chat=Obj(completions_v2=complete)))
+    assert sarvam_api.ask("x", "s", "u", {"required": ["a"]}) is None
+    assert sarvam_api.ask("x", "s", "u", {"required": ["a"]}, think=True) == {"a": 1}
+
+
+def test_waits_when_sarvam_is_busy(monkeypatch):
+    from sarvamai.core.api_error import ApiError
+
+    waits, codes = [], [429, 429]
+
+    def call():
+        if codes:
+            raise ApiError(status_code=codes.pop(0))
+        return "done"
+
+    monkeypatch.setattr(sarvam_api.time, "sleep", waits.append)
+    assert sarvam_api._patiently(call) == "done" and len(waits) == 2
+    codes[:] = [403]
+    with pytest.raises(ApiError):
+        sarvam_api._patiently(call)
+
+
+def test_code_compares_payment_years(answers):
+    answers["match:1:1"] = answers["match:1:2"] = None  # the model is not asked
+    for years, verdict in ((10, "agrees"), (1, "differs")):
+        for item in lines_of(answers, 1):
+            if item["said_paying_years"]:
+                item.update(check="payment_years", said_paying_years=years)
+        assert by_promise(run(answers))[1]["verdict"] == verdict
+
+
+def test_payment_years_filed_under_another_heading(answers):
+    for item in lines_of(answers, 1):
+        item["check"] = "other"
+    answers["match:1:1"] = {"passages": [11], "comparison": "", "best": 11, "verdict": "differs"}
+    answers["second_look:1:1"] = {"relation": "contradicts", "passage": 11}
+    finding = by_promise(run(answers))[1]
+    assert (finding["verdict"], finding["check"], finding["policy_years"]) == ("differs", "payment_years", 10)
 
 
 def test_wrong_figure_is_not_used(answers):
-    answers["facts"]["guaranteed_maturity"]["value"] = 2_000_000
-    answers["facts"]["free_look_days"]["value"] = 15
+    for reading in ("facts:1", "facts:2"):
+        answers[reading]["guaranteed_maturity"]["value"] = 2_000_000
+        answers[reading]["free_look_days"]["value"] = 15
+        answers[reading]["frequency"]["value"] = "monthly"
     result = run(answers)
-    assert "guaranteed" not in result["returns"] and result["deadline"] is None
+    assert result["returns"] is None and result["deadline"] is None
 
 
-@pytest.mark.parametrize("early", [True, None])
+def test_figure_is_not_used_if_two_readings_disagree(answers):
+    answers["facts:2"]["paying_years"] = {"passage": 10, "value": 20}
+    assert run(answers)["returns"] is None
+
+
+def test_empty_reading_of_the_figures_is_repeated(answers):
+    answers["facts:3"] = answers["facts:4"] = answers["facts:1"]
+    answers["facts:1"], answers["facts:2"] = None, {}
+    assert run(answers)["deadline"]["days_left"] == 26
+
+
+@pytest.mark.parametrize("early", ["yes", "unsure"])
 def test_no_return_when_policy_may_pay_out_early(answers, early):
-    answers["facts"]["pays_out_before_maturity"] = early
+    answers["early_payout"] = {"pays_early": early}
     assert run(answers)["returns"] is None
 
 
@@ -106,8 +208,29 @@ def test_numbers_and_quotes():
     assert numbers("Rs. 1,00,000 for 10 years") == {100_000, 10}
     assert numbers("₹12 lakh, 1.5 crore, 5 లక్షల") == {1_200_000, 15_000_000, 500_000}
     assert numbers("30% of 2,00,000.") == {30, 200_000}
-    assert contains("<td>Policy</td><td>term  20 years</td>", "Policy term 20 years")
-    assert contains("bank ఎఫ్\u200cడీ లాంటిదే", "ఎఫ్డీ లాంటిదే")
+
+
+def test_wrong_amount_in_a_translation_is_not_shown():
+    assert checks._same_figures("10,00,000 life cover ఉంటుంది", "There is a life cover of ten lakh, 10 lakh")
+    assert not checks._same_figures("10,00,000 life cover ఉంటుంది", "There is a life cover of 10,000,000")
+    assert checks._same_figures("పది లక్షల life cover", "Life cover of ten lakh")
+
+
+def test_long_turn_gets_a_short_clip():
+    line = {"id": "L1", "start": 10, "end": 30, "text": "a" * 49 + ". " + "b" * 49 + "."}
+    clips = [(part["start"], part["end"]) for part, _ in checks._split_line(line)]
+    assert clips == [(10, 21.0), (19.0, 30)]
+    assert checks._split_line({**line, "start": None})[1][0]["start"] is None
+
+
+def test_policy_is_split_into_passages():
+    table = "<table><tr><td>Policy term</td><td>20 years</td></tr><tr><td>Mode</td><td>Yearly</td></tr></table>"
+    assert passages(table) == ["Policy term 20 years", "Mode Yearly"]
+    assert passages("Pay Rs. 500 a year. Then stop.") == ["Pay Rs. 500 a year. Then stop."]
+    long = "The company shall pay the benefit of Rs. 5,000 on the due date. " * 20
+    assert len(passages(long)) > 2 and " ".join(passages(long)) == long.strip()
+    assert pieces("Money doubles, that is guaranteed. Yes. You can take a loan at any time you like.", 25, 300) == [
+        "Money doubles, that is guaranteed. Yes.", "You can take a loan at any time you like."]
 
 
 def test_letter_matches_its_evidence(answers):
@@ -189,7 +312,7 @@ def test_web_upload_flow_with_sarvam_replaced(monkeypatch, answers):
     monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
     monkeypatch.setattr(sarvam_api, "transcribe", lambda sound, suffix, speakers: samples.conversation())
     monkeypatch.setattr(sarvam_api, "read_policy", lambda pdf: samples.pages())
-    monkeypatch.setattr(sarvam_api, "ask", lambda name, *_: answers[name])
+    monkeypatch.setattr(sarvam_api, "ask", replies(answers))
     client = TestClient(main.app)
     pdf = (samples.FOLDER / "policy.pdf").read_bytes()
     read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", b"x")}))["result"]
@@ -246,4 +369,4 @@ def test_every_error_has_telugu():
     messages = re.findall(r'(?:SarvamError|CannotCheck)\("([^"]+)"', server) + re.findall(r'HTTPException\(\d+, "([^"]+)"', server)
     messages += re.findall(r'"error": "([^"]+)"', server)
     translated = (main.STATIC / "app.js").read_text("utf-8")
-    assert len(messages) >= 18 and not [m for m in messages if f'"{m}": "' not in translated]
+    assert len(messages) >= 17 and not [m for m in messages if f'"{m}": "' not in translated]

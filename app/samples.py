@@ -17,6 +17,6 @@ def pages() -> list[dict]:
     return _load("policy_pages.json")
 
 
-def ask(name, system, user, schema) -> dict:
-    """Answers written by hand, in the format we ask Sarvam 105B for."""
-    return _load("handwritten_answers.json")[name]
+def ask(name, system, user, schema, think=False) -> dict:
+    """What Sarvam 105B really answered for this sample, saved by evals/record.py."""
+    return _load("recorded_answers.json")[name]

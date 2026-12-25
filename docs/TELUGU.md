@@ -108,7 +108,7 @@ Claude wrote this Telugu. A Telugu speaker should read all of it before the app 
 | Copy letter | లేఖ కాపీ చేయండి |
 | Copied | కాపీ అయింది |
 | Download letter | లేఖ డౌన్‌లోడ్ చేయండి |
-| This is a made-up sale and policy. The transcript and matches were written by hand. No Sarvam model has run on this sample. | ఇది కల్పిత సంభాషణ, కల్పిత పాలసీ. మాటలు, పోలికలు చేతితో రాసినవి. ఈ నమూనాపై Sarvam మోడల్ ఇంకా పని చేయలేదు. |
+| This is a made-up sale and policy. We wrote the conversation. The matches are Sarvam 105B's real answers, saved earlier. | ఇది కల్పిత సంభాషణ, కల్పిత పాలసీ. మాటలు మేము రాసినవి. పోలికలు Sarvam 105B ఇచ్చిన నిజమైన జవాబులు, ముందుగా సేవ్ చేసినవి. |
 | We could read only [1] of [2] pages, so we cannot say that a promise is missing. | [2] పేజీల్లో [1] మాత్రమే చదవగలిగాం. అందుకే ఏదైనా హామీ పాలసీలో లేదని చెప్పలేం. |
 | Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed పొరపాట్లు చేయవచ్చు. ఇది న్యాయ లేదా ఆర్థిక సలహా కాదు. |
 | We could not reach the server. Please try again. | సర్వర్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి. |

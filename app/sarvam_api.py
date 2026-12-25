@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import os
+import random
 import re
 import tempfile
 import time
@@ -18,6 +19,19 @@ KEYTERMS = ["premium", "policy", "FD", "guaranteed", "maturity", "surrender", "b
 
 class SarvamError(RuntimeError):
     pass
+
+
+def _patiently(call):
+    """Wait and try again when Sarvam's limit on requests per minute is reached."""
+    from sarvamai.core.api_error import ApiError
+
+    for wait in (3, 6, 12, 20, 30, None):
+        try:
+            return call()
+        except ApiError as error:
+            if error.status_code != 429 or wait is None:
+                raise
+            time.sleep(wait + random.random() * 3)  # nosec B311: only spreads out the retries
 
 
 def has_key() -> bool:
@@ -39,6 +53,8 @@ def _cached(kind: str, key: bytes, make):
     if path.exists():
         return json.loads(path.read_text("utf-8"))
     value = make()
+    if value is None:
+        return None
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False), "utf-8")
     return value
@@ -163,25 +179,37 @@ def parse_reply(content: str) -> dict:
     return json.loads(content)
 
 
-def ask(name: str, system: str, user: str, schema: dict) -> dict:
-    def call():
-        reply = _client().chat.completions_v2(
-            model="sarvam-105b",
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-            temperature=0,
-            reasoning_effort="low",
-            max_tokens=4096,
-            response_format={"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}},
-        )
-        choice = reply.choices[0]
-        if choice.finish_reason == "length":
-            raise SarvamError("The answer was cut short. Try a shorter recording.")
-        try:
-            return parse_reply(choice.message.content or "")
-        except ValueError as error:
-            raise SarvamError("Sarvam's answer could not be read.") from error
+def ask(name: str, system: str, user: str, schema: dict, think: bool = False) -> dict | None:
+    """One question to Sarvam 105B. None means that the reply could not be used, even after a second try.
 
-    return _cached(name, json.dumps([system, user, schema], ensure_ascii=False).encode(), call)
+    With a response format the model answers at once. Without one it reasons first, which is slower but more careful.
+    It sometimes reasons past the length limit, so the second try is always a quick one.
+    """
+    shape = {"name": name.split(":")[0], "strict": True, "schema": schema}
+    quick = {"response_format": {"type": "json_schema", "json_schema": shape}}
+    slow_note = "\n\nThink briefly. Then reply with only one JSON object that follows this schema:\n" + json.dumps(schema)
+    tries = [(system + slow_note, {}, 0), (system, quick, 0)] if think else [(system, quick, 0), (system, quick, 0.3)]
+
+    def call():
+        client = _client()
+        for instructions, options, temperature in tries:
+            reply = _patiently(lambda i=instructions, o=options, t=temperature: client.chat.completions_v2(
+                model="sarvam-105b",
+                messages=[{"role": "system", "content": i}, {"role": "user", "content": user}],
+                temperature=t,
+                reasoning_effort="low",
+                max_tokens=4096,
+                **o,
+            ))
+            try:
+                answer = parse_reply(reply.choices[0].message.content or "")
+            except ValueError:
+                continue
+            if isinstance(answer, dict) and all(field in answer for field in schema.get("required", [])):
+                return answer
+        return None
+
+    return _cached(name.split(":")[0], json.dumps([name, tries, user], ensure_ascii=False).encode(), call)
 
 
 def speak(text: str) -> bytes:

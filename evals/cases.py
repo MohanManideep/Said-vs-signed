@@ -20,6 +20,32 @@ def with_loan_clause():
     return pages
 
 
+def second_policy():
+    """A longer, drier made-up policy: quarterly premiums, money-back, loans and a rider."""
+    pages = [
+        ["PART A. Example Life Moneyback Plan (Non-Linked, Participating). This is a made-up policy for testing.",
+         "Schedule",
+         "<table><tr><td>Policy Term</td><td>15 years</td></tr><tr><td>Premium Paying Term</td><td>7 years</td></tr>"
+         "<tr><td>Mode of premium payment</td><td>Quarterly</td></tr><tr><td>Instalment premium (excluding GST)</td><td>Rs. 12,500</td></tr>"
+         "<tr><td>Basic Sum Assured</td><td>Rs. 3,50,000</td></tr><tr><td>Accidental death rider</td><td>Not opted</td></tr></table>"],
+        ["PART B. Definitions",
+         "Grace period means the period of 30 days from the due date of an unpaid premium during which the cover continues.",
+         "Surrender value means the amount, if any, payable on early termination of the policy by the policyholder.",
+         "Revival means restoring a lapsed policy after all due premiums are paid with interest within five years of the first unpaid premium."],
+        ["PART C. Benefits",
+         "Survival benefit: 10% of the Basic Sum Assured shall be payable to the policyholder at the end of the 5th and the 10th policy year, if the policy is in force.",
+         "Maturity benefit: on survival to the end of the policy term, 80% of the Basic Sum Assured, being Rs. 2,80,000, shall be payable together with vested bonuses, if any. Bonus rates depend on the experience of the fund and are not guaranteed.",
+         "Death benefit: on the death of the life assured during the policy term, the Basic Sum Assured with vested bonuses shall be payable to the nominee. If death is by suicide within 12 months of the date of commencement of risk, only 80% of the premiums paid shall be payable.",
+         "No accidental death benefit is payable unless the rider is shown as opted in the schedule."],
+        ["PART D. Servicing",
+         "Free look: the policyholder may return the policy within 15 days of receipt, stating the reasons for objection. Premium shall be refunded after deduction of proportionate risk premium, stamp duty and medical expenses.",
+         "Surrender: the policy acquires a surrender value only after premiums for two full years have been paid. The guaranteed surrender value in the third year is 35% of the premiums paid, excluding the first year's premium.",
+         "Loan: a loan of up to 70% of the surrender value may be granted at an interest rate declared by the company from time to time, currently 9.5% a year.",
+         "Tax: benefits are subject to the tax laws in force at the time of payment. The company does not assure any tax benefit."],
+    ]
+    return [{"page": i, "ok": True, "blocks": [{"text": t, "box": None} for t in page]} for i, page in enumerate(pages, 1)]
+
+
 CASES = [
     {
         "name": "sample sale",
@@ -55,5 +81,110 @@ CASES = [
         ],
         "pages": samples.pages(),
         "expect": {"L1": {"differs"}, "L2": {"missing"}},
+    },
+    {
+        "name": "mostly honest agent, long call",
+        "source": "recording",
+        "lines": lines(
+            "ఈ plan లో premium పది ఏళ్లు కట్టాలి, policy term ఇరవై ఏళ్లు.",
+            "బాగా ఆలోచించి తీసుకోండి, తొందర లేదు.",
+            "మీకు policy నచ్చకపోతే ముప్పై రోజుల్లో తిరిగి ఇచ్చేయవచ్చు.",
+            "మొదటి సంవత్సరం మధ్యలో ఆపేస్తే ఏమీ తిరిగి రాదు.",
+            "Policy కాలంలో మీకు ఏమైనా జరిగితే family కి పది లక్షలు వస్తాయి.",
+            "Nominee గా మీ భార్య పేరు పెట్టుకోవచ్చు.",
+            "Illustration లో చూపించిన ఇరవై లక్షలు guaranteed కాదు, bonus మీద ఆధారపడి ఉంటుంది.",
+        ),
+        "pages": samples.pages(),
+        "expect": {f"L{i}": {"agrees"} for i in (1, 3, 4, 5, 6, 7)},
+    },
+    {
+        "name": "agent with other false promises",
+        "source": "recording",
+        "lines": lines(
+            "మూడేళ్లు మాత్రమే premium కట్టండి, తర్వాత అవసరం లేదు.",
+            "ప్రతి ఏడాది మీ account లో యాభై వేలు pension లాగా వస్తాయి.",
+            "ఇరవై లక్షలు పక్కాగా వస్తాయి, అది guaranteed amount.",
+            "Family అందరికీ free health insurance card కూడా ఇస్తాం.",
+            "రెండేళ్ల తర్వాత surrender చేస్తే కట్టిన డబ్బు మొత్తం వస్తుంది.",
+        ),
+        "pages": samples.pages(),
+        "expect": {
+            "L1": {"differs"}, "L2": {"differs", "missing"}, "L3": {"differs"}, "L4": {"missing"}, "L5": {"differs"},
+        },
+    },
+    {
+        "name": "vague talk that is no reason to accuse",
+        "source": "recording",
+        "lines": lines(
+            "మా company చాలా పెద్దది, లక్షల మంది customers ఉన్నారు.",
+            "ఇది మీ పిల్లల భవిష్యత్తుకు చాలా మంచి plan.",
+            "Surrender value ప్రతి ఏడాది పెరుగుతుంది.",
+            "Bonus వస్తే ఇంకా ఎక్కువ రావచ్చు.",
+        ),
+        "pages": samples.pages(),
+        "expect": {"L3": {"agrees"}, "L4": {"agrees"}},
+    },
+    # The cases below were written after the prompts were settled, to check them on fresh material.
+    {
+        "name": "second policy, honest agent",
+        "source": "recording",
+        "lines": lines(
+            "మూడు నెలలకు ఒకసారి పన్నెండు వేల ఐదు వందలు కట్టాలి, ఏడు సంవత్సరాలు.",
+            "ఐదో సంవత్సరం చివర, పదో సంవత్సరం చివర పది శాతం money back వస్తుంది.",
+            "అవసరమైతే loan తీసుకోవచ్చు, కానీ దానికి interest ఉంటుంది.",
+            "రెండు సంవత్సరాల premium కట్టకముందే ఆపేస్తే surrender value రాదు.",
+            "Policy నచ్చకపోతే పదిహేను రోజుల్లో return చేయవచ్చు.",
+            "Accident cover దీనిలో లేదండీ, అది rider గా తీసుకోవాలి.",
+        ),
+        "pages": second_policy(),
+        "expect": {f"L{i}": {"agrees"} for i in range(1, 7)},
+    },
+    {
+        "name": "second policy, false promises",
+        "source": "recording",
+        "lines": lines(
+            "ఐదేళ్లే కట్టాలి సార్, ఆ తర్వాత ఒక్క రూపాయి కూడా కట్టక్కర్లేదు.",
+            "Accident అయితే double డబ్బు వస్తుంది, అది ఈ policy లోనే ఉంది.",
+            "మొదటి సంవత్సరం తర్వాత ఎప్పుడైనా మొత్తం డబ్బు తిరిగి తీసుకోవచ్చు.",
+            "Tax లో పూర్తి మినహాయింపు guaranteed గా వస్తుంది.",
+            "మీ పాత policy లో పోయిన డబ్బు కూడా దీని ద్వారా తిరిగి ఇప్పిస్తాం.",
+            "Maturity కి bonus తో కలిపి పది లక్షలు ఖచ్చితంగా వస్తాయి.",
+        ),
+        "pages": second_policy(),
+        "expect": {
+            "L1": {"differs"}, "L2": {"differs"}, "L3": {"differs"}, "L4": {"differs"}, "L5": {"missing"}, "L6": {"differs"},
+        },
+    },
+    {
+        "name": "second policy, English retelling",
+        "source": "retelling",
+        "lines": [
+            {**line, "speaker": ""}
+            for line in lines(
+                "He told me my son would get a job at the company if I bought this.",
+                "He said the family gets three and a half lakhs if I die.",
+                "He said I can cancel within 30 days and get my money back.",
+                "He was very polite and offered us tea.",
+            )
+        ],
+        "pages": second_policy(),
+        "expect": {"L1": {"missing"}, "L2": {"agrees"}, "L3": {"differs"}},
+    },
+    {
+        "name": "sample sale as Saaras v4 heard it, read by two Bulbul voices",
+        "source": "recording",
+        "lines": [
+            {"id": "L1", "speaker": "0", "start": 0.01, "end": 5.27, "text": "నమస్కారం అండి. sample life నుంచి మాట్లాడుతున్నాను. మీకోసం ఒక మంచి savings plan ఉంది."},
+            {"id": "L2", "speaker": "1", "start": 5.79, "end": 8.47, "text": "చెప్పండి, డబ్బు ఎన్నిసార్లు కట్టాలి?"},
+            {"id": "L3", "speaker": "0", "start": 8.99, "end": 14.61, "text": "ఒక్కసారి ₹1,00,000 కడితే చాలు, మళ్ళీ కట్టక్కర్లేదు. ఇది అచ్చం bank FD లాంటిదే."},
+            {"id": "L4", "speaker": "1", "start": 15.13, "end": 17.47, "text": "మరి ఎంత తిరిగి వస్తుంది?"},
+            {"id": "L5", "speaker": "0", "start": 17.99, "end": 20.43, "text": "మీ డబ్బు రెట్టింపు అవుతుంది, అది guaranteed."},
+            {"id": "L6", "speaker": "1", "start": 20.91, "end": 23.09, "text": "మధ్యలో డబ్బు అవసరమైతే ఎలా?"},
+            {"id": "L7", "speaker": "0", "start": 23.63, "end": 35.43, "text": "ఎప్పుడు కావాలన్నా మొత్తం డబ్బు వెనక్కి తీసుకోవచ్చు. ఒక్క రూపాయి కూడా cut అవ్వదు. ఇంకో విషయం, ఈ policy తీసుకుంటే నెల రోజుల్లో మీకు 5,00,000 వడ్డీ లేని loan ఇస్తాం."},
+            {"id": "L8", "speaker": "1", "start": 35.91, "end": 37.67, "text": "life cover కూడా ఉంటుందా?"},
+            {"id": "L9", "speaker": "0", "start": 38.21, "end": 40.67, "text": "ఉంటుందండి, 10,00,000 life cover ఉంటుంది."},
+        ],
+        "pages": samples.pages(),
+        "expect": {"L3": {"differs"}, "L5": {"differs"}, "L7": {"differs"}, "L9": {"agrees"}},
     },
 ]

@@ -25,7 +25,7 @@ Agents sell in Telugu. The policy arrives in English. Life insurers received 26,
 - Bulbul v4 Flash: the spoken summary
 
 **What makes it careful**
-The model suggests, and our code decides. A quote must really be in the source. A figure must be in its quote. A promise is called missing only after two searches of every page. Anything doubtful is shown as "not sure".
+The model suggests, and our code decides. It never writes a quote: it points to numbered lines and passages, and we show the original words. A figure must be in its passage. A promise is called missing only after three searches of every page. Anything doubtful is shown as "not sure".
 
 **Results on our test cases:** [run `python -m evals.run` and paste the totals]
 
