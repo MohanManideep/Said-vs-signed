@@ -14,7 +14,7 @@ from pathlib import Path
 from app import checks, samples, sarvam_api
 from app.text import normalise
 
-from .cases import CASES
+from .cases import CASES, script
 
 ACCUSE = {"differs", "missing"}
 
@@ -64,7 +64,7 @@ def main():
             print(f"Policy page {got['page']}: read={got['ok']}, words matching {similarity(checks.page_text(got), checks.page_text(real)):.0%}")
     if options.audio:
         heard = sarvam_api.transcribe(options.audio.read_bytes(), options.audio.suffix.lower(), 2)
-        wanted = " ".join(x["text"] for x in samples.conversation())
+        wanted = " ".join(x["text"] for x in script())
         for line in heard:
             print(f"  [{line['speaker']}] {line['start']}-{line['end']}: {line['text']}")
         print(f"Words matching the script: {similarity(' '.join(x['text'] for x in heard), wanted):.0%}")

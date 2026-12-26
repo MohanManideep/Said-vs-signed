@@ -10,6 +10,7 @@ def _load(name):
 
 
 def conversation() -> list[dict]:
+    """What Saaras v4 really heard in samples/call.mp3, which two Bulbul voices read from agent_script.md. The English is ours."""
     return _load("conversation.json")
 
 

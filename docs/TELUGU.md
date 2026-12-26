@@ -63,7 +63,8 @@ Claude wrote this Telugu. A Telugu speaker should read all of it before the app 
 | Date you received the policy (optional) | పాలసీ మీకు అందిన తేదీ (తప్పనిసరి కాదు) |
 | We use this to count the days left to cancel. | రద్దు చేసుకోవడానికి ఎన్ని రోజులున్నాయో దీనితో లెక్కిస్తాం. |
 | Check my policy | నా పాలసీని పరిశీలించండి |
-| Try a sample | నమూనా చూడండి |
+| Hear a sample call | నమూనా కాల్ వినండి |
+| No policy with you? Listen to a made-up sales call and see what the policy really says. | మీ దగ్గర పాలసీ లేదా? ఒక కల్పిత కాల్ విని, పాలసీలో నిజంగా ఏముందో చూడండి. |
 | Checking your own files is not switched on yet. You can try the sample. | మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు. |
 | Reading your files. This can take a few minutes. | మీ ఫైళ్లు చదువుతున్నాం. కొన్ని నిమిషాలు పట్టవచ్చు. |
 | Comparing every promise with the policy. | ప్రతి హామీని పాలసీతో పోలుస్తున్నాం. |
@@ -112,7 +113,7 @@ Claude wrote this Telugu. A Telugu speaker should read all of it before the app 
 | Copy letter | లేఖ కాపీ చేయండి |
 | Copied | కాపీ అయింది |
 | Download letter | లేఖ డౌన్‌లోడ్ చేయండి |
-| This is a made-up sale and policy. We wrote the conversation. The matches are Sarvam 105B's real answers, saved earlier. | ఇది కల్పిత సంభాషణ, కల్పిత పాలసీ. మాటలు మేము రాసినవి. పోలికలు Sarvam 105B ఇచ్చిన నిజమైన జవాబులు, ముందుగా సేవ్ చేసినవి. |
+| This sale and policy are made up, and two AI voices read the call. The words heard and the matches are what Sarvam's models really answered, saved earlier. | ఈ కాల్, పాలసీ కల్పితం. కాల్‌ను రెండు AI గొంతులు చదివాయి. విన్న మాటలు, పోలికలు Sarvam మోడల్స్ ఇచ్చిన నిజమైన జవాబులు, ముందుగా సేవ్ చేసినవి. |
 | We could read only [1] of [2] pages, so we cannot say that a promise is missing. | [2] పేజీల్లో [1] మాత్రమే చదవగలిగాం. అందుకే ఏదైనా హామీ పాలసీలో లేదని చెప్పలేం. |
 | Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed పొరపాట్లు చేయవచ్చు. ఇది న్యాయ లేదా ఆర్థిక సలహా కాదు. |
 | We could not reach the server. Please try again. | సర్వర్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి. |

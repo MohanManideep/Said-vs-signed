@@ -50,3 +50,5 @@ Written with Claude Code.
 - A button shares the result with family.
 - Three new sales talks and a third policy, in the style of a real income plan. First try: 23 of 30 right over two runs, 3 not sure, 3 overlooked, 1 wrong. Two causes, both fixed: the app dropped "hospital costs are covered" and "it is a government scheme" as if they were chatter, and it could call a promise missing after it had already found the subject in the policy.
 - Our test call with added noise at phone quality was still understood, figures included. Both voices in it are Bulbul's, so a call between real people is still to be tested.
+- The sample is now a call you can hear. Before, we wrote its text ourselves. Now Saaras v4 transcribed a call read by two Bulbul voices, and every promise plays from that recording. English readers get a translation of each line, which we wrote.
+- The README now starts with the live app, a short demo and the reason for building this.

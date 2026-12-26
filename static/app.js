@@ -9,7 +9,7 @@ const TEXT = {
     recording: "Call or meeting recording", record: "Start recording", stop: "Stop recording", recorded: "Recorded",
     speakHint: "Say what the agent promised, in Telugu.", typed: "What did the agent promise? One promise per line.",
     pdf: "Policy PDF, or photos of the pages", photos: "Take one clear photo of each page and choose them in order.", chosen: n => `${n} photos`, received: "Date you received the policy (optional)", receivedHint: "We use this to count the days left to cancel.",
-    check: "Check my policy", sample: "Try a sample",
+    check: "Check my policy", sample: "Hear a sample call", sampleHint: "No policy with you? Listen to a made-up sales call and see what the policy really says.",
     noKey: "Checking your own files is not switched on yet. You can try the sample.",
     reading: "Reading your files. This can take a few minutes.", comparing: "Comparing every promise with the policy.",
     review: "Did we hear this right?", reviewIntro: "Fix any wrong words before we compare them with the policy.",
@@ -29,7 +29,7 @@ const TEXT = {
     moneyHint: "This is before tax. It does not count the value of the life cover.",
     letter: "Your cancellation letter", letterHint: "Fill in the parts in [brackets] and read it before you send it. We do not send it for you.",
     copy: "Copy letter", copied: "Copied", download: "Download letter",
-    prepared: "This is a made-up sale and policy. We wrote the conversation. The matches are Sarvam 105B's real answers, saved earlier.",
+    prepared: "This sale and policy are made up, and two AI voices read the call. The words heard and the matches are what Sarvam's models really answered, saved earlier.",
     pages: (a, b) => `We could read only ${a} of ${b} pages, so we cannot say that a promise is missing.`,
     foot: "Said vs Signed can make mistakes. It is not legal or financial advice.", offline: "We could not reach the server. Please try again.",
     mic: "We could not use your microphone. Allow it in the browser, or type instead.", needPdf: "Add your policy PDF or photos.", badPhoto: "We could not open this photo. Take it again, or choose another one.", needSaid: "Add what the agent said.",
@@ -42,7 +42,7 @@ const TEXT = {
     recording: "కాల్ లేదా మీటింగ్ రికార్డింగ్", record: "రికార్డ్ చేయండి", stop: "ఆపండి", recorded: "రికార్డ్ అయింది",
     speakHint: "ఏజెంట్ ఏం హామీ ఇచ్చారో తెలుగులో చెప్పండి.", typed: "ఏజెంట్ ఏం హామీ ఇచ్చారు? ఒక్కో లైన్‌లో ఒక్కటి రాయండి.",
     pdf: "పాలసీ PDF, లేదా పేజీల ఫోటోలు", photos: "ప్రతి పేజీకి ఒక స్పష్టమైన ఫోటో తీసి, వరుసగా ఎంచుకోండి.", chosen: n => `${n} ఫోటోలు`, received: "పాలసీ మీకు అందిన తేదీ (తప్పనిసరి కాదు)", receivedHint: "రద్దు చేసుకోవడానికి ఎన్ని రోజులున్నాయో దీనితో లెక్కిస్తాం.",
-    check: "నా పాలసీని పరిశీలించండి", sample: "నమూనా చూడండి",
+    check: "నా పాలసీని పరిశీలించండి", sample: "నమూనా కాల్ వినండి", sampleHint: "మీ దగ్గర పాలసీ లేదా? ఒక కల్పిత కాల్ విని, పాలసీలో నిజంగా ఏముందో చూడండి.",
     noKey: "మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు.",
     reading: "మీ ఫైళ్లు చదువుతున్నాం. కొన్ని నిమిషాలు పట్టవచ్చు.", comparing: "ప్రతి హామీని పాలసీతో పోలుస్తున్నాం.",
     review: "మేము సరిగ్గా విన్నామా?", reviewIntro: "పాలసీతో పోల్చే ముందు తప్పు పదాలు ఉంటే సరిచేయండి.",
@@ -62,7 +62,7 @@ const TEXT = {
     moneyHint: "ఇది పన్నుకు ముందు లెక్క. లైఫ్ కవర్ విలువ ఇందులో కలపలేదు.",
     letter: "పాలసీ రద్దు లేఖ", letterHint: "[బ్రాకెట్లలో] ఉన్నవి నింపి, పంపే ముందు చదవండి. మేము దీన్ని పంపము.",
     copy: "లేఖ కాపీ చేయండి", copied: "కాపీ అయింది", download: "లేఖ డౌన్‌లోడ్ చేయండి",
-    prepared: "ఇది కల్పిత సంభాషణ, కల్పిత పాలసీ. మాటలు మేము రాసినవి. పోలికలు Sarvam 105B ఇచ్చిన నిజమైన జవాబులు, ముందుగా సేవ్ చేసినవి.",
+    prepared: "ఈ కాల్, పాలసీ కల్పితం. కాల్‌ను రెండు AI గొంతులు చదివాయి. విన్న మాటలు, పోలికలు Sarvam మోడల్స్ ఇచ్చిన నిజమైన జవాబులు, ముందుగా సేవ్ చేసినవి.",
     pages: (a, b) => `${b} పేజీల్లో ${a} మాత్రమే చదవగలిగాం. అందుకే ఏదైనా హామీ పాలసీలో లేదని చెప్పలేం.`,
     foot: "Said vs Signed పొరపాట్లు చేయవచ్చు. ఇది న్యాయ లేదా ఆర్థిక సలహా కాదు.", offline: "సర్వర్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి.",
     mic: "మీ మైక్ వాడలేకపోయాం. బ్రౌజర్‌లో అనుమతించండి లేదా టైప్ చేయండి.", needPdf: "మీ పాలసీ PDF లేదా ఫోటోలు ఇవ్వండి.", badPhoto: "ఈ ఫోటో తెరవలేకపోయాం. మళ్ళీ తీయండి, లేదా వేరేది ఎంచుకోండి.", needSaid: "ఏజెంట్ చెప్పింది ఇవ్వండి.",
@@ -193,7 +193,8 @@ function start() {
     !live && h("p", { className: "soft", style: "margin-top:1.5rem" }, t().noKey),
     h("div", { className: "actions" },
       h("button", { type: "submit", className: live ? "main" : "", disabled: !live }, t().check),
-      h("button", { type: "button", className: live ? "" : "main", onclick: trySample }, t().sample)));
+      h("button", { type: "button", className: live ? "" : "main", onclick: trySample }, t().sample)),
+    h("p", { className: "soft" }, t().sampleHint));
   return [h("h1", {}, t().title), h("p", {}, t().intro), form];
 }
 
@@ -244,8 +245,8 @@ async function submit(event) {
 }
 async function trySample(event) {
   await busy(event.target, "", async mine => {
-    const data = await call("api/sample");
-    if (mine === run) { setSound(null); read = data; received = data.received; sample = true; show(review); }
+    const [data, heard] = await Promise.all([call("api/sample"), fetch("api/sample/call.mp3").then(r => r.ok ? r.blob() : null).catch(() => null)]);
+    if (mine === run) { setSound(heard); read = data; received = data.received; sample = true; show(review); }
   });
 }
 
@@ -255,10 +256,11 @@ function who(line) {
 }
 function review() {
   return [h("h1", {}, t().review), h("p", {}, t().reviewIntro),
-    sample && !live && h("p", { className: "notice" }, t().prepared),
+    sample && h("p", { className: "notice" }, t().prepared),
     h("ol", { className: "lines" }, read.lines.map(line => h("li", {},
       h("div", { className: "soft" }, who(line), " ", playButton(line) || (line.start !== null && line.start !== undefined ? clock(line.start) : "")),
-      h("textarea", { rows: 1, lang: "te", value: line.text, maxLength: 5000, readOnly: sample && !live, "aria-label": `${who(line)} ${line.start ?? ""}`, oninput: e => { line.text = e.target.value; } })))),
+      h("textarea", { rows: 1, lang: "te", value: line.text, maxLength: 5000, readOnly: sample && !live, "aria-label": `${who(line)} ${line.start ?? ""}`, oninput: e => { line.text = e.target.value; } }),
+      sample && lang === "en" && h("p", { className: "soft" }, line.english)))),
     h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: compare }, t().compare), again())];
 }
 const again = () => h("button", { type: "button", onclick() { run++; say(""); setSound(null); show(start); } }, t().back);

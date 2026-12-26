@@ -1,14 +1,32 @@
 # Said vs Signed
 
-Check what an insurance agent told you, in Telugu, against the policy you signed.
+**Hear what the insurance agent promised, in Telugu, beside what the policy says.**
 
-- Add a recording of the sale, say what you were promised, or type it.
-- Add the policy PDF, or photos of the paper pages.
-- See each promise beside the clause that agrees with it or differs from it, and open that clause on the policy page.
-- In Telugu, read each clause in both languages, and share the result with your family.
-- See the real yearly return, the days left to cancel, and a draft cancellation letter.
+**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 29-second demo](docs/media/demo.mp4)**
+
+No files needed: press **Hear a sample call**. The English button is at the top right. The first visit can take about a minute, because the free server sleeps when nobody uses it.
+
+[![Three screens: four promises do not match, the agent's words above the policy's clause, and the clause marked on the page](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
+
+## Why
+
+Agents sell in Telugu. The policy arrives in English. Life insurers received [26,667 mis-selling complaints in 2024-25](https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html), 14.3% more than the year before. A buyer can cancel for a refund only in the first weeks, so the difference has to be found early.
+
+## What it does
+
+- Takes a recording of the sale, your own retelling, or typed words, and the policy as a PDF or photos of the pages.
+- Puts each promise beside the clause that agrees with it or differs from it, marked on the policy page. Clauses are also shown in Telugu.
+- Works out the real yearly return and the days left to cancel, and drafts the cancellation letter.
+- Reads the result aloud in Telugu, and shares it with your family.
 
 Built for the Sarvam Year-End Hackathon, Save More Money track.
+
+| Sarvam product | What it does here |
+|---|---|
+| Saaras v4 | Turns the call into text, with speakers and times |
+| Document AI Parse | Reads the policy and says where each passage stands on the page |
+| Sarvam 105B | Finds the promises, compares each with the policy, translates clauses |
+| Bulbul v4 Flash | Reads the result aloud |
 
 ## Status
 
@@ -22,7 +40,7 @@ The app works from start to finish on real Sarvam models: a recorded Telugu call
 | Sample policy read by Document AI | all 6 pages, tables included |
 | Three of those pages as tilted, blurred photos (simulated) | every word right |
 
-These cases were used to tune the prompts, so expect lower scores on new material. On their first try, before any change, the three newest talks scored 23 of 30 over two runs: 3 not sure, 3 overlooked, 1 wrong, and no honest agent accused. Answers also vary a little from run to run. The sample inside the app replays Sarvam 105B's saved answers, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
+These cases were used to tune the prompts, so expect lower scores on new material. On their first try, before any change, the three newest talks scored 23 of 30 over two runs: 3 not sure, 3 overlooked, 1 wrong, and no honest agent accused. Answers also vary a little from run to run. The sample inside the app is a call read by two Bulbul voices. It replays what Saaras v4 and Sarvam 105B really answered, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
 
 ## How it works
 

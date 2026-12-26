@@ -3,6 +3,7 @@
 expect maps a line to the verdicts we accept. Lines without a promise are left out.
 """
 import copy
+import re
 
 from app import samples
 
@@ -75,13 +76,19 @@ def third_policy():
     return [{"page": i, "ok": True, "blocks": [{"text": t, "box": None} for t in page]} for i, page in enumerate(pages, 1)]
 
 
+def script():
+    """samples/agent_script.md, as it was written."""
+    said = re.findall(r"^\*\*(Agent|Buyer):\*\* (.+)$", (samples.FOLDER / "agent_script.md").read_text("utf-8"), re.MULTILINE)
+    return [{"id": f"L{i}", "speaker": who.lower(), "start": None, "end": None, "text": text} for i, (who, text) in enumerate(said, 1)]
+
+
 CASES = [
     {
         "name": "sample sale",
         "source": "recording",
         "lines": samples.conversation(),
         "pages": samples.pages(),
-        "expect": {"L3": {"differs"}, "L5": {"differs"}, "L7": {"differs"}, "L8": {"missing"}, "L10": {"agrees"}},
+        "expect": {"L3": {"differs"}, "L5": {"differs"}, "L7": {"differs", "missing"}, "L9": {"agrees"}},
     },
     {
         "name": "honest agent",

@@ -109,6 +109,11 @@ def sample():
     }
 
 
+@app.get("/api/sample/call.mp3")
+def sample_call():
+    return FileResponse(samples.FOLDER / "call.mp3", media_type="audio/mpeg")
+
+
 @app.get("/api/sample/policy.pdf")
 def sample_policy():
     return FileResponse(samples.FOLDER / "policy.pdf", media_type="application/pdf")

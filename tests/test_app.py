@@ -246,7 +246,7 @@ def test_policy_is_split_into_passages():
 
 def test_letter_matches_its_evidence(answers):
     recorded = wording.letter(run(answers), date(2026, 12, 20), TODAY)
-    assert "(recording, 0:10)" in recorded and "30-day free-look" in recorded and "life cover of ten lakh" not in recorded
+    assert "(recording, 0:08)" in recorded and "30-day free-look" in recorded and "life cover of ten lakh" not in recorded
     assert "I could not find this in the policy document" in recorded
     retold = wording.letter(run(answers, source="retelling"), None, TODAY)
     assert "As I recall" in retold and "recording" not in retold and "[date you received the policy]" in retold
@@ -380,6 +380,7 @@ def finish(client, response):
 def test_web_sample_without_a_key(monkeypatch):
     monkeypatch.delenv("SARVAM_API_KEY", raising=False)
     client = TestClient(main.app)
+    assert client.get("/api/sample/call.mp3").headers["content-type"] == "audio/mpeg"
     sample = client.get("/api/sample").json()
     job = finish(client, client.post("/api/check", json=sample | {"sample": True}))
     assert job["status"] == "done" and job["result"]["prepared"] is True
