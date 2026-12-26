@@ -117,13 +117,22 @@ def sample_policy():
 @app.post("/api/read")
 async def read(
     request: Request,
-    policy: UploadFile = File(),
+    policy: list[UploadFile] = File(max_length=MAX_PAGES),
     audio: UploadFile | None = File(None),
     source: Literal["recording", "retelling"] = Form("recording"),
     typed: str = Form("", max_length=20_000),
 ):
     _need_key()
-    pdf = await _read_upload(policy)
+    files = [await _read_upload(file) for file in policy]
+    if sum(map(len, files)) > MAX_UPLOAD:
+        raise HTTPException(413, "This file is larger than 50 MB.")
+    if len(files) == 1 and b"%PDF" in files[0][:1024]:
+        pdf = files[0]
+    else:
+        try:
+            pdf = await run_in_threadpool(sarvam_api.pdf_from_photos, files)
+        except Exception:
+            raise HTTPException(400, "We could not open these files. Add one PDF, or photos of the pages.") from None
     try:
         count = sum(size for _, size, _ in sarvam_api.split_pdf(pdf))
     except Exception:

@@ -69,6 +69,8 @@ textarea { resize: vertical; field-sizing: content; }
 .where { font-size: .9375rem; color: var(--soft); margin-bottom: .5rem; min-height: 2.75rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
 blockquote { margin: 0; font-size: 1.1875rem; overflow-wrap: anywhere; }
 .english { margin: .6rem 0 0; color: var(--soft); }
+.telugu { margin: .9rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
+.telugu small { display: block; color: var(--soft); font-size: .9375rem; }
 .empty { border: 1px dashed var(--soft); border-left-width: 0; }
 .see { margin-top: 1rem; }
 dialog { width: min(52rem, 100% - 1.5rem); max-height: 92dvh; border: 0; border-radius: 8px; padding: 1rem; color: inherit; }

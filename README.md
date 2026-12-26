@@ -3,8 +3,9 @@
 Check what an insurance agent told you, in Telugu, against the policy you signed.
 
 - Add a recording of the sale, say what you were promised, or type it.
-- Add the policy PDF.
+- Add the policy PDF, or photos of the paper pages.
 - See each promise beside the clause that agrees with it or differs from it, and open that clause on the policy page.
+- In Telugu, read each clause in both languages, and share the result with your family.
 - See the real yearly return, the days left to cancel, and a draft cancellation letter.
 
 Built for the Sarvam Year-End Hackathon, Save More Money track.
@@ -13,14 +14,15 @@ Built for the Sarvam Year-End Hackathon, Save More Money track.
 
 The app works from start to finish on real Sarvam models: a recorded Telugu call and a PDF go in, and the comparison comes out. So far it has been tried only on made-up policies and calls.
 
-| Last full run, 25 December 2026 | Result |
+| Last full run, 26 December 2026 | Result |
 |---|---|
-| Promises judged right by Sarvam 105B (11 made-up sales talks, two policies) | 42 of 43 |
-| Shown as "not sure" | 1 |
+| Promises judged right by Sarvam 105B (14 made-up sales talks, three policies) | 55 of 58 |
+| Shown as "not sure" | 3 |
 | Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
+| Three of those pages as tilted, blurred photos (simulated) | every word right |
 
-Most of these cases were used to tune the prompts, so expect lower scores on new material. Answers also vary a little from run to run. The sample inside the app replays Sarvam 105B's saved answers, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
+These cases were used to tune the prompts, so expect lower scores on new material. On their first try, before any change, the three newest talks scored 23 of 30 over two runs: 3 not sure, 3 overlooked, 1 wrong, and no honest agent accused. Answers also vary a little from run to run. The sample inside the app replays Sarvam 105B's saved answers, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
 
 ## How it works
 
@@ -36,7 +38,8 @@ Most of these cases were used to tune the prompts, so expect lower scores on new
    - "Not in the policy" needs three searches, and every page read.
    - "It may be more" is a hope, so it never counts against the agent.
    - Anything else is shown as "not sure".
-6. **Bulbul v4 Flash** reads the summary aloud in Telugu.
+6. **Sarvam 105B** translates the clauses we show into Telugu. If a figure is lost, we leave the translation out.
+7. **Bulbul v4 Flash** reads the summary aloud in Telugu.
 
 The buyer sees quotes, translations of quotes, and fixed sentences. Free text from a model is never shown.
 

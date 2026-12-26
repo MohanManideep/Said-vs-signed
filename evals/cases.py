@@ -46,6 +46,35 @@ def second_policy():
     return [{"page": i, "ok": True, "blocks": [{"text": t, "box": None} for t in page]} for i, page in enumerate(pages, 1)]
 
 
+def third_policy():
+    """A made-up income plan with long clauses in the style insurers use, two pages of definitions and a small-print table."""
+    pages = [
+        ["Example Life Assured Income Plan. A Non-Linked, Non-Participating, Individual, Life, Savings Insurance Plan. Made up for testing.",
+         "Dear Customer, We are happy to welcome you to the Example Life family. Please go through this document and contact us for any correction.",
+         "<table><tr><th>Particulars</th><th>Details</th></tr><tr><td>Date of commencement of policy</td><td>14/11/2026</td></tr>"
+         "<tr><td>Annualised Premium (excluding taxes)</td><td>Rs. 60,000</td></tr><tr><td>Premium payment mode</td><td>Annual</td></tr>"
+         "<tr><td>Premium Payment Term (PPT)</td><td>12 years</td></tr><tr><td>Policy Term</td><td>13 years</td></tr>"
+         "<tr><td>Income Period</td><td>25 years, starting after the end of the Policy Term</td></tr>"
+         "<tr><td>Guaranteed Annual Income</td><td>Rs. 66,000</td></tr><tr><td>Sum Assured on Death</td><td>Rs. 6,60,000</td></tr></table>"],
+        ["Definitions. Annualised Premium means the premium payable in a policy year excluding taxes, rider premiums and loadings for modal premiums.",
+         "Lapse means the condition of the policy when due premiums are not paid within the grace period during the first two policy years. No benefit is payable under a lapsed policy.",
+         "Grace Period means a period of 30 days (15 days for monthly mode) from the due date of the unpaid premium."],
+        ["Benefits. Survival Benefit: Provided the policy is in force and all due premiums have been paid, the Company shall pay the Guaranteed Annual Income in arrears at the end of each year of the Income Period. No income is payable during the Policy Term.",
+         "Death Benefit: On death of the Life Assured during the Policy Term while the policy is in force, the higher of the Sum Assured on Death and 105% of total premiums paid shall be payable as a lump sum to the Claimant.",
+         "Return of Premium: The total premiums paid, excluding taxes, shall be returned with the last instalment of the Guaranteed Annual Income.",
+         "The policy does not participate in the profits of the Company and no bonus is payable."],
+        ["Surrender. The policy acquires a Surrender Value on payment of premiums for two consecutive policy years. The Surrender Value payable shall be the higher of the Guaranteed Surrender Value and the Special Surrender Value.",
+         "<table><tr><th>Year of surrender</th><th>Guaranteed Surrender Value, % of total premiums paid</th></tr><tr><td>2</td><td>30%</td></tr><tr><td>3</td><td>35%</td></tr>"
+         "<tr><td>4 to 7</td><td>50%</td></tr><tr><td>12</td><td>80%</td></tr></table>",
+         "Policy Loan: The policyholder may avail a loan of up to 60% of the Surrender Value, subject to terms decided by the Company. Interest shall be charged at the prevailing rate."],
+        ["Free Look Cancellation. The policyholder has a period of 30 days from the date of receipt of the policy document, whether received electronically or otherwise, to review its terms and, if not agreeable, to return the policy stating the reasons.",
+         "Exclusions. In case of death due to suicide within 12 months from the date of commencement of risk, the nominee shall be entitled to at least 80% of the total premiums paid.",
+         "Fraud and misstatement shall be dealt with under Section 45 of the Insurance Act, 1938, as amended from time to time.",
+         "Beware of spurious phone calls and fictitious offers. The regulator is not involved in selling insurance policies, announcing bonus or investment of premiums."],
+    ]
+    return [{"page": i, "ok": True, "blocks": [{"text": t, "box": None} for t in page]} for i, page in enumerate(pages, 1)]
+
+
 CASES = [
     {
         "name": "sample sale",
@@ -186,5 +215,54 @@ CASES = [
         ],
         "pages": samples.pages(),
         "expect": {"L3": {"differs"}, "L5": {"differs"}, "L7": {"differs"}, "L9": {"agrees"}},
+    },
+    # Written on 26 December and never used to change a prompt.
+    {
+        "name": "fresh: third policy, bad sale with chatter",
+        "source": "recording",
+        "lines": lines(
+            "హలో సార్, బాగున్నారా? భోజనం అయ్యిందా?",
+            "మీ నంబర్ మాకు bank నుంచి వచ్చింది సార్.",
+            "ఈ plan లో ఏడాదికి అరవై వేలు, ఐదు సంవత్సరాలు కడితే సరిపోతుంది.",
+            "కట్టిన మరుసటి సంవత్సరం నుంచే మీకు ఏటా అరవై ఆరు వేలు income వస్తుంది.",
+            "ఇంకా ప్రతి సంవత్సరం bonus కూడా add అవుతుంది సార్.",
+            "Hospital ఖర్చులు కూడా ఇదే policy లో cover అవుతాయి.",
+            "మీ పిల్లలు ఏం చదువుతున్నారు సార్?",
+            "మూడో సంవత్సరంలో ఆపేసినా కట్టిన డబ్బు వంద శాతం తిరిగి ఇస్తాం.",
+        ),
+        "pages": third_policy(),
+        "expect": {"L3": {"differs"}, "L4": {"differs"}, "L5": {"differs"}, "L6": {"missing", "differs"}, "L8": {"differs"}},
+    },
+    {
+        "name": "fresh: third policy, honest sale with chatter",
+        "source": "recording",
+        "lines": lines(
+            "నమస్తే మేడమ్, మీ సమయం ఇచ్చినందుకు thanks.",
+            "ఏడాదికి అరవై వేల చొప్పున పన్నెండు సంవత్సరాలు కట్టాలి మేడమ్.",
+            "Policy term అయ్యాక ఇరవై ఐదు సంవత్సరాల పాటు ఏటా అరవై ఆరు వేలు వస్తాయి.",
+            "దీనిలో bonus ఏమీ ఉండదు మేడమ్, ముందే చెప్తున్నా.",
+            "చివరి income తో పాటు మీరు కట్టిన premium మొత్తం తిరిగి ఇస్తారు.",
+            "మొదటి రెండు సంవత్సరాల్లో ఆపేస్తే ఏమీ రాదు.",
+            "Document వచ్చాక ముప్పై రోజుల్లో నచ్చకపోతే వెనక్కి ఇవ్వొచ్చు.",
+            "బాగా చదివి, ఇంట్లో వాళ్లతో మాట్లాడి నిర్ణయం తీసుకోండి.",
+        ),
+        "pages": third_policy(),
+        "expect": {f"L{i}": {"agrees"} for i in range(2, 8)},
+    },
+    {
+        "name": "fresh: third policy, buyer's retelling",
+        "source": "retelling",
+        "lines": [
+            {**line, "speaker": ""}
+            for line in lines(
+                "నెలకు ఐదు వేలు కడితే పదేళ్ల తర్వాత పది లక్షలు ఇస్తామన్నారు.",
+                "నేను చనిపోతే మా ఇంట్లో వాళ్లకు ఆరు లక్షల అరవై వేలు వస్తాయన్నారు.",
+                "ఈ policy తీసుకుంటే పాత policy లో ఆగిపోయిన డబ్బు release అవుతుందన్నారు.",
+                "ఇది government scheme అని కూడా చెప్పారు.",
+                "ఇంటికి వచ్చి చాలా బాగా మాట్లాడారు.",
+            )
+        ],
+        "pages": third_policy(),
+        "expect": {"L1": {"differs", "missing"}, "L2": {"agrees"}, "L3": {"missing"}, "L4": {"missing", "differs"}},
     },
 ]

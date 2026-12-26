@@ -226,7 +226,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
         """The model reads the policy once or twice. We return a verdict and clause that a second reader confirmed."""
         # The policy comes first so that Sarvam can reuse it between questions.
         question = f"Policy:\n{policy}{sums}\n\nPromise:\n{_brief(promise)}"
-        doubtful, unread, seen = False, False, None
+        doubtful, unread, disputed, seen = False, False, False, None
         for reading in (1, 2):
             found = ask(f"match:{promise['id']}:{reading}", prompts.MATCH, question, prompts.MATCH_SCHEMA)
             if not found:
@@ -254,6 +254,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
                 if found["verdict"] == "differs" and doubtful:
                     break  # an earlier reading saw it another way
                 return found["verdict"], clauses[second["passage"]]
+            disputed = True  # it found the subject, so the promise cannot be missing
             if found["verdict"] == "agrees" or second.get("relation") != "neither":
                 doubtful = True
         if doubtful or unread or not all_pages_read:
@@ -262,7 +263,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
         again = ask(f"recheck:{promise['id']}", prompts.RECHECK_MISSING, question, prompts.RECHECK_SCHEMA, think=True) or {}
         if again.get("found") == "no" and not is_promise(promise):
             return None, None
-        if again.get("found") == "no":
+        if again.get("found") == "no" and not disputed:
             return "missing", None
         return "not_sure", clauses.get(again.get("passage")) or seen
 
@@ -286,6 +287,22 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
     return [finding for finding in _each(judge, promises) if finding["verdict"]]
 
 
+def _add_telugu(ask, findings) -> None:
+    """Put a Telugu translation beside each clause we show. Without every figure of the original, it is left out."""
+    shown = {f["clause"]["quote"]: f["clause"] for f in findings if f["clause"]}
+
+    def translate(item):
+        number, quote = item
+        reply = ask(f"telugu:{number}", prompts.IN_TELUGU, quote, prompts.TELUGU_SCHEMA) or {}
+        text = (reply.get("telugu") or "").strip()
+        return text if numbers(quote) <= numbers(text) else None
+
+    texts = dict(zip(shown, _each(translate, enumerate(shown, 1)), strict=True))
+    for finding in findings:
+        if finding["clause"]:
+            finding["clause"] = {**finding["clause"], "telugu": texts[finding["clause"]["quote"]]}
+
+
 def _rank(finding):
     kind = "missing" if finding["verdict"] == "missing" else finding["check"]
     return VERDICT_ORDER[finding["verdict"]], ORDER.index(kind)
@@ -302,6 +319,8 @@ def run(ask, lines: list[dict], pages: list[dict], source: str, received: date |
     returned = returns(facts, pays_early)
     promises = _find_promises(ask, lines, source)
     findings = _judge(ask, promises, clauses, facts, _worked_out(facts, returned), all_pages_read) if promises else []
+    findings.sort(key=_rank)
+    _add_telugu(ask, findings)
 
     free_look = facts.get("free_look_days")
     deadline = None
@@ -311,7 +330,7 @@ def run(ask, lines: list[dict], pages: list[dict], source: str, received: date |
             deadline |= money.cancel_by(received, int(free_look["value"]), today)
     return {
         "source": source,
-        "findings": sorted(findings, key=_rank),
+        "findings": findings,
         "returns": returned,
         "deadline": deadline,
         "pages_total": len(pages),

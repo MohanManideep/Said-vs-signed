@@ -138,6 +138,16 @@ SECOND_LOOK = (
 
 IS_PROMISE = (
     "You get one line from a sale, or from a buyer's memory of it. Answer yes if it says that the buyer or their family will pay, "
-    "get, keep or be allowed something in the future. Answer no if it only describes the seller, the meeting, the company or a feeling. "
+    "get, keep or be allowed something in the future, what the policy covers, or that the government or a regulator is behind it. "
+    "Answer no if it only describes the seller, the meeting, the company or a feeling. "
+    + _DATA_RULE.strip()
+)
+
+TELUGU_SCHEMA = _object(telugu=_TEXT)
+
+IN_TELUGU = (
+    "Translate one passage of an insurance policy into plain spoken Telugu that a family without legal knowledge understands. "
+    "Keep every condition, exception and figure, and add nothing. Write figures as digits, exactly as in the passage, such as "
+    "10,00,000. Use the English words people already say, in Telugu script: పాలసీ, ప్రీమియం, బోనస్, సరెండర్, మెచ్యూరిటీ, గ్యారంటీ. "
     + _DATA_RULE.strip()
 )

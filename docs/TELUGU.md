@@ -55,7 +55,11 @@ Claude wrote this Telugu. A Telugu speaker should read all of it before the app 
 | Recorded | రికార్డ్ అయింది |
 | Say what the agent promised, in Telugu. | ఏజెంట్ ఏం హామీ ఇచ్చారో తెలుగులో చెప్పండి. |
 | What did the agent promise? One promise per line. | ఏజెంట్ ఏం హామీ ఇచ్చారు? ఒక్కో లైన్‌లో ఒక్కటి రాయండి. |
-| Policy PDF | పాలసీ PDF |
+| Policy PDF, or photos of the pages | పాలసీ PDF, లేదా పేజీల ఫోటోలు |
+| Take one clear photo of each page and choose them in order. | ప్రతి పేజీకి ఒక స్పష్టమైన ఫోటో తీసి, వరుసగా ఎంచుకోండి. |
+| [n] photos | [n] ఫోటోలు |
+| Share with family | కుటుంబంతో పంచుకోండి |
+| In Telugu | తెలుగులో |
 | Date you received the policy (optional) | పాలసీ మీకు అందిన తేదీ (తప్పనిసరి కాదు) |
 | We use this to count the days left to cancel. | రద్దు చేసుకోవడానికి ఎన్ని రోజులున్నాయో దీనితో లెక్కిస్తాం. |
 | Check my policy | నా పాలసీని పరిశీలించండి |
@@ -113,7 +117,9 @@ Claude wrote this Telugu. A Telugu speaker should read all of it before the app 
 | Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed పొరపాట్లు చేయవచ్చు. ఇది న్యాయ లేదా ఆర్థిక సలహా కాదు. |
 | We could not reach the server. Please try again. | సర్వర్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి. |
 | We could not use your microphone. Allow it in the browser, or type instead. | మీ మైక్ వాడలేకపోయాం. బ్రౌజర్‌లో అనుమతించండి లేదా టైప్ చేయండి. |
-| Add your policy PDF. | మీ పాలసీ PDF ఇవ్వండి. |
+| Add your policy PDF or photos. | మీ పాలసీ PDF లేదా ఫోటోలు ఇవ్వండి. |
+| We could not open this photo. Take it again, or choose another one. | ఈ ఫోటో తెరవలేకపోయాం. మళ్ళీ తీయండి, లేదా వేరేది ఎంచుకోండి. |
+| We could not open these files. Add one PDF, or photos of the pages. | ఈ ఫైళ్లు తెరవలేకపోయాం. ఒక PDF, లేదా పేజీల ఫోటోలు ఇవ్వండి. |
 | Add what the agent said. | ఏజెంట్ చెప్పింది ఇవ్వండి. |
 
 ## Error messages

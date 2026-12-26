@@ -1,4 +1,4 @@
-import { drawPage } from "./page.js";
+import { drawPage, shrinkPhoto } from "./page.js";
 
 const TEXT = {
   en: {
@@ -8,7 +8,7 @@ const TEXT = {
     file: "I have a recording", speak: "I’ll say it", type: "I’ll type it",
     recording: "Call or meeting recording", record: "Start recording", stop: "Stop recording", recorded: "Recorded",
     speakHint: "Say what the agent promised, in Telugu.", typed: "What did the agent promise? One promise per line.",
-    pdf: "Policy PDF", received: "Date you received the policy (optional)", receivedHint: "We use this to count the days left to cancel.",
+    pdf: "Policy PDF, or photos of the pages", photos: "Take one clear photo of each page and choose them in order.", chosen: n => `${n} photos`, received: "Date you received the policy (optional)", receivedHint: "We use this to count the days left to cancel.",
     check: "Check my policy", sample: "Try a sample",
     noKey: "Checking your own files is not switched on yet. You can try the sample.",
     reading: "Reading your files. This can take a few minutes.", comparing: "Comparing every promise with the policy.",
@@ -19,7 +19,7 @@ const TEXT = {
     left: n => n === 1 ? "day left to cancel" : "days left to cancel", until: d => `Last day: ${d}. Check this date with the insurer.`,
     late: "The cancel period is over", lateHint: "You can still complain to the insurer in writing.",
     window: n => `days to cancel after you receive the policy`, noWindow: "Check the cancel period", noWindowHint: "We could not find it in this policy. Ask the insurer today.",
-    listen: "Listen in Telugu", findings: "Said and signed, side by side", page: n => `Page ${n}`, seePage: "Show on the page", close: "Close", noPage: "We could not open this page.",
+    listen: "Listen in Telugu", share: "Share with family", inTelugu: "In Telugu", findings: "Said and signed, side by side", page: n => `Page ${n}`, seePage: "Show on the page", close: "Close", noPage: "We could not open this page.",
     proposal: "Check your details in the proposal form", proposalHint: "Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong.",
     proposalItems: ["Is the mobile number yours?", "Is the email yours?", "Are your income and job correct?", "Are your age and health answers correct?", "Is the signature yours?", "Is the nominee the person you chose?"],
     recalled: "What you remember", notFound: "We could not find this in the policy.", noClause: "We could not find a clear clause for this.",
@@ -32,7 +32,7 @@ const TEXT = {
     prepared: "This is a made-up sale and policy. We wrote the conversation. The matches are Sarvam 105B's real answers, saved earlier.",
     pages: (a, b) => `We could read only ${a} of ${b} pages, so we cannot say that a promise is missing.`,
     foot: "Said vs Signed can make mistakes. It is not legal or financial advice.", offline: "We could not reach the server. Please try again.",
-    mic: "We could not use your microphone. Allow it in the browser, or type instead.", needPdf: "Add your policy PDF.", needSaid: "Add what the agent said.",
+    mic: "We could not use your microphone. Allow it in the browser, or type instead.", needPdf: "Add your policy PDF or photos.", badPhoto: "We could not open this photo. Take it again, or choose another one.", needSaid: "Add what the agent said.",
   },
   te: {
     title: "ఏజెంట్ చెప్పిన మాట మీ పాలసీలో ఉందా?",
@@ -41,7 +41,7 @@ const TEXT = {
     file: "రికార్డింగ్ ఉంది", speak: "నేను చెబుతాను", type: "టైప్ చేస్తాను",
     recording: "కాల్ లేదా మీటింగ్ రికార్డింగ్", record: "రికార్డ్ చేయండి", stop: "ఆపండి", recorded: "రికార్డ్ అయింది",
     speakHint: "ఏజెంట్ ఏం హామీ ఇచ్చారో తెలుగులో చెప్పండి.", typed: "ఏజెంట్ ఏం హామీ ఇచ్చారు? ఒక్కో లైన్‌లో ఒక్కటి రాయండి.",
-    pdf: "పాలసీ PDF", received: "పాలసీ మీకు అందిన తేదీ (తప్పనిసరి కాదు)", receivedHint: "రద్దు చేసుకోవడానికి ఎన్ని రోజులున్నాయో దీనితో లెక్కిస్తాం.",
+    pdf: "పాలసీ PDF, లేదా పేజీల ఫోటోలు", photos: "ప్రతి పేజీకి ఒక స్పష్టమైన ఫోటో తీసి, వరుసగా ఎంచుకోండి.", chosen: n => `${n} ఫోటోలు`, received: "పాలసీ మీకు అందిన తేదీ (తప్పనిసరి కాదు)", receivedHint: "రద్దు చేసుకోవడానికి ఎన్ని రోజులున్నాయో దీనితో లెక్కిస్తాం.",
     check: "నా పాలసీని పరిశీలించండి", sample: "నమూనా చూడండి",
     noKey: "మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు.",
     reading: "మీ ఫైళ్లు చదువుతున్నాం. కొన్ని నిమిషాలు పట్టవచ్చు.", comparing: "ప్రతి హామీని పాలసీతో పోలుస్తున్నాం.",
@@ -52,7 +52,7 @@ const TEXT = {
     left: n => "రోజుల్లోపు రద్దు చేసుకోవచ్చు", until: d => `చివరి తేదీ: ${d}. ఈ తేదీని కంపెనీతో నిర్ధారించుకోండి.`,
     late: "రద్దు గడువు ముగిసింది", lateHint: "మీరు ఇప్పటికీ కంపెనీకి రాతపూర్వకంగా ఫిర్యాదు చేయవచ్చు.",
     window: n => "రోజుల్లోపు రద్దు చేసుకోవచ్చు, పాలసీ అందిన తేదీ నుంచి", noWindow: "రద్దు గడువు తెలుసుకోండి", noWindowHint: "ఇది ఈ పాలసీలో మాకు కనిపించలేదు. ఈ రోజే కంపెనీని అడగండి.",
-    listen: "తెలుగులో వినండి", findings: "చెప్పింది, సంతకం చేసింది పక్కపక్కన", page: n => `పేజీ ${n}`, seePage: "పేజీలో చూపించండి", close: "మూసివేయండి", noPage: "ఈ పేజీ తెరవలేకపోయాం.",
+    listen: "తెలుగులో వినండి", share: "కుటుంబంతో పంచుకోండి", inTelugu: "తెలుగులో", findings: "చెప్పింది, సంతకం చేసింది పక్కపక్కన", page: n => `పేజీ ${n}`, seePage: "పేజీలో చూపించండి", close: "మూసివేయండి", noPage: "ఈ పేజీ తెరవలేకపోయాం.",
     proposal: "ప్రపోజల్ ఫారంలో మీ వివరాలు చూసుకోండి", proposalHint: "కొందరికి తాము ఇవ్వని వివరాలు కనిపించాయి. మీ పత్రాల్లో వీటిని చూడండి. ఏదైనా తప్పుగా ఉంటే కంపెనీకి రాయండి.",
     proposalItems: ["మొబైల్ నంబర్ మీదేనా?", "ఈమెయిల్ మీదేనా?", "మీ ఆదాయం, ఉద్యోగం సరిగ్గా ఉన్నాయా?", "మీ వయసు, ఆరోగ్య వివరాలు సరిగ్గా ఉన్నాయా?", "సంతకం మీదేనా?", "నామినీ మీరు ఎంచుకున్న వ్యక్తేనా?"],
     recalled: "మీకు గుర్తున్నది", notFound: "ఈ మాట పాలసీలో మాకు కనిపించలేదు.", noClause: "దీని గురించి స్పష్టమైన నిబంధన కనిపించలేదు.",
@@ -65,7 +65,7 @@ const TEXT = {
     prepared: "ఇది కల్పిత సంభాషణ, కల్పిత పాలసీ. మాటలు మేము రాసినవి. పోలికలు Sarvam 105B ఇచ్చిన నిజమైన జవాబులు, ముందుగా సేవ్ చేసినవి.",
     pages: (a, b) => `${b} పేజీల్లో ${a} మాత్రమే చదవగలిగాం. అందుకే ఏదైనా హామీ పాలసీలో లేదని చెప్పలేం.`,
     foot: "Said vs Signed పొరపాట్లు చేయవచ్చు. ఇది న్యాయ లేదా ఆర్థిక సలహా కాదు.", offline: "సర్వర్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి.",
-    mic: "మీ మైక్ వాడలేకపోయాం. బ్రౌజర్‌లో అనుమతించండి లేదా టైప్ చేయండి.", needPdf: "మీ పాలసీ PDF ఇవ్వండి.", needSaid: "ఏజెంట్ చెప్పింది ఇవ్వండి.",
+    mic: "మీ మైక్ వాడలేకపోయాం. బ్రౌజర్‌లో అనుమతించండి లేదా టైప్ చేయండి.", needPdf: "మీ పాలసీ PDF లేదా ఫోటోలు ఇవ్వండి.", badPhoto: "ఈ ఫోటో తెరవలేకపోయాం. మళ్ళీ తీయండి, లేదా వేరేది ఎంచుకోండి.", needSaid: "ఏజెంట్ చెప్పింది ఇవ్వండి.",
   },
 };
 
@@ -82,6 +82,7 @@ const ERRORS_TE = {
   "Too many people are using this app right now. Please try again in a few minutes.": "ఇప్పుడు చాలామంది ఈ యాప్ వాడుతున్నారు. కొన్ని నిమిషాల తర్వాత మళ్ళీ ప్రయత్నించండి.",
   "This file is larger than 50 MB.": "ఈ ఫైల్ 50 MB కంటే పెద్దది.",
   "We could not open this PDF. If it has a password, remove it first.": "ఈ PDF తెరవలేకపోయాం. పాస్‌వర్డ్ ఉంటే ముందు దాన్ని తీసేయండి.",
+  "We could not open these files. Add one PDF, or photos of the pages.": "ఈ ఫైళ్లు తెరవలేకపోయాం. ఒక PDF, లేదా పేజీల ఫోటోలు ఇవ్వండి.",
   "The policy must have between 1 and 100 pages.": "పాలసీలో 1 నుంచి 100 పేజీలు మాత్రమే ఉండాలి.",
   "We cannot read this kind of audio file.": "ఈ రకం ఆడియో ఫైల్ మేము చదవలేం.",
   "Add a recording, or tell us what the agent promised.": "రికార్డింగ్ ఇవ్వండి, లేదా ఏజెంట్ ఏం హామీ ఇచ్చారో చెప్పండి.",
@@ -171,7 +172,7 @@ function fail(message) {
   row.before(error); error.scrollIntoView({ block: "center" });
 }
 
-const draft = { typed: "", pdf: null, received: "" };
+const draft = { typed: "", policy: [], received: "" };
 function start() {
   const file = h("label", { hidden: mode !== "file" }, h("span", {}, t().recording),
     h("input", { type: "file", accept: "audio/*,.m4a,.amr,.opus,.mp4", onchange: e => setSound(e.target.files[0] || null) }),
@@ -185,8 +186,8 @@ function start() {
     h("div", { className: "pair" },
       h("fieldset", { className: "said" }, h("legend", {}, t().said), modes, file, speak, type),
       h("fieldset", { className: "paper" }, h("legend", { className: "signed" }, t().signed),
-        h("label", {}, h("span", {}, t().pdf), h("input", { type: "file", accept: "application/pdf,.pdf", onchange: e => { draft.pdf = e.target.files[0] || null; } }),
-          draft.pdf && h("span", { className: "soft" }, draft.pdf.name)),
+        h("label", {}, h("span", {}, t().pdf), h("input", { type: "file", accept: "application/pdf,.pdf,image/*", multiple: true, onchange: e => { draft.policy = [...e.target.files]; } }),
+          h("small", { className: "soft" }, draft.policy.length > 1 ? t().chosen(draft.policy.length) : draft.policy[0]?.name || t().photos)),
         h("label", {}, h("span", {}, t().received), h("input", { type: "date", value: draft.received, onchange: e => { draft.received = e.target.value; } }),
           h("small", { className: "soft" }, t().receivedHint)))),
     !live && h("p", { className: "soft", style: "margin-top:1.5rem" }, t().noKey),
@@ -223,13 +224,19 @@ let read = null, received = null, sample = false, policyFile = null;
 async function submit(event) {
   event.preventDefault();
   if (mode === "type" ? !draft.typed.trim() : !sound) return fail(t().needSaid);
-  if (!draft.pdf) return fail(t().needPdf);
+  if (!draft.policy.length) return fail(t().needPdf);
   view.querySelector(".error")?.remove();
-  const body = new FormData(), chosen = draft.pdf;
-  body.set("policy", draft.pdf);
+  const body = new FormData();
+  let chosen = draft.policy;
   body.set("source", mode === "file" ? "recording" : "retelling");
   if (mode === "type") body.set("typed", draft.typed); else body.set("audio", sound);
   await busy(event.submitter || view.querySelector("[type=submit]"), t().reading, async mine => {
+    try {
+      const ready = [];
+      for (const file of chosen) ready.push(await shrinkPhoto(file)); // one at a time, to spare the phone's memory
+      chosen = ready;
+    } catch { throw new Error(t().badPhoto); }
+    chosen.forEach(file => body.append("policy", file, file.name));
     const { job } = await call("api/read", { method: "POST", body });
     const result = await finish(job, mine);
     if (result) { read = result; received = draft.received || null; sample = false; policyFile = chosen; show(review); }
@@ -298,8 +305,14 @@ function finding(f) {
         h("blockquote", { lang: "te" }, p.quote), lang === "en" && h("p", { className: "english" }, p.english)),
       f.clause
         ? h("div", { className: "paper" }, h("div", { className: "where" }, t().signed, h("span", {}, t().page(f.clause.page))), h("blockquote", { className: "clause", lang: "en" }, f.clause.quote),
+            lang === "te" && f.clause.telugu && h("p", { className: "telugu", lang: "te" }, h("small", {}, t().inTelugu), f.clause.telugu),
             h("button", { type: "button", className: "see", onclick: () => showPage(f.clause) }, t().seePage))
         : h("div", { className: "empty" }, h("div", { className: "where" }, t().signed), f.verdict === "missing" ? t().notFound : t().noClause)));
+}
+async function share() {
+  const text = `Said vs Signed\n\n${result.summary[lang]}\n\n${location.origin}`;
+  if (navigator.share) return navigator.share({ text }).catch(() => {});
+  open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 }
 function returnsBlock() {
   const r = result.returns;
@@ -324,7 +337,8 @@ function results() {
         if (!response.ok) throw new Error(t().offline);
         stopAt = null; player.src = URL.createObjectURL(await response.blob()); await player.play();
       });
-    } }, t().listen)),
+    } }, t().listen),
+      h("button", { type: "button", onclick: share }, t().share)),
     result.findings.length > 0 && h("section", {}, h("h2", {}, t().findings), result.findings.map(finding)),
     returnsBlock(),
     h("section", {}, h("h2", {}, t().proposal), h("p", {}, t().proposalHint),

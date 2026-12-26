@@ -167,6 +167,29 @@ def transcribe(audio: bytes, suffix: str, speakers: int) -> list[dict]:
     return lines
 
 
+def pdf_from_photos(photos: list[bytes]) -> bytes:
+    """One page for each photo, in the order given."""
+    from PIL import Image, ImageOps
+
+    pages = []
+    for photo in photos:
+        with Image.open(io.BytesIO(photo), formats=["JPEG", "PNG", "WEBP"]) as image:
+            if image.width * image.height > 60_000_000:
+                raise ValueError("photo too large")
+            image.draft("RGB", (2400, 2400))
+            page = ImageOps.exif_transpose(image).convert("RGB")
+        page.thumbnail((2400, 2400))
+        buffer = io.BytesIO()
+        page.save(buffer, "PDF", resolution=200, quality=85)
+        pages.append(buffer.getvalue())
+    writer = PdfWriter()
+    for page in pages:
+        writer.append(io.BytesIO(page))
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
 def split_pdf(pdf: bytes, size: int = PAGES_PER_JOB) -> list[tuple[int, int, bytes]]:
     """Return (first page number, page count, pdf bytes) for each part."""
     pages = PdfReader(io.BytesIO(pdf)).pages

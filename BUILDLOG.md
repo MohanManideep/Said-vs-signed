@@ -39,3 +39,14 @@ Later the same day, after a run with 80 of 86 right:
 - It could not confirm an amount that stood in another passage. Now it gets that passage too, and the figures we verified.
 - Ready to go online: a daily limit in rupees, a limit per visitor, a 20-minute limit for recordings, and a setup file for Render.
 - The unchanged sample now always uses saved answers and a saved voice, so it is free and quick for every visitor.
+
+## 26 December 2026, online, and easier for a family
+
+Written with Claude Code.
+
+- The app is online at https://said-vs-signed-ws6o.onrender.com. Its first real checks failed until the Sarvam key was entered again. On the way we found that error messages could land in a hidden part of the page. Now they always show.
+- Each policy clause is also shown in Telugu, under the original words.
+- Photos of a paper policy work as well as a PDF. The phone makes them smaller and upright before sending.
+- A button shares the result with family.
+- Three new sales talks and a third policy, in the style of a real income plan. First try: 23 of 30 right over two runs, 3 not sure, 3 overlooked, 1 wrong. Two causes, both fixed: the app dropped "hospital costs are covered" and "it is a government scheme" as if they were chatter, and it could call a promise missing after it had already found the subject in the policy.
+- Our test call with added noise at phone quality was still understood, figures included. Both voices in it are Bulbul's, so a call between real people is still to be tested.

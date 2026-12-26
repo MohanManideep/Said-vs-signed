@@ -1,4 +1,5 @@
 import copy
+import io
 import re
 from datetime import date
 
@@ -316,6 +317,34 @@ def test_budget_in_rupees_stops_paid_calls(monkeypatch):
     budget.check()
 
 
+def photo(size=(300, 400), sideways=False):
+    from PIL import Image
+
+    image, out = Image.new("RGB", size, "white"), io.BytesIO()
+    exif = Image.Exif()
+    if sideways:
+        exif[0x0112] = 6
+    image.save(out, "JPEG", exif=exif)
+    return out.getvalue()
+
+
+def test_photos_become_upright_pages_in_order():
+    from pypdf import PdfReader
+
+    pages = PdfReader(io.BytesIO(sarvam_api.pdf_from_photos([photo(), photo((400, 300)), photo((400, 300), sideways=True)]))).pages
+    assert [p.mediabox.height > p.mediabox.width for p in pages] == [True, False, True]
+    with pytest.raises(Exception):
+        sarvam_api.pdf_from_photos([b"junk"])
+
+
+def test_telugu_clause_must_keep_every_figure(answers):
+    assert all(f["clause"]["telugu"] for f in run(answers)["findings"] if f["clause"])
+    for name in answers:
+        if name.startswith("telugu:"):
+            answers[name] = {"telugu": "ప్రీమియం కట్టాలి"}
+    assert not any(f["clause"]["telugu"] for f in run(answers)["findings"] if f["clause"])
+
+
 def test_length_of_a_recording():
     assert sarvam_api.audio_seconds(samples.voice()) == pytest.approx(30, abs=1)
     with pytest.raises(Exception):
@@ -383,6 +412,9 @@ def test_web_upload_flow_with_sarvam_replaced(monkeypatch, answers):
     read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice())}))["result"]
     done = finish(client, client.post("/api/check", json=read | {"received": None}))["result"]
     assert done["prepared"] is False and "days_left" not in done["deadline"]
+    photos = [("policy", ("1.jpg", photo())), ("policy", ("2.jpg", photo()))]
+    assert finish(client, client.post("/api/read", files=photos, data={"typed": "x"}))["status"] == "done"
+    assert client.post("/api/read", files=[*photos, ("policy", ("p.pdf", pdf))], data={"typed": "x"}).status_code == 400
     assert client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", b"junk")}).status_code == 400
     monkeypatch.setattr(sarvam_api, "audio_seconds", lambda sound: 1201)
     assert client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice())}).status_code == 400
