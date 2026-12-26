@@ -148,7 +148,10 @@ def _find_promises(ask, lines: list[dict], source: str) -> list[dict]:
 
     def look(first):
         last = min(first + LINES_AT_ONCE - 1, len(parts))
-        shown = {i: f"{parts[i][0].get('speaker') or 'retelling'}: {parts[i][1]}" for i in range(max(1, first - LINES_BEFORE), last + 1)}
+        shown = {}
+        for i in range(max(1, first - LINES_BEFORE), last + 1):
+            speaker = parts[i][0].get("speaker")  # a retelling has none, and a made-up label ends up in the translation
+            shown[i] = f"{speaker}: {parts[i][1]}" if speaker else parts[i][1]
         question = f"This is part of {kind}. Report on lines {first} to {last}.\n\n{_numbered(shown)}"
         found = {}
         # Three readings, because one alone now and then overlooks a promise. The later checks weigh each promise anyway.
