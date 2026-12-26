@@ -62,19 +62,30 @@ def _patiently(call):
         try:
             return call()
         except ApiError as error:
-            if error.status_code != 429 or wait is None:
+            if error.status_code in (401, 403):
+                raise SarvamError("Sarvam did not accept this app's key. The owner of the app needs to check it.") from error
+            if error.status_code == 402 or "quota" in str(error.body).lower() or "credit" in str(error.body).lower():
+                raise SarvamError("This app has no Sarvam credit left. You can still try the sample.") from error
+            if error.status_code != 429:
                 raise
+            if wait is None:
+                raise SarvamError("Too many people are using this app right now. Please try again in a few minutes.") from error
             time.sleep(wait + random.random() * 3)  # nosec B311: only spreads out the retries
 
 
+def _key() -> str:
+    """A key pasted on a phone often brings a space, a line break or quotes with it."""
+    return os.environ.get("SARVAM_API_KEY", "").strip().strip("\"'").strip()
+
+
 def has_key() -> bool:
-    return bool(os.environ.get("SARVAM_API_KEY"))
+    return bool(_key())
 
 
 def _client():
     from sarvamai import SarvamAI
 
-    return SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"], timeout=180)
+    return SarvamAI(api_subscription_key=_key(), timeout=180)
 
 
 def _cached(kind: str, key: bytes, make):
@@ -131,14 +142,14 @@ def transcribe(audio: bytes, suffix: str, speakers: int) -> list[dict]:
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / f"audio{suffix}"
             path.write_bytes(audio)
-            job = _client().speech_to_text_job.create_job(
+            job = _patiently(lambda: _client().speech_to_text_job.create_job(
                 model="saaras:v4",
                 mode="codemix",
                 language_code="te-IN",
                 with_diarization=True,
                 num_speakers=speakers,
                 keyterms=KEYTERMS,
-            )
+            ))
             job.upload_files([str(path)])
             job.start()
             job.wait_until_complete(timeout=900)
@@ -197,7 +208,8 @@ def read_policy(pdf: bytes) -> list[dict]:
             budget.check(page=count)
             budget.pay(page=count)
             client = _client()
-            job = client.doc_ai.parse(file=[("policy.pdf", part, "application/pdf")], language="en-IN", output_format="json")
+            job = _patiently(lambda: client.doc_ai.parse(
+                file=[("policy.pdf", part, "application/pdf")], language="en-IN", output_format="json"))
             deadline = time.monotonic() + 900
             while True:
                 status = client.doc_ai.get_status(job_id=job.job_id).status
@@ -270,13 +282,13 @@ def speak(text: str) -> bytes:
     def call():
         budget.check(letter=len(text[:2500]))
         budget.pay(letter=len(text[:2500]))
-        reply = _client().text_to_speech.convert(
+        reply = _patiently(lambda: _client().text_to_speech.convert(
             text=text[:2500],
             language_code="te-IN",
             model="bulbul:v4-flash",
             speaker="kavitha_te_conversation",
             output_audio_codec="mp3",
-        )
+        ))
         return "".join(reply.audios)
 
     return base64.b64decode(_cached("voice", text.encode(), call))

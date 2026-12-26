@@ -140,9 +140,19 @@ def test_waits_when_sarvam_is_busy(monkeypatch):
 
     monkeypatch.setattr(sarvam_api.time, "sleep", waits.append)
     assert sarvam_api._patiently(call) == "done" and len(waits) == 2
-    codes[:] = [403]
+    codes[:] = [500]
     with pytest.raises(ApiError):
         sarvam_api._patiently(call)
+    codes[:] = [403]
+    with pytest.raises(sarvam_api.SarvamError, match="key"):
+        sarvam_api._patiently(call)
+
+
+def test_key_pasted_with_extra_characters(monkeypatch):
+    monkeypatch.setenv("SARVAM_API_KEY", ' "abc"\n')
+    assert sarvam_api._key() == "abc"
+    monkeypatch.setenv("SARVAM_API_KEY", " \n")
+    assert not sarvam_api.has_key()
 
 
 def test_code_compares_payment_years(answers):
