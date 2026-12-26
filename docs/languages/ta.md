@@ -115,6 +115,8 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add your policy PDF or photos. | உங்கள் பாலிசி PDF அல்லது போட்டோக்களைக் கொடுங்கள். |
 | We could not open this photo. Take it again, or choose another one. | இந்தப் போட்டோவைத் திறக்க முடியவில்லை. மீண்டும் எடுங்கள், அல்லது வேறொன்றைத் தேர்ந்தெடுங்கள். |
 | Add what the agent said. | ஏஜென்ட் சொன்னதைக் கொடுங்கள். |
+| Everything in one PDF | எல்லாம் ஒரே PDF-இல் |
+| What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | எப்போது என்ன சொன்னார்கள், பாலிசி விதிகள், உங்கள் கடிதம், குறியிட்ட பாலிசி பக்கங்கள் எல்லாம் இதில் இருக்கும். இதை நிறுவனத்துக்கு அனுப்புங்கள். |
 | Be the agent | நீங்களே ஏஜென்ட் ஆகுங்கள் |
 | Promise something. A sample policy answers in seconds. | ஏதாவது ஒரு வாக்குறுதி கொடுங்கள். மாதிரி பாலிசி சில நொடிகளில் பதில் சொல்லும். |
 | Or make your own promise | அல்லது உங்கள் சொந்த வாக்குறுதியைக் கொடுங்கள் |

@@ -70,7 +70,7 @@ def summary(result: dict) -> dict:
     return {language: " ".join(part[language] for part in parts) for language in WORDS}
 
 
-def _clock(seconds) -> str:
+def clock(seconds) -> str:
     return f"{int(seconds) // 60}:{int(seconds) % 60:02d}"
 
 
@@ -80,7 +80,7 @@ def letter(result: dict, received: date | None, today: date) -> str:
     points = []
     for number, finding in enumerate(problems, 1):
         promise, clause = finding["promise"], finding["clause"]
-        when = f" (recording, {_clock(promise['start'])})" if recording and promise.get("start") is not None else ""
+        when = f" (recording, {clock(promise['start'])})" if recording and promise.get("start") is not None else ""
         said = f"{number}. {'I was told' if recording else 'As I recall, I was told'}{when}: \"{promise['english']}\""
         if clause:
             points.append(f"{said}\n   The policy says (page {clause['page']}): \"{clause['quote']}\"")

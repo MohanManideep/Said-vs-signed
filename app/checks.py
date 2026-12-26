@@ -26,6 +26,8 @@ _FREQUENCY_WORDS = {
     "monthly": r"month",
     "single": r"single|one[ -]time|once",
 }
+# The prompt forbids it, but now and then a translation begins like this.
+_NARRATED = re.compile(r"^the (seller|agent|speaker) (says|said|states)( that)?[ :,]+", re.I)
 
 
 class CannotCheck(ValueError):
@@ -218,6 +220,8 @@ def _find_promises(ask, lines: list[dict], source: str, spoken: str = "te") -> l
         item = {k: found[number][k] for k in ("english", "check", "firm", "said_paying_years")}
         if not _same_figures(text, item["english"]):
             item["english"] = text  # better no translation than a wrong amount
+        item["english"] = _NARRATED.sub("", item["english"]).strip()
+        item["english"] = item["english"][:1].upper() + item["english"][1:]
         promises.append({"id": len(promises) + 1, "line": line["id"], "quote": text, **item, "start": line.get("start"), "end": line.get("end")})
     return promises
 

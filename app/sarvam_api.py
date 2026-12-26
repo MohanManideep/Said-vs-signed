@@ -17,7 +17,6 @@ from pypdf import PdfReader, PdfWriter
 PAGES_PER_JOB = 20  # Document AI Parse limit
 IST = timezone(timedelta(hours=5, minutes=30))
 DONE = {"completed", "partially_completed", "failed", "rejected"}
-KEYTERMS = ["premium", "policy", "FD", "guaranteed", "maturity", "surrender", "bonus", "life cover", "loan", "lock-in"]
 
 
 class SarvamError(RuntimeError):
@@ -84,6 +83,10 @@ def has_key() -> bool:
     return bool(_key())
 
 
+def _code(language: str) -> str:
+    return "od-IN" if language == "or" else f"{language}-IN"  # Odia is "or" on the web and "od" at Sarvam
+
+
 def _client():
     from sarvamai import SarvamAI
 
@@ -147,10 +150,9 @@ def transcribe(audio: bytes, suffix: str, speakers: int, language: str = "te") -
             job = _patiently(lambda: _client().speech_to_text_job.create_job(
                 model="saaras:v4",
                 mode="codemix",
-                language_code=f"{language}-IN",
+                language_code=_code(language),
                 with_diarization=True,
                 num_speakers=speakers,
-                keyterms=KEYTERMS,
             ))
             job.upload_files([str(path)])
             job.start()
@@ -179,7 +181,7 @@ def hear(audio: bytes, suffix: str, language: str | None) -> str:
             file=(f"audio{suffix}", audio),
             model="saaras:v4",
             mode="codemix",
-            language_code=f"{language}-IN" if language else "unknown",
+            language_code=_code(language) if language else "unknown",
         )).transcript
 
     text = (_cached("hear", audio + str(language).encode(), call) or "").strip()
@@ -328,13 +330,24 @@ def translate(text: str, language: str) -> str:
         budget.check(translated=len(text))
         budget.pay(translated=len(text))
         return _patiently(lambda: _client().text.translate(
-            input=text[:2000], source_language_code="en-IN", target_language_code=f"{language}-IN", model="sarvam-translate:v1",
+            input=text[:2000], source_language_code="en-IN", target_language_code=_code(language), model="sarvam-translate:v1",
         )).translated_text
 
     return _cached("translate", f"{language}{text}".encode(), call)
 
 
-VOICES = {"te": "kavitha_te_conversation", "hi": "ritu_hi_conversation", "ta": "gokul_ta_narration", "kn": "chaitra_kn_conversation"}
+VOICES = {
+    "te": "kavitha_te_conversation",
+    "hi": "ritu_hi_conversation",
+    "ta": "gokul_ta_narration",
+    "kn": "chaitra_kn_conversation",
+    "ml": "anagha_ml_companion",
+    "mr": "ishita_mr_conversational",
+    "bn": "roopa_bn_conversational",
+    "gu": "pooja_gu_conversational",
+    "pa": "harpreet_pa_narration",
+    "or": "snigdha_or_customer",
+}
 
 
 def speak(text: str, language: str = "te") -> bytes:
@@ -343,7 +356,7 @@ def speak(text: str, language: str = "te") -> bytes:
         budget.pay(letter=len(text[:2500]))
         reply = _patiently(lambda: _client().text_to_speech.convert(
             text=text[:2500],
-            language_code=f"{language}-IN",
+            language_code=_code(language),
             model="bulbul:v4-flash",
             speaker=VOICES[language],
             output_audio_codec="mp3",

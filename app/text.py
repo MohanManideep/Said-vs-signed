@@ -7,7 +7,8 @@ _TAG = re.compile(r"<[^>]+>")
 _INVISIBLE = re.compile("[\u200b-\u200f\u2060\ufeff\u00ad]")
 _QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-"})
 _NUMBER = re.compile(
-    r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|లక్షల?|కోట|लाख|करोड|லட்ச|கோடி|ಲಕ್ಷ|ಕೋಟಿ)?",
+    r"(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|లక్షల?|కోట|लाख|करोड|லட்ச|கோடி|ಲಕ್ಷ|ಕೋಟಿ|"
+    "ലക്ഷ|കോടി|कोटी|লক্ষ|লাখ|কোটি|લાખ|કરોડ|ਲੱਖ|ਕਰੋੜ|ଲକ୍ଷ|କୋଟି)?",
     re.I,
 )
 _ROW_END = re.compile(r"</tr>", re.I)
@@ -16,8 +17,15 @@ _SENTENCE_END = re.compile(r"(?<!\bRs)(?<!\bNo)(?<!\bSec)(?<=[.?!\u0964])\s+", r
 
 
 # Languages that share a script share a name here.
-SCRIPTS = {"te": "Telugu", "hi": "Devanagari", "ta": "Tamil", "kn": "Kannada"}
-_LETTERS = {"Telugu": "\u0c00-\u0c7f", "Devanagari": "\u0900-\u0963\u0966-\u097f", "Tamil": "\u0b80-\u0bff", "Kannada": "\u0c80-\u0cff"}
+SCRIPTS = {
+    "te": "Telugu", "hi": "Devanagari", "ta": "Tamil", "kn": "Kannada", "ml": "Malayalam",
+    "mr": "Devanagari", "bn": "Bengali", "gu": "Gujarati", "pa": "Gurmukhi", "or": "Odia",
+}
+_LETTERS = {
+    "Telugu": "\u0c00-\u0c7f", "Devanagari": "\u0900-\u0963\u0966-\u097f", "Tamil": "\u0b80-\u0bff", "Kannada": "\u0c80-\u0cff",
+    "Malayalam": "\u0d00-\u0d7f", "Bengali": "\u0980-\u09ff", "Gujarati": "\u0a80-\u0aff", "Gurmukhi": "\u0a00-\u0a7f",
+    "Odia": "\u0b00-\u0b7f",
+}
 
 
 def written_in(text: str) -> str | None:
@@ -61,7 +69,7 @@ def numbers(text: str) -> set[float]:
     for digits, unit in _NUMBER.findall(normalise(text)):
         value = float(digits.replace(",", ""))
         unit = unit.lower()
-        if unit.startswith(("la", "ల", "ला", "ல", "ಲ")):
+        if unit.startswith(("la", "ల", "ला", "ல", "ಲ", "ല", "ল", "લ", "ਲ", "ଲ")):
             value *= 100_000
         elif unit:
             value *= 10_000_000

@@ -4,9 +4,16 @@ import * as en from "./lang/en.js";
 import * as hi from "./lang/hi.js";
 import * as ta from "./lang/ta.js";
 import * as kn from "./lang/kn.js";
+import * as ml from "./lang/ml.js";
+import * as mr from "./lang/mr.js";
+import * as bn from "./lang/bn.js";
+import * as gu from "./lang/gu.js";
+import * as pa from "./lang/pa.js";
+import * as or from "./lang/or.js";
 
-const LANGUAGES = { te, en, hi, ta, kn };
-const NAMES = { te: "తెలుగు", hi: "हिन्दी", ta: "தமிழ்", kn: "ಕನ್ನಡ" };
+const LANGUAGES = { te, en, hi, ta, kn, ml, mr, bn, gu, pa, or };
+const NAMES = { te: "తెలుగు", hi: "हिन्दी", ta: "தமிழ்", kn: "ಕನ್ನಡ",
+  ml: "മലയാളം", mr: "मराठी", bn: "বাংলা", gu: "ગુજરાતી", pa: "ਪੰਜਾਬੀ", or: "ଓଡ଼ିଆ" };
 const local = message => LANGUAGES[lang].errors?.[message] || message;
 
 const $ = s => document.querySelector(s);
@@ -111,7 +118,7 @@ function showAnswer() {
   const field = view.querySelector(".own input");
   if (field && own) field.value = own;
   answer.replaceChildren(...tried.findings.length ? tried.findings.map(finding) : [h("p", { className: "waiting" }, t().noPromises)]);
-  answer.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  answer.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 function tryBox() {
   const list = h("div", { className: "chips" });
@@ -319,7 +326,7 @@ function finding(f) {
     h("div", { className: "pair" },
       h("div", { className: "said" },
         h("div", { className: "where" }, result.source === "recording" || result === tried ? t().said : t().recalled, playButton(p, result === tried && result.prepared ? `api/sample/call/${result.spoken}` : soundUrl) || (p.start !== null && h("span", {}, clock(p.start)))),
-        h("blockquote", { className: p.quote.length < 90 ? "loud" : "" }, p.quote), lang === "en" ? h("p", { className: "english" }, p.english) : translated(p.quote)),
+        h("blockquote", { className: p.quote.length < 90 ? "loud" : "" }, p.quote), lang === "en" ? p.english !== p.quote && h("p", { className: "english" }, p.english) : translated(p.quote)),
       f.clause
         ? h("div", { className: "paper" }, h("div", { className: "where" }, t().signed, h("span", {}, t().page(f.clause.page))), big, h("blockquote", { className: "clause", lang: "en" }, f.clause.quote),
             translated(f.clause.quote),
@@ -330,6 +337,26 @@ async function share() {
   const text = `Said vs Signed\n\n${result.summary[lang]}\n\n${location.origin}`;
   if (navigator.share) return navigator.share({ text }).catch(() => {});
   open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+}
+function save(blob, name) {
+  const url = URL.createObjectURL(blob);
+  h("a", { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+/** One PDF with the promises, the clauses, the letter and the marked pages. A phone offers its share menu, a computer saves it. */
+async function sendEvidence(event) {
+  await busy(event.currentTarget, "", async () => {
+    const body = new FormData();
+    body.set("letter", letterText);
+    if (!sample) policyFile.forEach(file => body.append("policy", file, file.name));
+    const response = await fetch(`api/jobs/${resultJob}/evidence`, { method: "POST", body }).catch(() => { throw new Error(t().offline); });
+    if (!response.ok) throw new Error(local((await response.json().catch(() => ({}))).detail) || t().offline);
+    const file = new File([await response.blob()], "said-vs-signed.pdf", { type: "application/pdf" });
+    if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+      try { return await navigator.share({ files: [file] }); } catch (error) { if (error.name === "AbortError") return; }
+    }
+    save(file, file.name);
+  });
 }
 function returnsBlock() {
   const r = result.returns;
@@ -366,16 +393,16 @@ function results() {
     returnsBlock(),
     h("details", {}, h("summary", {}, t().proposal), h("p", {}, t().proposalHint),
       h("ul", { className: "ticks" }, t().proposalItems.map(item => h("li", {}, h("label", {}, h("input", { type: "checkbox" }), item))))),
-    bad > 0 && h("details", {}, h("summary", {}, t().letter), h("p", {}, t().letterHint), area),
-    h("div", { className: "actions" },
-      bad > 0 && h("button", { type: "button", className: "main", async onclick(e) {
-        const button = e.currentTarget;
-        try { await navigator.clipboard.writeText(letterText); button.textContent = t().copied; } catch { area.select(); }
-      } }, t().copy),
-      bad > 0 && h("button", { type: "button", onclick() {
-        const url = URL.createObjectURL(new Blob([letterText], { type: "text/plain" }));
-        h("a", { href: url, download: "cancellation-letter.txt" }).click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-      } }, t().download), again()),
+    bad > 0 && h("details", {}, h("summary", {}, t().letter), h("p", {}, t().letterHint), area,
+      h("div", { className: "actions" },
+        h("button", { type: "button", async onclick(e) {
+          const button = e.currentTarget;
+          try { await navigator.clipboard.writeText(letterText); button.textContent = t().copied; } catch { area.select(); }
+        } }, t().copy),
+        h("button", { type: "button", onclick: () => save(new Blob([letterText], { type: "text/plain" }), "cancellation-letter.txt") }, t().download))),
+    bad > 0 && h("section", { className: "send" }, h("h2", {}, t().evidence), h("p", {}, t().evidenceHint),
+      h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: sendEvidence }, "PDF ↓"))),
+    h("div", { className: "actions" }, again()),
   ];
 }
 

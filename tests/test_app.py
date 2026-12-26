@@ -370,9 +370,9 @@ def test_every_language_has_every_sentence():
 
 
 def test_amounts_in_every_language():
-    for text in ("5 लाख", "5 லட்சம்", "5 ಲಕ್ಷ", "5 లక్షలు", "5 lakh", "५,००,०००"):
+    for text in ("5 लाख", "5 லட்சம்", "5 ಲಕ್ಷ", "5 లక్షలు", "5 lakh", "५,००,०००", "5 ലക്ഷം", "5 লাখ", "5 લાખ", "5 ਲੱਖ", "5 ଲକ୍ଷ"):
         assert numbers(text) == {500_000}, text
-    for text in ("2 करोड़", "2 கோடி", "2 ಕೋಟಿ", "2 కోట్లు"):
+    for text in ("2 करोड़", "2 கோடி", "2 ಕೋಟಿ", "2 కోట్లు", "2 കോടി", "2 कोटी", "2 কোটি", "2 કરોડ", "2 ਕਰੋੜ", "2 କୋଟି"):
         assert numbers(text) == {20_000_000}, text
     assert written_in("Policy 5 lakh") is None and written_in("यह policy अच्छी है।") == "Devanagari"
 
@@ -461,6 +461,26 @@ def test_be_the_agent(monkeypatch, answers):
     assert client.post("/api/try", files={"audio": ("a.webm", b"x")}).status_code == 400
 
 
+def test_evidence_file(monkeypatch):
+    from pypdf import PdfReader
+
+    monkeypatch.delenv("SARVAM_API_KEY", raising=False)
+    client = TestClient(main.app)
+    for language in ("te", "ta", "or"):
+        sample = client.get(f"/api/sample?language={language}").json()
+        started = client.post("/api/check", json=sample | {"sample": True})
+        job = started.json()["job"]
+        result = finish(client, started)["result"]
+        made = client.post(f"/api/jobs/{job}/evidence", data={"letter": "Dear Sir [name]"})
+        pages = [page.extract_text() for page in PdfReader(io.BytesIO(made.content)).pages]
+        assert re.search(r"at 0:0\d in the recording", pages[0]) and "Dear Sir [name]" in "".join(pages)
+        marked = {f["clause"]["page"] for f in result["findings"] if f["verdict"] == "differs"}
+        assert len([p for p in pages if "SAMPLE DOCUMENT" in p]) == len(marked)
+    main._jobs[job]["result"]["prepared"] = False
+    assert client.post(f"/api/jobs/{job}/evidence", data={"letter": ""}).status_code == 400
+    assert client.post(f"/api/jobs/{job}/evidence", files=[("policy", ("1.jpg", photo()))]).status_code == 200
+
+
 def test_a_heading_is_never_the_evidence():
     pages = [{"page": 1, "ok": True, "blocks": [{"text": x, "box": None} for x in ("Participation in profits", "The bonus is not guaranteed.")]}]
     clauses = checks._clauses(pages)
@@ -539,6 +559,6 @@ def test_every_error_is_translated():
     messages = re.findall(r'(?:SarvamError|CannotCheck)\("([^"]+)"', server) + re.findall(r'HTTPException\(\d+, "([^"]+)"', server)
     messages += re.findall(r'"error": "([^"]+)"', server)
     assert len(messages) >= 17
-    for language in ("te", "hi", "ta", "kn"):
+    for language in sarvam_api.VOICES:
         translated = (main.STATIC / "lang" / f"{language}.js").read_text("utf-8")
         assert not [m for m in messages if f'"{m}": "' not in translated], language

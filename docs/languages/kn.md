@@ -115,6 +115,8 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add your policy PDF or photos. | ನಿಮ್ಮ ಪಾಲಿಸಿ PDF ಅಥವಾ ಫೋಟೋಗಳನ್ನು ಕೊಡಿ. |
 | We could not open this photo. Take it again, or choose another one. | ಈ ಫೋಟೋ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ತೆಗೆಯಿರಿ, ಅಥವಾ ಬೇರೆಯದನ್ನು ಆಯ್ಕೆ ಮಾಡಿ. |
 | Add what the agent said. | ಏಜೆಂಟ್ ಹೇಳಿದ್ದನ್ನು ಕೊಡಿ. |
+| Everything in one PDF | ಎಲ್ಲವೂ ಒಂದೇ PDF ನಲ್ಲಿ |
+| What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | ಯಾವಾಗ ಏನು ಹೇಳಿದರು, ಪಾಲಿಸಿಯ ಷರತ್ತುಗಳು, ನಿಮ್ಮ ಪತ್ರ, ಗುರುತು ಹಾಕಿದ ಪಾಲಿಸಿ ಪುಟಗಳು ಎಲ್ಲವೂ ಇದರಲ್ಲಿ ಇರುತ್ತವೆ. ಇದನ್ನು ಕಂಪನಿಗೆ ಕಳುಹಿಸಿ. |
 | Be the agent | ನೀವೇ ಏಜೆಂಟ್ ಆಗಿ |
 | Promise something. A sample policy answers in seconds. | ಏನಾದರೂ ಭರವಸೆ ಕೊಡಿ. ಮಾದರಿ ಪಾಲಿಸಿ ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಉತ್ತರ ಕೊಡುತ್ತದೆ. |
 | Or make your own promise | ಅಥವಾ ನಿಮ್ಮದೇ ಭರವಸೆ ಕೊಡಿ |

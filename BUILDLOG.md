@@ -61,4 +61,8 @@ Later the same day, more languages and a faster start:
 - In the Hindi call the model swapped the seller and the buyer in half of the lines. Now it names the seller once, from the whole call, and our code keeps to that.
 - Where our code knows the figure, the policy's side is shown in a few large words. Things that match, the proposal checklist and the letter are folded away.
 - A review on a real blank LIC policy showed a heading as if it were a rule. Now the app moves on to the text below the heading. It also says when a policy names fewer than the 30 days to cancel that apply [since 2024](https://www.amsshardul.com/insight/simplified-norms-to-protect-policyholders/).
+- Six more languages: Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. That makes ten. Each has its own call.
+- The first Odia test accused an honest agent. The second reader thought that "there is no guarantee for the bonus" went against a policy that says the same. Its instructions now cover that.
+- We had given Saaras v4 a list of insurance words to listen for. It then heard them in a greeting that never said them. The list is gone.
+- One PDF to send to the company, with the clauses marked on copies of the policy pages.
 - Drafts for posts, the video and the submission are no longer kept in this repository.

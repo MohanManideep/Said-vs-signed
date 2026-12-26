@@ -114,6 +114,8 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add your policy PDF or photos. | अपनी पॉलिसी की PDF या फ़ोटो दीजिए। |
 | We could not open this photo. Take it again, or choose another one. | यह फ़ोटो नहीं खुल पाई। दोबारा लीजिए, या दूसरी चुनिए। |
 | Add what the agent said. | बताइए कि एजेंट ने क्या कहा। |
+| Everything in one PDF | सब कुछ एक PDF में |
+| What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | कब क्या कहा गया, पॉलिसी की शर्तें, आपकी चिट्ठी, और निशान लगे पॉलिसी के पन्ने, सब इसमें हैं। इसे कंपनी को भेजिए। |
 | Be the agent | एजेंट आप बनिए |
 | Promise something. A sample policy answers in seconds. | कोई वादा कीजिए। नमूना पॉलिसी कुछ सेकंड में जवाब देगी। |
 | Or make your own promise | या अपना वादा कीजिए |

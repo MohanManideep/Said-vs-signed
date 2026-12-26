@@ -30,6 +30,7 @@ export const text = {
   pages: (a, b) => `We could read only ${a} of ${b} pages, so we cannot say that a promise is missing.`,
   foot: "Said vs Signed can make mistakes. It is not legal or financial advice.", offline: "We could not reach the server. Please try again.",
   mic: "We could not use your microphone. Allow it in the browser, or type instead.", needPdf: "Add your policy PDF or photos.", badPhoto: "We could not open this photo. Take it again, or choose another one.", needSaid: "Add what the agent said.",
+  evidence: "Everything in one PDF", evidenceHint: "What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company.",
   tryTitle: "Be the agent", tryHint: "Promise something. A sample policy answers in seconds.", tryOwn: "Or make your own promise", tryGo: "Check it", trying: "Looking in the policy…", own: "Check your own policy",
   bigYears: n => `pay for ${n} years`, bigTotal: x => `${x} in all`, bigSure: x => `only ${x} is guaranteed`, bigMissing: "not in the policy",
   newRule: n => `This policy says ${n} days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you.`, rest: "Matches, and what we are not sure about", wholeCall: "The whole call",

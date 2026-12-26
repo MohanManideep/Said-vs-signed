@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import checks, samples, sarvam_api, wording
+from . import checks, evidence, samples, sarvam_api, wording
 
 log = logging.getLogger("said-vs-signed")
 app = FastAPI(title="Said vs Signed")
@@ -25,7 +25,7 @@ MAX_TRY_SECONDS = 29  # Saaras answers at once only below 30 seconds
 KEEP_SECONDS = 3600
 AUDIO = {".mp3", ".wav", ".m4a", ".mp4", ".aac", ".ogg", ".opus", ".webm", ".amr", ".flac"}
 
-Spoken = Literal["te", "hi", "ta", "kn"]  # languages for calls, translations and voices; English needs none of these
+Spoken = Literal["te", "hi", "ta", "kn", "ml", "mr", "bn", "gu", "pa", "or"]  # languages for calls, translations and voices; English needs none of these
 
 # Results live in memory for an hour. Nothing is written to a database.
 _jobs: dict[str, dict] = {}
@@ -105,6 +105,18 @@ async def _read_upload(upload: UploadFile) -> bytes:
     if len(data) > MAX_UPLOAD:
         raise HTTPException(413, "This file is larger than 50 MB.")
     return data
+
+
+async def _policy_pdf(policy: list[UploadFile]) -> bytes:
+    files = [await _read_upload(file) for file in policy]
+    if sum(map(len, files)) > MAX_UPLOAD:
+        raise HTTPException(413, "This file is larger than 50 MB.")
+    if len(files) == 1 and b"%PDF" in files[0][:1024]:
+        return files[0]
+    try:
+        return await run_in_threadpool(sarvam_api.pdf_from_photos, files)
+    except Exception:
+        raise HTTPException(400, "We could not open these files. Add one PDF, or photos of the pages.") from None
 
 
 @app.get("/api/status")
@@ -188,16 +200,7 @@ async def read(
     spoken: Spoken = Form("te"),
 ):
     _need_key()
-    files = [await _read_upload(file) for file in policy]
-    if sum(map(len, files)) > MAX_UPLOAD:
-        raise HTTPException(413, "This file is larger than 50 MB.")
-    if len(files) == 1 and b"%PDF" in files[0][:1024]:
-        pdf = files[0]
-    else:
-        try:
-            pdf = await run_in_threadpool(sarvam_api.pdf_from_photos, files)
-        except Exception:
-            raise HTTPException(400, "We could not open these files. Add one PDF, or photos of the pages.") from None
+    pdf = await _policy_pdf(policy)
     try:
         count = sum(size for _, size, _ in sarvam_api.split_pdf(pdf))
     except Exception:
@@ -313,6 +316,28 @@ def translations(job_id: str, language: Spoken):
             except sarvam_api.SarvamError as error:
                 raise HTTPException(503, str(error)) from None
     return known[language]
+
+
+@app.post("/api/jobs/{job_id}/evidence")
+async def evidence_file(
+    job_id: str,
+    letter: str = Form("", max_length=20_000),
+    policy: list[UploadFile] = File([], max_length=MAX_PAGES),
+):
+    """The page sends the policy again, because we keep no copy of it."""
+    result = _result(job_id)
+    if policy:
+        pdf = await _policy_pdf(policy)
+    elif result["prepared"]:
+        pdf = (samples.FOLDER / "policy.pdf").read_bytes()
+    else:
+        raise HTTPException(400, "We could not open these files. Add one PDF, or photos of the pages.")
+    try:
+        made = await run_in_threadpool(evidence.make, result, pdf, letter, datetime.now(IST).date())
+    except Exception:
+        log.exception("evidence failed")
+        raise HTTPException(500, "Something went wrong on our side. Please try again.") from None
+    return Response(made, media_type="application/pdf")
 
 
 @app.get("/api/jobs/{job_id}/voice/{language}")

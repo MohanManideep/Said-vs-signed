@@ -1,0 +1,79 @@
+[
+ {
+  "id": "L1",
+  "speaker": "agent",
+  "start": 0.01,
+  "end": 5.93,
+  "text": "नमस्कार, मी Sample Life-मधून बोलतोय. तुमच्यासाठी एक चांगला savings plan आहे."
+ },
+ {
+  "id": "L2",
+  "speaker": "buyer",
+  "start": 6.49,
+  "end": 8.83,
+  "text": "सांगा, पैसे किती वेळा भरायचे?"
+ },
+ {
+  "id": "L3",
+  "speaker": "agent",
+  "start": 9.41,
+  "end": 13.17,
+  "text": "फक्त एकदाच ₹1,00,000 भरा, परत भरायची गरज नाही."
+ },
+ {
+  "id": "L4",
+  "speaker": "buyer",
+  "start": 13.77,
+  "end": 15.07,
+  "text": "आणि परत किती मिळतील?"
+ },
+ {
+  "id": "L5",
+  "speaker": "agent",
+  "start": 15.61,
+  "end": 19.05,
+  "text": "तुमचे पैसे दुप्पट होतील, ते पण guaranteed."
+ },
+ {
+  "id": "L6",
+  "speaker": "buyer",
+  "start": 19.57,
+  "end": 21.01,
+  "text": "मध्येच पैसे लागले तर?"
+ },
+ {
+  "id": "L7",
+  "speaker": "agent",
+  "start": 21.61,
+  "end": 25.39,
+  "text": "कधीही पूर्ण पैसे काढून घ्या. 1 रुपयाही कापला जाणार नाही."
+ },
+ {
+  "id": "L8",
+  "speaker": "buyer",
+  "start": 25.95,
+  "end": 27.55,
+  "text": "अजून काही फायदा आहे का?"
+ },
+ {
+  "id": "L9",
+  "speaker": "agent",
+  "start": 28.03,
+  "end": 32.93,
+  "text": "हो, e-policy घेतल्यावर 1 महिन्यात 5 लाखांचं बिनव्याजी loan पण देऊ."
+ },
+ {
+  "id": "L10",
+  "speaker": "buyer",
+  "start": 33.43,
+  "end": 34.79,
+  "text": "Life cover पण आहे का?"
+ },
+ {
+  "id": "L11",
+  "speaker": "agent",
+  "start": 35.35,
+  "end": 37.67,
+  "text": "हो, 10 लाखांचं life cover आहे."
+ }
+]

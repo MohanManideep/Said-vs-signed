@@ -1,12 +1,12 @@
 # Said vs Signed
 
-**The agent said one thing. The policy you signed says another. Hear both, side by side, in Telugu, Hindi, Tamil or Kannada.**
+**The agent said one thing. The policy you signed says another. Hear both, side by side, in ten Indian languages.**
 
-**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 29-second demo](docs/media/demo.mp4)** (an earlier version)
+**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 77-second demo](docs/media/demo.mp4)**
 
 **Try it in ten seconds:** be the agent. Tap a promise, or type or say your own, and a sample policy answers. No files needed. The language menu and the English button are at the top.
 
-[![Three screens: four promises do not match, the agent's words above the policy's clause, and the clause marked on the page](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
+[![Three phone screens: tap a promise to be the agent; pay once against pay for 10 years, ₹10,00,000 in all; and the same result in Hindi](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
 
 ## Why
 
@@ -17,7 +17,9 @@ Agents sell in the buyer's own language. The policy arrives in English. Life ins
 - Takes a recording of the sale, your own retelling, or typed words, and the policy as a PDF or photos of the pages.
 - Puts each promise beside the clause that agrees with it or differs from it, marked on the policy page and translated into your language.
 - Works out the real yearly return and the days left to cancel, and drafts the cancellation letter.
+- Puts everything in one PDF for the company: what was said and when, the clauses, your letter, and the policy pages with the clauses marked.
 - Reads the result aloud, and shares it with your family.
+- Works in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.
 
 ## What makes it different
 
@@ -44,8 +46,8 @@ On one real document, a blank 17-page LIC Jeevan Labh policy, seven typed Telugu
 
 | Last full run, 26 December 2026 | Result |
 |---|---|
-| Promises judged right by Sarvam 105B (20 made-up sales talks in four languages, three policies) | 75 of 81 |
-| Shown as "not sure" | 6 |
+| Promises judged right by Sarvam 105B (32 made-up sales talks in ten languages, three policies) | 119 of 129 |
+| Shown as "not sure" | 10 |
 | Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
 | Three of those pages as tilted, blurred photos (simulated) | every word right |
@@ -109,7 +111,7 @@ The counts live in memory, so a restart also resets them. The unchanged sample u
 
 ## Limits
 
-- Claude wrote the wording in every language. No native speaker has checked the Hindi, Tamil or Kannada yet.
+- Claude wrote the wording in every language. A native speaker has not checked them yet. See [docs/LANGUAGES.md](docs/LANGUAGES.md).
 - Life insurance savings policies only, up to 100 pages. Recordings up to 20 minutes.
 - No return is shown for money-back or income policies.
 - There is no login. A few determined visitors could use up the daily limit.

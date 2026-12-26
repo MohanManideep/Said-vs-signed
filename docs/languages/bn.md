@@ -1,0 +1,158 @@
+# Bengali: every sentence in the app
+
+Claude wrote this wording. Please mark anything that sounds wrong or unnatural. Made by `python -m evals.wording`; to change a sentence, edit `static/lang/bn.js` or `app/words.py`.
+
+## Results and the spoken summary
+
+| English | Bengali |
+| --- | --- |
+| We could not find this promise in the policy. | এই প্রতিশ্রুতি আমরা পলিসিতে পাইনি। |
+| We are not sure about this one. Ask the insurer in writing. | এটা নিয়ে আমরা নিশ্চিত নই। কোম্পানিকে লিখে জিজ্ঞেস করুন। |
+| This matches the policy. | এটা পলিসির সঙ্গে মিলছে। |
+| The policy describes the return differently. | ফেরত পাওয়া টাকার বিষয়ে পলিসিতে অন্য কথা লেখা আছে। |
+| The policy does not guarantee everything you were told. | যতটার গ্যারান্টি বলা হয়েছে, পলিসি ততটার গ্যারান্টি দেয় না। |
+| The policy limits when you can take money out. | টাকা কবে তোলা যাবে, পলিসিতে তার সীমা আছে। |
+| Under the policy, leaving early can cost you money. | পলিসি অনুযায়ী, মাঝপথে ছাড়লে আপনার টাকার ক্ষতি হতে পারে। |
+| The policy has different payment terms. | কত বছর টাকা দিতে হবে, পলিসিতে সেটা আলাদা। |
+| The policy says something different. | পলিসিতে অন্য কথা লেখা আছে। |
+| You were told to pay once. The policy asks for payments for {policy} years. | আপনাকে বলা হয়েছিল একবার টাকা দিলেই হবে। পলিসি অনুযায়ী {policy} বছর দিতে হবে। |
+| You were told to pay for {said} years. The policy asks for one payment. | আপনাকে বলা হয়েছিল {said} বছর টাকা দিতে হবে। পলিসি অনুযায়ী একবার দিলেই হবে। |
+| You were told to pay for {said} years. The policy says {policy} years. | আপনাকে বলা হয়েছিল {said} বছর টাকা দিতে হবে। পলিসিতে {policy} বছর লেখা আছে। |
+| We did not find any clear promises to check. | যাচাই করার মতো স্পষ্ট কোনো প্রতিশ্রুতি আমরা পাইনি। |
+| 1 promise does not match your policy. | একটি প্রতিশ্রুতি আপনার পলিসির সঙ্গে মিলছে না। |
+| {n} promises do not match your policy. | {n}টি প্রতিশ্রুতি আপনার পলিসির সঙ্গে মিলছে না। |
+| We could not find one of them in the policy at all. | তার মধ্যে একটি পলিসিতে কোথাও পাওয়া যায়নি। |
+| We could not find {n} of them in the policy at all. | তার মধ্যে {n}টি পলিসিতে কোথাও পাওয়া যায়নি। |
+| Every promise we checked matches your policy. | আমরা যে প্রতিশ্রুতিগুলো দেখেছি, সবই আপনার পলিসির সঙ্গে মিলছে। |
+| We are not sure about 1. | একটি বিষয় নিয়ে আমরা নিশ্চিত নই। |
+| We are not sure about {n}. | {n}টি বিষয় নিয়ে আমরা নিশ্চিত নই। |
+| The guaranteed amount works out to about {rate}% a year. | গ্যারান্টি থাকা টাকায় আয় বছরে মাত্র প্রায় {rate} শতাংশ। |
+| Today is the last day to cancel. | পলিসি বাতিল করার আজই শেষ দিন। |
+| You have {n} days left to cancel. | পলিসি বাতিল করার জন্য আপনার হাতে আর {n} দিন আছে। |
+
+## Screens
+
+| English | Bengali |
+| --- | --- |
+| Did the agent’s promise make it into your policy? | এজেন্ট যা বলেছে, তা কি আপনার পলিসিতে আছে? |
+| Add what the agent told you and the policy you got. We show where the two differ. | এজেন্ট কী বলেছে তা দিন, আর আপনার পলিসিটা দিন। দুটোর মধ্যে কোথায় ফারাক, আমরা দেখিয়ে দেব। |
+| What the agent said | এজেন্ট যা বলেছে |
+| What you signed | আপনি যাতে সই করেছেন |
+| I have a recording | রেকর্ডিং আছে |
+| I’ll say it | মুখে বলব |
+| I’ll type it | লিখে জানাব |
+| Call or meeting recording | কল বা মিটিংয়ের রেকর্ডিং |
+| Language spoken | কথাবার্তার ভাষা |
+| Start recording | রেকর্ড করুন |
+| Stop recording | থামান |
+| Recorded | রেকর্ড হয়েছে |
+| Say what the agent promised. | এজেন্ট কী কথা দিয়েছিল, মুখে বলুন। |
+| What did the agent promise? One promise per line. | এজেন্ট কী কথা দিয়েছিল? এক লাইনে একটা করে লিখুন। |
+| Policy PDF, or photos of the pages | পলিসির PDF, অথবা পাতাগুলোর ছবি |
+| Take one clear photo of each page and choose them in order. | প্রতিটা পাতার একটা করে পরিষ্কার ছবি তুলুন আর পরপর বেছে নিন। |
+| 5 photos | 5টি ছবি |
+| Date you received the policy (optional) | পলিসি পাওয়ার তারিখ (না দিলেও চলবে) |
+| We use this to count the days left to cancel. | বাতিল করার আর কত দিন আছে, তা এটা দিয়ে গুনি। |
+| Check my policy | আমার পলিসি যাচাই করুন |
+| Hear a sample call | নমুনা কল শুনুন |
+| No policy with you? Listen to a made-up sales call and see what the policy really says. | হাতের কাছে পলিসি নেই? একটা বানানো কল শুনুন আর দেখুন পলিসিতে আসলে কী লেখা আছে। |
+| Checking your own files is not switched on yet. You can try the sample. | আপনার নিজের ফাইল যাচাইয়ের সুবিধা এখনও চালু হয়নি। নমুনাটা দেখতে পারেন। |
+| Reading your files. This often takes under a minute, and longer for a long policy. | আপনার ফাইলগুলো পড়া হচ্ছে। বেশিরভাগ সময় এক মিনিটও লাগে না। বড় পলিসিতে বেশি সময় লাগে। |
+| Comparing every promise with the policy. | প্রতিটা কথা পলিসির সঙ্গে মিলিয়ে দেখা হচ্ছে। |
+| Did we hear this right? | আমরা কি ঠিক শুনেছি? |
+| Fix any wrong words before we compare them with the policy. | পলিসির সঙ্গে মেলানোর আগে ভুল শব্দ থাকলে ঠিক করে দিন। |
+| Compare with the policy | পলিসির সঙ্গে মেলান |
+| Start again | আবার শুরু করুন |
+| Agent | এজেন্ট |
+| You | আপনি |
+| Speaker | ব্যক্তি |
+| 5 promises do not match | 5টি প্রতিশ্রুতি মিলছে না |
+| We found no mismatch | কোনো ফারাক পাওয়া যায়নি |
+| We found no clear promises | স্পষ্ট কোনো প্রতিশ্রুতি পাওয়া যায়নি |
+| days left to cancel | দিন বাকি আছে বাতিল করার |
+| Last day: [date]. Check this date with the insurer. | শেষ তারিখ: [date]। তারিখটা কোম্পানির কাছে নিশ্চিত করে নিন। |
+| The cancel period is over | বাতিল করার সময় পেরিয়ে গেছে |
+| You can still complain to the insurer in writing. | আপনি এখনও কোম্পানিকে লিখিত অভিযোগ জানাতে পারেন। |
+| days to cancel after you receive the policy | দিনের মধ্যে বাতিল করা যায়, পলিসি পাওয়ার তারিখ থেকে |
+| Check the cancel period | বাতিল করার সময়সীমা জেনে নিন |
+| We could not find it in this policy. Ask the insurer today. | এই পলিসিতে আমরা সেটা পাইনি। আজই কোম্পানিকে জিজ্ঞেস করুন। |
+| Listen in Telugu | বাংলায় শুনুন |
+| Share with family | পরিবারকে পাঠান |
+| In Telugu | বাংলায় |
+| Said and signed, side by side | যা বলা হয়েছে আর যাতে সই করেছেন, পাশাপাশি |
+| Page 5 | পাতা 5 |
+| Show on the page | পাতায় দেখান |
+| Close | বন্ধ করুন |
+| We could not open this page. | পাতাটা খোলা গেল না। |
+| Check your details in the proposal form | প্রোপোজাল ফর্মে নিজের তথ্য দেখে নিন |
+| Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong. | কেউ কেউ এমন তথ্য পেয়েছেন, যা তাঁরা দেননি। আপনার কাগজপত্রে এগুলো দেখুন। কিছু ভুল থাকলে কোম্পানিকে লিখুন। |
+| Is the mobile number yours? | মোবাইল নম্বরটা কি আপনার? |
+| Is the email yours? | ইমেলটা কি আপনার? |
+| Are your income and job correct? | আপনার আয় আর চাকরির তথ্য কি ঠিক আছে? |
+| Are your age and health answers correct? | আপনার বয়স আর স্বাস্থ্যের তথ্য কি ঠিক আছে? |
+| Is the signature yours? | সইটা কি আপনার? |
+| Is the nominee the person you chose? | নমিনি কি আপনার বেছে নেওয়া মানুষটাই? |
+| What you remember | আপনার যা মনে আছে |
+| We could not find this in the policy. | এটা আমরা পলিসিতে পাইনি। |
+| We could not find a clear clause for this. | এ বিষয়ে স্পষ্ট কোনো শর্ত পাইনি। |
+| What your money earns | আপনার টাকায় কত আয় হয় |
+| guaranteed, per year | বছরে, গ্যারান্টি সহ |
+| a year if bonuses are paid, which is not guaranteed | বছরে, যদি বোনাস মেলে। এর গ্যারান্টি নেই |
+| You pay [1] in total. After [3] years you get [2] guaranteed. | আপনি মোট [1] দেবেন। [3] বছর পরে গ্যারান্টি সহ [2] পাবেন। |
+| You pay [1] in total. After [3] years the policy shows [2], which is not guaranteed. | আপনি মোট [1] দেবেন। পলিসিতে [3] বছর পরে [2] দেখানো আছে। এর গ্যারান্টি নেই। |
+| This is before tax. It does not count the value of the life cover. | এটা কর দেওয়ার আগের হিসাব। লাইফ কভারের দাম এতে ধরা হয়নি। |
+| Your cancellation letter | পলিসি বাতিলের চিঠি |
+| Fill in the parts in [brackets] and read it before you send it. We do not send it for you. | [ব্র্যাকেটের] জায়গাগুলো ভরুন আর পাঠানোর আগে পড়ে নিন। আমরা এটা পাঠাই না। |
+| Copy letter | চিঠি কপি করুন |
+| Copied | কপি হয়েছে |
+| Download letter | চিঠি ডাউনলোড করুন |
+| This sale and policy are made up, and two AI voices read the call. The words heard and the matches are what Sarvam's models really answered, saved earlier. | এই কল আর পলিসি বানানো। কলটা পড়েছে দুটো AI কণ্ঠ। শোনা কথা আর মেলানোর ফল Sarvam-এর মডেলগুলোর আসল উত্তর, আগে থেকে সেভ করা। |
+| We could read only [1] of [2] pages, so we cannot say that a promise is missing. | [2]টির মধ্যে মাত্র [1]টি পাতা পড়া গেছে। তাই কোনো প্রতিশ্রুতি পলিসিতে নেই, এ কথা বলা যাচ্ছে না। |
+| Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed ভুল করতে পারে। এটা আইনি বা আর্থিক পরামর্শ নয়। |
+| We could not reach the server. Please try again. | সার্ভারের সঙ্গে যোগাযোগ করা গেল না। আবার চেষ্টা করুন। |
+| We could not use your microphone. Allow it in the browser, or type instead. | আপনার মাইক ব্যবহার করা গেল না। ব্রাউজারে অনুমতি দিন, অথবা লিখে জানান। |
+| Add your policy PDF or photos. | আপনার পলিসির PDF বা ছবি দিন। |
+| We could not open this photo. Take it again, or choose another one. | ছবিটা খোলা গেল না। আবার তুলুন, অথবা অন্য একটা বেছে নিন। |
+| Add what the agent said. | এজেন্ট কী বলেছে তা দিন। |
+| Everything in one PDF | সবকিছু একটাই PDF-এ |
+| What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | কখন কী বলা হয়েছে, পলিসির শর্ত, আপনার চিঠি, আর দাগ দেওয়া পলিসির পাতা, সব এতে আছে। এটা কোম্পানিকে পাঠান। |
+| Be the agent | আপনিই এজেন্ট হয়ে দেখুন |
+| Promise something. A sample policy answers in seconds. | একটা প্রতিশ্রুতি দিন। নমুনা পলিসি কয়েক সেকেন্ডেই উত্তর দেবে। |
+| Or make your own promise | অথবা নিজের মতো করে প্রতিশ্রুতি দিন |
+| Check it | যাচাই করুন |
+| Looking in the policy… | পলিসিতে দেখা হচ্ছে… |
+| Check your own policy | আপনার নিজের পলিসি যাচাই করুন |
+| pay for 5 years | 5 বছর টাকা দিতে হবে |
+| 5 in all | মোট 5 |
+| only 5 is guaranteed | গ্যারান্টি শুধু 5 |
+| not in the policy | পলিসিতে নেই |
+| This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | এই পলিসিতে 5 দিন লেখা আছে, কিন্তু 2024 সালের নিয়ম অনুযায়ী নতুন লাইফ পলিসিতে 30 দিন পাওয়া যায়। আপনার ক্ষেত্রে কোনটা খাটে, কোম্পানিকে জিজ্ঞেস করুন। |
+| Matches, and what we are not sure about | যেগুলো মিলেছে, আর যেগুলো নিয়ে আমরা নিশ্চিত নই |
+| The whole call | পুরো কল |
+
+## Error messages
+
+| English | Bengali |
+| --- | --- |
+| This policy is too long to check in one go. | পলিসিটা খুব বড়। একবারে যাচাই করা যাবে না। |
+| Sarvam could not read this policy. | Sarvam এই পলিসি পড়তে পারেনি। |
+| Something went wrong on our side. Please try again. | আমাদের দিকে কিছু গোলমাল হয়েছে। আবার চেষ্টা করুন। |
+| We have reached today's limit. Please come back tomorrow, or try the sample. | আজকের সীমা শেষ। কাল আসুন, অথবা নমুনাটা দেখুন। |
+| Add a Sarvam API key to check your own files. You can try the sample without one. | আপনার নিজের ফাইল যাচাইয়ের সুবিধা এখনও চালু হয়নি। নমুনাটা দেখতে পারেন। |
+| The recording must be 20 minutes or shorter. Cut out the part with the promises. | রেকর্ডিং 20 মিনিটের বেশি হওয়া চলবে না। শুধু প্রতিশ্রুতির অংশটুকু দিন। |
+| Sarvam did not accept this app's key. The owner of the app needs to check it. | Sarvam এই অ্যাপের key গ্রহণ করেনি। অ্যাপের মালিককে এটা দেখতে হবে। |
+| This app has no Sarvam credit left. You can still try the sample. | এই অ্যাপের Sarvam ক্রেডিট শেষ। নমুনাটা এখনও দেখা যাবে। |
+| Too many people are using this app right now. Please try again in a few minutes. | এখন অনেকে এই অ্যাপ ব্যবহার করছেন। কয়েক মিনিট পরে আবার চেষ্টা করুন। |
+| This file is larger than 50 MB. | এই ফাইলটা 50 MB-র চেয়ে বড়। |
+| We could not open this PDF. If it has a password, remove it first. | এই PDF খোলা গেল না। পাসওয়ার্ড থাকলে আগে সেটা সরিয়ে দিন। |
+| We could not open these files. Add one PDF, or photos of the pages. | ফাইলগুলো খোলা গেল না। একটা PDF, অথবা পাতাগুলোর ছবি দিন। |
+| The policy must have between 1 and 100 pages. | পলিসিতে 1 থেকে 100 পাতা থাকতে হবে। |
+| We cannot read this kind of audio file. | এই ধরনের অডিও ফাইল আমরা পড়তে পারি না। |
+| Add a recording, or tell us what the agent promised. | রেকর্ডিং দিন, অথবা এজেন্ট কী কথা দিয়েছিল তা জানান। |
+| The date you received the policy cannot be in the future. | পলিসি পাওয়ার তারিখ ভবিষ্যতের হতে পারে না। |
+| This check has expired. Please start again. | এই যাচাইয়ের মেয়াদ শেষ। আবার শুরু করুন। |
+| Sarvam could not transcribe this audio. | Sarvam এই অডিওর কথা লিখতে পারেনি। |
+| We could not hear any words in this audio. | এই অডিওতে কোনো কথা শোনা যায়নি। |
+| Reading the policy took too long. | পলিসি পড়তে অনেক সময় লাগল। আবার চেষ্টা করুন। |
+| The answer was cut short. Try a shorter recording. | উত্তর মাঝপথে থেমে গেছে। ছোট রেকর্ডিং দিয়ে চেষ্টা করুন। |
+| Sarvam's answer could not be read. | Sarvam-এর উত্তর পড়া গেল না। আবার চেষ্টা করুন। |

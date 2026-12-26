@@ -1,0 +1,79 @@
+[
+ {
+  "id": "L1",
+  "speaker": "agent",
+  "start": 0.01,
+  "end": 5.69,
+  "text": "নমস্কার, আমি Sample Life থেকে বলছি। আপনার জন্য একটা ভালো savings plan আছে।"
+ },
+ {
+  "id": "L2",
+  "speaker": "buyer",
+  "start": 6.19,
+  "end": 8.55,
+  "text": "বলুন, টাকা কতবার দিতে হবে?"
+ },
+ {
+  "id": "L3",
+  "speaker": "agent",
+  "start": 9.05,
+  "end": 13.25,
+  "text": "শুধু একবার ₹1,00,000 দিন, আর দিতে হবে না।"
+ },
+ {
+  "id": "L4",
+  "speaker": "buyer",
+  "start": 13.75,
+  "end": 15.65,
+  "text": "আর ফেরত কত পাবো?"
+ },
+ {
+  "id": "L5",
+  "speaker": "agent",
+  "start": 16.15,
+  "end": 19.63,
+  "text": "আপনার টাকা double হয়ে যাবে, সেটাও guaranteed."
+ },
+ {
+  "id": "L6",
+  "speaker": "buyer",
+  "start": 20.13,
+  "end": 21.77,
+  "text": "মাঝখানে টাকার দরকার হলে।"
+ },
+ {
+  "id": "L7",
+  "speaker": "agent",
+  "start": 22.27,
+  "end": 25.89,
+  "text": "যখন চাইবেন পুরো টাকা তুলে নিতে পারবেন, 1 টাকাও কাটা যাবে না।"
+ },
+ {
+  "id": "L8",
+  "speaker": "buyer",
+  "start": 26.43,
+  "end": 27.97,
+  "text": "আর কোনো সুবিধা আছে?"
+ },
+ {
+  "id": "L9",
+  "speaker": "agent",
+  "start": 28.57,
+  "end": 34.95,
+  "text": "হ্যাঁ, এই policy নিলে 1 মাসের মধ্যে ₹5,00,000-এর বিনা সুদের loan দেবো।"
+ },
+ {
+  "id": "L10",
+  "speaker": "buyer",
+  "start": 35.51,
+  "end": 36.63,
+  "text": "Life cover আছে?"
+ },
+ {
+  "id": "L11",
+  "speaker": "agent",
+  "start": 37.19,
+  "end": 39.73,
+  "text": "10 লাখ টাকার life cover আছে।"
+ }
+]

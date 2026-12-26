@@ -1,0 +1,159 @@
+# Marathi: every sentence in the app
+
+Claude wrote this wording. Please mark anything that sounds wrong or unnatural. Made by `python -m evals.wording`; to change a sentence, edit `static/lang/mr.js` or `app/words.py`.
+
+## Results and the spoken summary
+
+| English | Marathi |
+| --- | --- |
+| We could not find this promise in the policy. | हे आश्वासन आम्हाला पॉलिसीत सापडलं नाही. |
+| We are not sure about this one. Ask the insurer in writing. | याबद्दल आम्हाला खात्री नाही. कंपनीला लेखी विचारा. |
+| This matches the policy. | हे पॉलिसीशी जुळतं. |
+| The policy describes the return differently. | परत मिळणाऱ्या पैशांबद्दल पॉलिसीत वेगळं लिहिलं आहे. |
+| The policy does not guarantee everything you were told. | जेवढ्याची गॅरंटी सांगितली, तेवढ्याची गॅरंटी पॉलिसी देत नाही. |
+| The policy limits when you can take money out. | पैसे कधी काढता येतील, यावर पॉलिसीत मर्यादा आहे. |
+| Under the policy, leaving early can cost you money. | पॉलिसीनुसार, मध्येच सोडल्यास तुमचं पैशांचं नुकसान होऊ शकतं. |
+| The policy has different payment terms. | किती वर्षं पैसे भरायचे, हे पॉलिसीत वेगळं लिहिलं आहे. |
+| The policy says something different. | पॉलिसीत वेगळं लिहिलं आहे. |
+| You were told to pay once. The policy asks for payments for {policy} years. | एकदाच पैसे भरायचे आहेत असं सांगितलं होतं. पॉलिसीनुसार {policy} वर्षं भरायचे आहेत. |
+| You were told to pay for {said} years. The policy asks for one payment. | {said} वर्षं पैसे भरायचे आहेत असं सांगितलं होतं. पॉलिसीनुसार एकदाच भरायचे आहेत. |
+| You were told to pay for {said} years. The policy says {policy} years. | {said} वर्षं पैसे भरायचे आहेत असं सांगितलं होतं. पॉलिसीत {policy} वर्षं लिहिलं आहे. |
+| We did not find any clear promises to check. | तपासण्यासाठी आम्हाला कोणतंही स्पष्ट आश्वासन सापडलं नाही. |
+| 1 promise does not match your policy. | एक आश्वासन तुमच्या पॉलिसीशी जुळत नाही. |
+| {n} promises do not match your policy. | {n} आश्वासनं तुमच्या पॉलिसीशी जुळत नाहीत. |
+| We could not find one of them in the policy at all. | त्यातलं एक पॉलिसीत कुठेच सापडलं नाही. |
+| We could not find {n} of them in the policy at all. | त्यातली {n} पॉलिसीत कुठेच सापडली नाहीत. |
+| Every promise we checked matches your policy. | आम्ही तपासलेली सगळी आश्वासनं तुमच्या पॉलिसीशी जुळतात. |
+| We are not sure about 1. | एका गोष्टीबद्दल आम्हाला खात्री नाही. |
+| We are not sure about {n}. | {n} गोष्टींबद्दल आम्हाला खात्री नाही. |
+| The guaranteed amount works out to about {rate}% a year. | गॅरंटी असलेल्या रकमेवरची कमाई वर्षाला फक्त सुमारे {rate} टक्के आहे. |
+| Today is the last day to cancel. | पॉलिसी रद्द करण्याचा आज शेवटचा दिवस आहे. |
+| You have 1 day left to cancel. | पॉलिसी रद्द करण्यासाठी तुमच्याकडे अजून 1 दिवस आहे. |
+| You have {n} days left to cancel. | पॉलिसी रद्द करण्यासाठी तुमच्याकडे अजून {n} दिवस आहेत. |
+
+## Screens
+
+| English | Marathi |
+| --- | --- |
+| Did the agent’s promise make it into your policy? | एजंटने जे सांगितलं, ते तुमच्या पॉलिसीत आहे का? |
+| Add what the agent told you and the policy you got. We show where the two differ. | एजंटने काय सांगितलं ते द्या आणि तुमची पॉलिसी द्या. दोन्हींत फरक कुठे आहे ते आम्ही दाखवू. |
+| What the agent said | एजंटने जे सांगितलं |
+| What you signed | तुम्ही ज्यावर सही केली |
+| I have a recording | रेकॉर्डिंग आहे |
+| I’ll say it | बोलून सांगायचं आहे |
+| I’ll type it | लिहून सांगायचं आहे |
+| Call or meeting recording | कॉल किंवा मीटिंगचं रेकॉर्डिंग |
+| Language spoken | बोलण्याची भाषा |
+| Start recording | रेकॉर्ड करा |
+| Stop recording | थांबवा |
+| Recorded | रेकॉर्ड झालं |
+| Say what the agent promised. | एजंटने काय आश्वासन दिलं ते सांगा. |
+| What did the agent promise? One promise per line. | एजंटने काय आश्वासन दिलं? एका ओळीत एक लिहा. |
+| Policy PDF, or photos of the pages | पॉलिसीची PDF, किंवा पानांचे फोटो |
+| Take one clear photo of each page and choose them in order. | प्रत्येक पानाचा एक स्पष्ट फोटो काढा आणि ते क्रमाने निवडा. |
+| 5 photos | 5 फोटो |
+| Date you received the policy (optional) | पॉलिसी मिळाल्याची तारीख (गरजेची नाही) |
+| We use this to count the days left to cancel. | रद्द करायला किती दिवस उरलेत, हे आम्ही यावरून मोजतो. |
+| Check my policy | माझी पॉलिसी तपासा |
+| Hear a sample call | नमुना कॉल ऐका |
+| No policy with you? Listen to a made-up sales call and see what the policy really says. | पॉलिसी जवळ नाही? एक काल्पनिक कॉल ऐका आणि पॉलिसीत खरं काय लिहिलंय ते पाहा. |
+| Checking your own files is not switched on yet. You can try the sample. | तुमच्या फाइल तपासण्याची सोय अजून सुरू नाही. तुम्ही नमुना पाहू शकता. |
+| Reading your files. This often takes under a minute, and longer for a long policy. | तुमच्या फाइल्स वाचत आहोत. बहुतेक वेळा एका मिनिटात होतं. मोठ्या पॉलिसीला जास्त वेळ लागतो. |
+| Comparing every promise with the policy. | प्रत्येक आश्वासन पॉलिसीशी तपासत आहोत. |
+| Did we hear this right? | आम्ही बरोबर ऐकलं का? |
+| Fix any wrong words before we compare them with the policy. | पॉलिसीशी तपासण्याआधी चुकीचे शब्द दुरुस्त करा. |
+| Compare with the policy | पॉलिसीशी तपासा |
+| Start again | पुन्हा सुरू करा |
+| Agent | एजंट |
+| You | तुम्ही |
+| Speaker | व्यक्ती |
+| 5 promises do not match | 5 आश्वासनं जुळत नाहीत |
+| We found no mismatch | आम्हाला काही फरक सापडला नाही |
+| We found no clear promises | आम्हाला स्पष्ट आश्वासनं सापडली नाहीत |
+| days left to cancel | दिवस उरले आहेत रद्द करायला |
+| Last day: [date]. Check this date with the insurer. | शेवटची तारीख: [date]. ही तारीख कंपनीकडून नक्की करून घ्या. |
+| The cancel period is over | रद्द करायची मुदत संपली आहे |
+| You can still complain to the insurer in writing. | तुम्ही अजूनही कंपनीकडे लेखी तक्रार करू शकता. |
+| days to cancel after you receive the policy | दिवसांच्या आत रद्द करता येते, पॉलिसी मिळाल्याच्या तारखेपासून |
+| Check the cancel period | रद्द करायची मुदत जाणून घ्या |
+| We could not find it in this policy. Ask the insurer today. | ती आम्हाला या पॉलिसीत सापडली नाही. कंपनीला आजच विचारा. |
+| Listen in Telugu | मराठीत ऐका |
+| Share with family | कुटुंबाला पाठवा |
+| In Telugu | मराठीत |
+| Said and signed, side by side | जे सांगितलं आणि ज्यावर सही केली, शेजारी शेजारी |
+| Page 5 | पान 5 |
+| Show on the page | पानावर दाखवा |
+| Close | बंद करा |
+| We could not open this page. | हे पान उघडता आलं नाही. |
+| Check your details in the proposal form | प्रपोजल फॉर्ममधली तुमची माहिती तपासा |
+| Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong. | काही जणांना त्यांनी न दिलेली माहिती त्यात सापडली. तुमच्या कागदपत्रांत या गोष्टी पाहा. काही चुकीचं असेल तर कंपनीला लिहा. |
+| Is the mobile number yours? | मोबाइल नंबर तुमचाच आहे का? |
+| Is the email yours? | ईमेल तुमचाच आहे का? |
+| Are your income and job correct? | तुमचं उत्पन्न आणि नोकरी बरोबर आहे का? |
+| Are your age and health answers correct? | तुमचं वय आणि आरोग्याची माहिती बरोबर आहे का? |
+| Is the signature yours? | सही तुमचीच आहे का? |
+| Is the nominee the person you chose? | नॉमिनी तुम्ही निवडलेली व्यक्तीच आहे का? |
+| What you remember | तुम्हाला जे आठवतं |
+| We could not find this in the policy. | ही गोष्ट आम्हाला पॉलिसीत सापडली नाही. |
+| We could not find a clear clause for this. | याबद्दल स्पष्ट अट सापडली नाही. |
+| What your money earns | तुमच्या पैशावर मिळणारी कमाई |
+| guaranteed, per year | दर वर्षी, गॅरंटीसह |
+| a year if bonuses are paid, which is not guaranteed | दर वर्षी, बोनस मिळाला तर. याची गॅरंटी नाही |
+| You pay [1] in total. After [3] years you get [2] guaranteed. | तुम्ही एकूण [1] भराल. [3] वर्षांनी गॅरंटीसह [2] मिळतील. |
+| You pay [1] in total. After [3] years the policy shows [2], which is not guaranteed. | तुम्ही एकूण [1] भराल. [3] वर्षांनी [2] असं पॉलिसीत दाखवलंय. याची गॅरंटी नाही. |
+| This is before tax. It does not count the value of the life cover. | हा करापूर्वीचा हिशोब आहे. यात लाइफ कव्हरची किंमत धरलेली नाही. |
+| Your cancellation letter | पॉलिसी रद्द करण्याचं पत्र |
+| Fill in the parts in [brackets] and read it before you send it. We do not send it for you. | [कंसातल्या] जागा भरा आणि पाठवण्याआधी वाचा. आम्ही हे पत्र पाठवत नाही. |
+| Copy letter | पत्र कॉपी करा |
+| Copied | कॉपी झालं |
+| Download letter | पत्र डाउनलोड करा |
+| This sale and policy are made up, and two AI voices read the call. The words heard and the matches are what Sarvam's models really answered, saved earlier. | हा कॉल आणि पॉलिसी काल्पनिक आहेत. कॉल दोन AI आवाजांनी वाचला आहे. ऐकलेले शब्द आणि तुलना ही Sarvam च्या मॉडेल्सची खरी उत्तरं आहेत, आधीच सेव्ह केलेली. |
+| We could read only [1] of [2] pages, so we cannot say that a promise is missing. | [2] पैकी फक्त [1] पानं वाचता आली. त्यामुळे एखादं आश्वासन पॉलिसीत नाही, असं आम्ही सांगू शकत नाही. |
+| Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed कडून चूक होऊ शकते. हा कायदेशीर किंवा आर्थिक सल्ला नाही. |
+| We could not reach the server. Please try again. | सर्व्हरशी संपर्क झाला नाही. पुन्हा प्रयत्न करा. |
+| We could not use your microphone. Allow it in the browser, or type instead. | तुमचा माइक वापरता आला नाही. ब्राउझरमध्ये परवानगी द्या, किंवा लिहून सांगा. |
+| Add your policy PDF or photos. | तुमच्या पॉलिसीची PDF किंवा फोटो द्या. |
+| We could not open this photo. Take it again, or choose another one. | हा फोटो उघडता आला नाही. पुन्हा काढा, किंवा दुसरा निवडा. |
+| Add what the agent said. | एजंटने काय सांगितलं ते द्या. |
+| Everything in one PDF | सगळं एकाच PDF मध्ये |
+| What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | कधी काय सांगितलं, पॉलिसीच्या अटी, तुमचं पत्र, आणि खुणा केलेली पॉलिसीची पानं, सगळं यात आहे. हे कंपनीला पाठवा. |
+| Be the agent | तुम्हीच एजंट व्हा |
+| Promise something. A sample policy answers in seconds. | एखादं आश्वासन द्या. नमुना पॉलिसी काही सेकंदांत उत्तर देईल. |
+| Or make your own promise | किंवा तुमचं स्वतःचं आश्वासन द्या |
+| Check it | तपासा |
+| Looking in the policy… | पॉलिसीत पाहत आहोत… |
+| Check your own policy | तुमची पॉलिसी तपासा |
+| pay for 5 years | 5 वर्षं भरायचे आहेत |
+| 5 in all | एकूण 5 |
+| only 5 is guaranteed | गॅरंटी फक्त 5 ची |
+| not in the policy | पॉलिसीत नाही |
+| This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | या पॉलिसीत 5 दिवस लिहिले आहेत, पण 2024 च्या नियमांनुसार नवीन लाइफ पॉलिसीला 30 दिवस मिळतात. तुम्हाला कोणते लागू आहेत, हे कंपनीला विचारा. |
+| Matches, and what we are not sure about | जुळणारी, आणि ज्यांबद्दल आम्हाला खात्री नाही ती |
+| The whole call | पूर्ण कॉल |
+
+## Error messages
+
+| English | Marathi |
+| --- | --- |
+| This policy is too long to check in one go. | ही पॉलिसी खूप मोठी आहे. ती एकाच वेळी तपासता येत नाही. |
+| Sarvam could not read this policy. | Sarvam ला ही पॉलिसी वाचता आली नाही. |
+| Something went wrong on our side. Please try again. | आमच्याकडे काहीतरी चुकलं. पुन्हा प्रयत्न करा. |
+| We have reached today's limit. Please come back tomorrow, or try the sample. | आजची मर्यादा संपली आहे. उद्या या, किंवा नमुना पाहा. |
+| Add a Sarvam API key to check your own files. You can try the sample without one. | तुमच्या फाइल तपासण्याची सोय अजून सुरू नाही. तुम्ही नमुना पाहू शकता. |
+| The recording must be 20 minutes or shorter. Cut out the part with the promises. | रेकॉर्डिंग 20 मिनिटांपेक्षा मोठं नको. फक्त आश्वासनांचा भाग द्या. |
+| Sarvam did not accept this app's key. The owner of the app needs to check it. | Sarvam ने या ॲपची key स्वीकारली नाही. ॲपच्या मालकाने ती तपासायला हवी. |
+| This app has no Sarvam credit left. You can still try the sample. | या ॲपचं Sarvam क्रेडिट संपलं आहे. नमुना अजूनही पाहता येईल. |
+| Too many people are using this app right now. Please try again in a few minutes. | सध्या खूप लोक हे ॲप वापरत आहेत. काही मिनिटांनी पुन्हा प्रयत्न करा. |
+| This file is larger than 50 MB. | ही फाइल 50 MB पेक्षा मोठी आहे. |
+| We could not open this PDF. If it has a password, remove it first. | ही PDF उघडता आली नाही. पासवर्ड असेल तर आधी तो काढा. |
+| We could not open these files. Add one PDF, or photos of the pages. | या फाइल उघडता आल्या नाहीत. एक PDF, किंवा पानांचे फोटो द्या. |
+| The policy must have between 1 and 100 pages. | पॉलिसीत 1 ते 100 पानं असायला हवीत. |
+| We cannot read this kind of audio file. | या प्रकारची ऑडिओ फाइल आम्हाला वाचता येत नाही. |
+| Add a recording, or tell us what the agent promised. | रेकॉर्डिंग द्या, किंवा एजंटने काय आश्वासन दिलं ते सांगा. |
+| The date you received the policy cannot be in the future. | पॉलिसी मिळाल्याची तारीख पुढची असू शकत नाही. |
+| This check has expired. Please start again. | या तपासणीची वेळ संपली आहे. पुन्हा सुरू करा. |
+| Sarvam could not transcribe this audio. | Sarvam ला या ऑडिओतले शब्द लिहिता आले नाहीत. |
+| We could not hear any words in this audio. | या ऑडिओत आम्हाला एकही शब्द ऐकू आला नाही. |
+| Reading the policy took too long. | पॉलिसी वाचायला खूप वेळ लागला. पुन्हा प्रयत्न करा. |
+| The answer was cut short. Try a shorter recording. | उत्तर मध्येच थांबलं. लहान रेकॉर्डिंगने प्रयत्न करा. |
+| Sarvam's answer could not be read. | Sarvam चं उत्तर वाचता आलं नाही. पुन्हा प्रयत्न करा. |

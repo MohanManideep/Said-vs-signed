@@ -114,6 +114,8 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add your policy PDF or photos. | మీ పాలసీ PDF లేదా ఫోటోలు ఇవ్వండి. |
 | We could not open this photo. Take it again, or choose another one. | ఈ ఫోటో తెరవలేకపోయాం. మళ్ళీ తీయండి, లేదా వేరేది ఎంచుకోండి. |
 | Add what the agent said. | ఏజెంట్ చెప్పింది ఇవ్వండి. |
+| Everything in one PDF | అన్నీ ఒకే PDF లో |
+| What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | ఎప్పుడు ఏం చెప్పారో, పాలసీ షరతులు, మీ లేఖ, గుర్తు పెట్టిన పాలసీ పేజీలు అన్నీ ఇందులో ఉంటాయి. దీన్ని కంపెనీకి పంపండి. |
 | Be the agent | మీరే ఏజెంట్ అవ్వండి |
 | Promise something. A sample policy answers in seconds. | ఏదైనా హామీ ఇవ్వండి. నమూనా పాలసీ కొన్ని సెకన్లలో జవాబు ఇస్తుంది. |
 | Or make your own promise | లేదా మీ సొంత హామీ ఇవ్వండి |

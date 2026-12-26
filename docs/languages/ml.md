@@ -1,0 +1,158 @@
+# Malayalam: every sentence in the app
+
+Claude wrote this wording. Please mark anything that sounds wrong or unnatural. Made by `python -m evals.wording`; to change a sentence, edit `static/lang/ml.js` or `app/words.py`.
+
+## Results and the spoken summary
+
+| English | Malayalam |
+| --- | --- |
+| We could not find this promise in the policy. | ഈ വാഗ്ദാനം പോളിസിയിൽ ഞങ്ങൾക്ക് കണ്ടെത്താനായില്ല. |
+| We are not sure about this one. Ask the insurer in writing. | ഇതിനെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല. കമ്പനിയോട് എഴുതി ചോദിക്കൂ. |
+| This matches the policy. | ഇത് പോളിസിയുമായി ഒത്തുപോകുന്നു. |
+| The policy describes the return differently. | തിരിച്ചു കിട്ടുന്ന പണത്തെക്കുറിച്ച് പോളിസിയിൽ വേറെയാണ് പറയുന്നത്. |
+| The policy does not guarantee everything you were told. | ഗ്യാരന്റി എന്നു പറഞ്ഞ എല്ലാത്തിനും പോളിസിയിൽ ഗ്യാരന്റി ഇല്ല. |
+| The policy limits when you can take money out. | പണം എപ്പോൾ എടുക്കാം എന്നതിന് പോളിസിയിൽ പരിധിയുണ്ട്. |
+| Under the policy, leaving early can cost you money. | പോളിസി അനുസരിച്ച്, ഇടയ്ക്ക് നിർത്തിയാൽ നിങ്ങൾക്ക് പണം നഷ്ടപ്പെടാം. |
+| The policy has different payment terms. | എത്ര വർഷം അടയ്ക്കണം എന്നത് പോളിസിയിൽ വേറെയാണ്. |
+| The policy says something different. | പോളിസിയിൽ വേറെയാണ് പറയുന്നത്. |
+| You were told to pay once. The policy asks for payments for {policy} years. | ഒറ്റത്തവണ അടച്ചാൽ മതിയെന്ന് പറഞ്ഞിരുന്നു. പോളിസി അനുസരിച്ച് {policy} വർഷം അടയ്ക്കണം. |
+| You were told to pay for {said} years. The policy asks for one payment. | {said} വർഷം അടയ്ക്കണമെന്ന് പറഞ്ഞിരുന്നു. പോളിസി അനുസരിച്ച് ഒറ്റത്തവണ അടച്ചാൽ മതി. |
+| You were told to pay for {said} years. The policy says {policy} years. | {said} വർഷം അടയ്ക്കണമെന്ന് പറഞ്ഞിരുന്നു. പോളിസിയിൽ {policy} വർഷം എന്നാണ്. |
+| We did not find any clear promises to check. | പരിശോധിക്കാൻ വ്യക്തമായ വാഗ്ദാനങ്ങളൊന്നും ഞങ്ങൾക്ക് കിട്ടിയില്ല. |
+| 1 promise does not match your policy. | ഒരു വാഗ്ദാനം നിങ്ങളുടെ പോളിസിയുമായി ഒത്തുപോകുന്നില്ല. |
+| {n} promises do not match your policy. | {n} വാഗ്ദാനങ്ങൾ നിങ്ങളുടെ പോളിസിയുമായി ഒത്തുപോകുന്നില്ല. |
+| We could not find one of them in the policy at all. | അവയിൽ ഒരെണ്ണം പോളിസിയിൽ എവിടെയും ഇല്ല. |
+| We could not find {n} of them in the policy at all. | അവയിൽ {n} എണ്ണം പോളിസിയിൽ എവിടെയും ഇല്ല. |
+| Every promise we checked matches your policy. | ഞങ്ങൾ നോക്കിയ എല്ലാ വാഗ്ദാനങ്ങളും നിങ്ങളുടെ പോളിസിയുമായി ഒത്തുപോകുന്നു. |
+| We are not sure about 1. | ഒരു കാര്യത്തെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല. |
+| We are not sure about {n}. | {n} കാര്യങ്ങളെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല. |
+| The guaranteed amount works out to about {rate}% a year. | ഗ്യാരന്റിയുള്ള തുകയിൽ കിട്ടുന്ന വരുമാനം വർഷത്തിൽ ഏകദേശം {rate} ശതമാനം മാത്രമാണ്. |
+| Today is the last day to cancel. | പോളിസി റദ്ദാക്കാനുള്ള അവസാന ദിവസം ഇന്നാണ്. |
+| You have {n} days left to cancel. | പോളിസി റദ്ദാക്കാൻ നിങ്ങൾക്ക് ഇനി {n} ദിവസമുണ്ട്. |
+
+## Screens
+
+| English | Malayalam |
+| --- | --- |
+| Did the agent’s promise make it into your policy? | ഏജന്റ് പറഞ്ഞത് നിങ്ങളുടെ പോളിസിയിൽ ഉണ്ടോ? |
+| Add what the agent told you and the policy you got. We show where the two differ. | ഏജന്റ് പറഞ്ഞതും നിങ്ങൾക്ക് കിട്ടിയ പോളിസിയും തരൂ. രണ്ടും തമ്മിൽ എവിടെയാണ് വ്യത്യാസം എന്ന് ഞങ്ങൾ കാണിക്കാം. |
+| What the agent said | ഏജന്റ് പറഞ്ഞത് |
+| What you signed | നിങ്ങൾ ഒപ്പിട്ടത് |
+| I have a recording | റെക്കോർഡിംഗ് ഉണ്ട് |
+| I’ll say it | ഞാൻ പറയാം |
+| I’ll type it | ടൈപ്പ് ചെയ്യാം |
+| Call or meeting recording | കോളിന്റെയോ മീറ്റിംഗിന്റെയോ റെക്കോർഡിംഗ് |
+| Language spoken | സംസാരിച്ച ഭാഷ |
+| Start recording | റെക്കോർഡ് ചെയ്യൂ |
+| Stop recording | നിർത്തൂ |
+| Recorded | റെക്കോർഡ് ആയി |
+| Say what the agent promised. | ഏജന്റ് എന്ത് വാഗ്ദാനം ചെയ്തു എന്ന് പറയൂ. |
+| What did the agent promise? One promise per line. | ഏജന്റ് എന്ത് വാഗ്ദാനം ചെയ്തു? ഒരു വരിയിൽ ഒന്ന് എഴുതൂ. |
+| Policy PDF, or photos of the pages | പോളിസി PDF, അല്ലെങ്കിൽ പേജുകളുടെ ഫോട്ടോ |
+| Take one clear photo of each page and choose them in order. | ഓരോ പേജിന്റെയും വ്യക്തമായ ഒരു ഫോട്ടോ എടുത്ത്, ക്രമത്തിൽ തിരഞ്ഞെടുക്കൂ. |
+| 5 photos | 5 ഫോട്ടോകൾ |
+| Date you received the policy (optional) | പോളിസി കിട്ടിയ തീയതി (നിർബന്ധമില്ല) |
+| We use this to count the days left to cancel. | റദ്ദാക്കാൻ എത്ര ദിവസം ബാക്കിയുണ്ടെന്ന് ഇതുവെച്ച് കണക്കാക്കും. |
+| Check my policy | എന്റെ പോളിസി പരിശോധിക്കൂ |
+| Hear a sample call | സാമ്പിൾ കോൾ കേൾക്കൂ |
+| No policy with you? Listen to a made-up sales call and see what the policy really says. | പോളിസി കയ്യിലില്ലേ? ഒരു സാങ്കൽപ്പിക കോൾ കേട്ട്, പോളിസിയിൽ ശരിക്കും എന്താണുള്ളതെന്ന് നോക്കൂ. |
+| Checking your own files is not switched on yet. You can try the sample. | നിങ്ങളുടെ ഫയലുകൾ പരിശോധിക്കാനുള്ള സൗകര്യം ഇപ്പോൾ ഇല്ല. സാമ്പിൾ നോക്കാം. |
+| Reading your files. This often takes under a minute, and longer for a long policy. | നിങ്ങളുടെ ഫയലുകൾ വായിക്കുന്നു. മിക്കപ്പോഴും ഒരു മിനിറ്റിൽ താഴെ മതി. വലിയ പോളിസിക്ക് കൂടുതൽ സമയം വേണം. |
+| Comparing every promise with the policy. | ഓരോ വാഗ്ദാനവും പോളിസിയുമായി ഒത്തുനോക്കുന്നു. |
+| Did we hear this right? | ഞങ്ങൾ കേട്ടത് ശരിയാണോ? |
+| Fix any wrong words before we compare them with the policy. | പോളിസിയുമായി ഒത്തുനോക്കുന്നതിന് മുമ്പ് തെറ്റായ വാക്കുകൾ തിരുത്തൂ. |
+| Compare with the policy | പോളിസിയുമായി ഒത്തുനോക്കൂ |
+| Start again | വീണ്ടും തുടങ്ങൂ |
+| Agent | ഏജന്റ് |
+| You | നിങ്ങൾ |
+| Speaker | വ്യക്തി |
+| 5 promises do not match | 5 വാഗ്ദാനങ്ങൾ ഒത്തുപോകുന്നില്ല |
+| We found no mismatch | വ്യത്യാസമൊന്നും കണ്ടില്ല |
+| We found no clear promises | വ്യക്തമായ വാഗ്ദാനങ്ങളൊന്നും കണ്ടില്ല |
+| days left to cancel | ദിവസത്തിനുള്ളിൽ റദ്ദാക്കാം |
+| Last day: [date]. Check this date with the insurer. | അവസാന തീയതി: [date]. ഈ തീയതി കമ്പനിയോട് ചോദിച്ച് ഉറപ്പാക്കൂ. |
+| The cancel period is over | റദ്ദാക്കാനുള്ള സമയം കഴിഞ്ഞു |
+| You can still complain to the insurer in writing. | ഇപ്പോഴും കമ്പനിക്ക് രേഖാമൂലം പരാതി നൽകാം. |
+| days to cancel after you receive the policy | ദിവസത്തിനുള്ളിൽ റദ്ദാക്കാം, പോളിസി കിട്ടിയ തീയതി മുതൽ |
+| Check the cancel period | റദ്ദാക്കാനുള്ള സമയം അറിയൂ |
+| We could not find it in this policy. Ask the insurer today. | അത് ഈ പോളിസിയിൽ ഞങ്ങൾക്ക് കണ്ടെത്താനായില്ല. ഇന്നുതന്നെ കമ്പനിയോട് ചോദിക്കൂ. |
+| Listen in Telugu | മലയാളത്തിൽ കേൾക്കൂ |
+| Share with family | കുടുംബവുമായി പങ്കിടൂ |
+| In Telugu | മലയാളത്തിൽ |
+| Said and signed, side by side | പറഞ്ഞതും ഒപ്പിട്ടതും, അടുത്തടുത്ത് |
+| Page 5 | പേജ് 5 |
+| Show on the page | പേജിൽ കാണിക്കൂ |
+| Close | അടയ്ക്കൂ |
+| We could not open this page. | ഈ പേജ് തുറക്കാനായില്ല. |
+| Check your details in the proposal form | പ്രൊപ്പോസൽ ഫോമിലെ നിങ്ങളുടെ വിവരങ്ങൾ നോക്കൂ |
+| Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong. | ചിലർ തങ്ങൾ നൽകാത്ത വിവരങ്ങൾ അതിൽ കണ്ടു. നിങ്ങളുടെ രേഖകളിൽ ഇവ നോക്കൂ. എന്തെങ്കിലും തെറ്റാണെങ്കിൽ കമ്പനിക്ക് എഴുതൂ. |
+| Is the mobile number yours? | മൊബൈൽ നമ്പർ നിങ്ങളുടേതാണോ? |
+| Is the email yours? | ഇമെയിൽ നിങ്ങളുടേതാണോ? |
+| Are your income and job correct? | നിങ്ങളുടെ വരുമാനവും ജോലിയും ശരിയാണോ? |
+| Are your age and health answers correct? | നിങ്ങളുടെ പ്രായവും ആരോഗ്യ വിവരങ്ങളും ശരിയാണോ? |
+| Is the signature yours? | ഒപ്പ് നിങ്ങളുടേതാണോ? |
+| Is the nominee the person you chose? | നോമിനി നിങ്ങൾ തിരഞ്ഞെടുത്ത ആളാണോ? |
+| What you remember | നിങ്ങൾ ഓർക്കുന്നത് |
+| We could not find this in the policy. | ഇത് പോളിസിയിൽ ഞങ്ങൾക്ക് കണ്ടെത്താനായില്ല. |
+| We could not find a clear clause for this. | ഇതിനെക്കുറിച്ച് വ്യക്തമായ വ്യവസ്ഥ കണ്ടില്ല. |
+| What your money earns | നിങ്ങളുടെ പണത്തിന് കിട്ടുന്ന വരുമാനം |
+| guaranteed, per year | വർഷത്തിൽ, ഗ്യാരണ്ടിയോടെ |
+| a year if bonuses are paid, which is not guaranteed | വർഷത്തിൽ, ബോണസ് കിട്ടിയാൽ. ഇതിന് ഗ്യാരണ്ടിയില്ല |
+| You pay [1] in total. After [3] years you get [2] guaranteed. | നിങ്ങൾ ആകെ [1] അടയ്ക്കും. [3] വർഷത്തിന് ശേഷം ഗ്യാരണ്ടിയോടെ [2] കിട്ടും. |
+| You pay [1] in total. After [3] years the policy shows [2], which is not guaranteed. | നിങ്ങൾ ആകെ [1] അടയ്ക്കും. [3] വർഷത്തിന് ശേഷം [2] എന്ന് പോളിസിയിൽ കാണിക്കുന്നു. ഇതിന് ഗ്യാരണ്ടിയില്ല. |
+| This is before tax. It does not count the value of the life cover. | ഇത് നികുതിക്ക് മുമ്പുള്ള കണക്കാണ്. ലൈഫ് കവറിന്റെ മൂല്യം ഇതിൽ ചേർത്തിട്ടില്ല. |
+| Your cancellation letter | പോളിസി റദ്ദാക്കാനുള്ള കത്ത് |
+| Fill in the parts in [brackets] and read it before you send it. We do not send it for you. | [ബ്രാക്കറ്റിലുള്ളത്] പൂരിപ്പിച്ച്, അയയ്ക്കുന്നതിന് മുമ്പ് വായിക്കൂ. ഞങ്ങൾ ഇത് അയയ്ക്കില്ല. |
+| Copy letter | കത്ത് കോപ്പി ചെയ്യൂ |
+| Copied | കോപ്പി ആയി |
+| Download letter | കത്ത് ഡൗൺലോഡ് ചെയ്യൂ |
+| This sale and policy are made up, and two AI voices read the call. The words heard and the matches are what Sarvam's models really answered, saved earlier. | ഈ കോളും പോളിസിയും സാങ്കൽപ്പികമാണ്. രണ്ട് AI ശബ്ദങ്ങളാണ് കോൾ വായിച്ചത്. കേട്ട വാക്കുകളും താരതമ്യങ്ങളും Sarvam മോഡലുകൾ ശരിക്കും നൽകിയ ഉത്തരങ്ങളാണ്, നേരത്തേ സേവ് ചെയ്തവ. |
+| We could read only [1] of [2] pages, so we cannot say that a promise is missing. | [2] പേജുകളിൽ [1] മാത്രമേ വായിക്കാനായുള്ളൂ. അതിനാൽ ഒരു വാഗ്ദാനം പോളിസിയിൽ ഇല്ലെന്ന് പറയാനാവില്ല. |
+| Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed-ന് തെറ്റ് പറ്റാം. ഇത് നിയമപരമോ സാമ്പത്തികമോ ആയ ഉപദേശമല്ല. |
+| We could not reach the server. Please try again. | സെർവറുമായി ബന്ധപ്പെടാനായില്ല. വീണ്ടും ശ്രമിക്കൂ. |
+| We could not use your microphone. Allow it in the browser, or type instead. | നിങ്ങളുടെ മൈക്ക് ഉപയോഗിക്കാനായില്ല. ബ്രൗസറിൽ അനുവദിക്കൂ, അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യൂ. |
+| Add your policy PDF or photos. | നിങ്ങളുടെ പോളിസി PDF അല്ലെങ്കിൽ ഫോട്ടോ തരൂ. |
+| We could not open this photo. Take it again, or choose another one. | ഈ ഫോട്ടോ തുറക്കാനായില്ല. വീണ്ടും എടുക്കൂ, അല്ലെങ്കിൽ വേറൊന്ന് തിരഞ്ഞെടുക്കൂ. |
+| Add what the agent said. | ഏജന്റ് പറഞ്ഞത് തരൂ. |
+| Everything in one PDF | എല്ലാം ഒറ്റ PDF-ൽ |
+| What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | എപ്പോൾ എന്തു പറഞ്ഞു, പോളിസിയിലെ വ്യവസ്ഥകൾ, നിങ്ങളുടെ കത്ത്, അടയാളമിട്ട പോളിസി പേജുകൾ എന്നിവയെല്ലാം ഇതിലുണ്ട്. ഇത് കമ്പനിക്ക് അയയ്ക്കൂ. |
+| Be the agent | നിങ്ങൾ തന്നെ ഏജന്റ് ആകൂ |
+| Promise something. A sample policy answers in seconds. | എന്തെങ്കിലും ഒരു വാഗ്ദാനം നൽകൂ. മാതൃകാ പോളിസി സെക്കൻഡുകൾക്കുള്ളിൽ മറുപടി തരും. |
+| Or make your own promise | അല്ലെങ്കിൽ നിങ്ങളുടെ സ്വന്തം വാഗ്ദാനം നൽകൂ |
+| Check it | പരിശോധിക്കൂ |
+| Looking in the policy… | പോളിസിയിൽ നോക്കുന്നു… |
+| Check your own policy | നിങ്ങളുടെ പോളിസി പരിശോധിക്കൂ |
+| pay for 5 years | 5 വർഷം അടയ്ക്കണം |
+| 5 in all | ആകെ 5 |
+| only 5 is guaranteed | ഗ്യാരന്റി 5 മാത്രം |
+| not in the policy | പോളിസിയിൽ ഇല്ല |
+| This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | ഈ പോളിസിയിൽ 5 ദിവസം എന്നാണുള്ളത്. എന്നാൽ 2024-ലെ നിയമമനുസരിച്ച് പുതിയ ലൈഫ് പോളിസിക്ക് 30 ദിവസം കിട്ടും. നിങ്ങൾക്ക് ഏതാണ് ബാധകമെന്ന് കമ്പനിയോട് ചോദിക്കൂ. |
+| Matches, and what we are not sure about | ഒത്തുപോകുന്നവയും ഞങ്ങൾക്ക് ഉറപ്പില്ലാത്തവയും |
+| The whole call | മുഴുവൻ കോൾ |
+
+## Error messages
+
+| English | Malayalam |
+| --- | --- |
+| This policy is too long to check in one go. | ഈ പോളിസി വളരെ വലുതാണ്. ഒറ്റയടിക്ക് പരിശോധിക്കാനാവില്ല. |
+| Sarvam could not read this policy. | ഈ പോളിസി Sarvam-ന് വായിക്കാനായില്ല. |
+| Something went wrong on our side. Please try again. | ഞങ്ങളുടെ ഭാഗത്ത് എന്തോ തെറ്റുപറ്റി. വീണ്ടും ശ്രമിക്കൂ. |
+| We have reached today's limit. Please come back tomorrow, or try the sample. | ഇന്നത്തെ പരിധി കഴിഞ്ഞു. നാളെ വരൂ, അല്ലെങ്കിൽ സാമ്പിൾ നോക്കൂ. |
+| Add a Sarvam API key to check your own files. You can try the sample without one. | നിങ്ങളുടെ ഫയലുകൾ പരിശോധിക്കാനുള്ള സൗകര്യം ഇപ്പോൾ ഇല്ല. സാമ്പിൾ നോക്കാം. |
+| The recording must be 20 minutes or shorter. Cut out the part with the promises. | റെക്കോർഡിംഗ് 20 മിനിറ്റിൽ കൂടരുത്. വാഗ്ദാനങ്ങൾ ഉള്ള ഭാഗം മാത്രം തരൂ. |
+| Sarvam did not accept this app's key. The owner of the app needs to check it. | ഈ ആപ്പിന്റെ key Sarvam സ്വീകരിച്ചില്ല. ആപ്പിന്റെ ഉടമ അത് പരിശോധിക്കണം. |
+| This app has no Sarvam credit left. You can still try the sample. | ഈ ആപ്പിൽ Sarvam ക്രെഡിറ്റ് തീർന്നു. സാമ്പിൾ ഇപ്പോഴും നോക്കാം. |
+| Too many people are using this app right now. Please try again in a few minutes. | ഇപ്പോൾ ഒരുപാട് പേർ ഈ ആപ്പ് ഉപയോഗിക്കുന്നു. കുറച്ച് മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ. |
+| This file is larger than 50 MB. | ഈ ഫയൽ 50 MB-യേക്കാൾ വലുതാണ്. |
+| We could not open this PDF. If it has a password, remove it first. | ഈ PDF തുറക്കാനായില്ല. പാസ്‌വേഡ് ഉണ്ടെങ്കിൽ ആദ്യം അത് നീക്കൂ. |
+| We could not open these files. Add one PDF, or photos of the pages. | ഈ ഫയലുകൾ തുറക്കാനായില്ല. ഒരു PDF, അല്ലെങ്കിൽ പേജുകളുടെ ഫോട്ടോ തരൂ. |
+| The policy must have between 1 and 100 pages. | പോളിസിയിൽ 1 മുതൽ 100 വരെ പേജുകൾ വേണം. |
+| We cannot read this kind of audio file. | ഇത്തരം ഓഡിയോ ഫയൽ ഞങ്ങൾക്ക് വായിക്കാനാവില്ല. |
+| Add a recording, or tell us what the agent promised. | റെക്കോർഡിംഗ് തരൂ, അല്ലെങ്കിൽ ഏജന്റ് എന്ത് വാഗ്ദാനം ചെയ്തു എന്ന് പറയൂ. |
+| The date you received the policy cannot be in the future. | പോളിസി കിട്ടിയ തീയതി വരാനിരിക്കുന്ന തീയതി ആകരുത്. |
+| This check has expired. Please start again. | ഈ പരിശോധനയുടെ സമയം കഴിഞ്ഞു. വീണ്ടും തുടങ്ങൂ. |
+| Sarvam could not transcribe this audio. | ഈ ഓഡിയോയിലെ വാക്കുകൾ എഴുതാൻ Sarvam-ന് കഴിഞ്ഞില്ല. |
+| We could not hear any words in this audio. | ഈ ഓഡിയോയിൽ വാക്കുകളൊന്നും കേട്ടില്ല. |
+| Reading the policy took too long. | പോളിസി വായിക്കാൻ ഒരുപാട് സമയമെടുത്തു. വീണ്ടും ശ്രമിക്കൂ. |
+| The answer was cut short. Try a shorter recording. | ഉത്തരം ഇടയ്ക്ക് നിന്നുപോയി. ചെറിയ റെക്കോർഡിംഗ് വെച്ച് ശ്രമിക്കൂ. |
+| Sarvam's answer could not be read. | Sarvam നൽകിയ ഉത്തരം വായിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ. |
