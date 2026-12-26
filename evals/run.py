@@ -20,7 +20,7 @@ ACCUSE = {"differs", "missing"}
 
 
 def score(case, ask):
-    result = checks.run(ask, case["lines"], case["pages"], case["source"], None, date.today())
+    result = checks.run(ask, case["lines"], case["pages"], case["source"], None, date.today(), case.get("spoken", "te"))
     got = {}
     for finding in result["findings"]:
         got.setdefault(finding["promise"]["line"], set()).add(finding["verdict"])
@@ -71,7 +71,7 @@ def main():
     total = {}
     for case in CASES[:1] if options.prepared else CASES:
         print(case["name"])
-        for kind, count in score(case, samples.ask if options.prepared else sarvam_api.ask).items():
+        for kind, count in score(case, samples.answers() if options.prepared else sarvam_api.ask).items():
             total[kind] = total.get(kind, 0) + count
     print("Total:", ", ".join(f"{count} {kind}" for kind, count in total.items()))
     sys.exit(1 if total["false accusation"] else 0)

@@ -1,23 +1,30 @@
 # Said vs Signed
 
-**Hear what the insurance agent promised, in Telugu, beside what the policy says.**
+**The agent said one thing. The policy you signed says another. Hear both, side by side, in Telugu, Hindi, Tamil or Kannada.**
 
-**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 29-second demo](docs/media/demo.mp4)**
+**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 29-second demo](docs/media/demo.mp4)** (an earlier version)
 
-No files needed: press **Hear a sample call**. The English button is at the top right. The first visit can take about a minute, because the free server sleeps when nobody uses it.
+**Try it in ten seconds:** be the agent. Tap a promise, or type or say your own, and a sample policy answers. No files needed. The language menu and the English button are at the top.
 
 [![Three screens: four promises do not match, the agent's words above the policy's clause, and the clause marked on the page](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
 
 ## Why
 
-Agents sell in Telugu. The policy arrives in English. Life insurers received [26,667 mis-selling complaints in 2024-25](https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html), 14.3% more than the year before. A buyer can cancel for a refund only in the first weeks, so the difference has to be found early.
+Agents sell in the buyer's own language. The policy arrives in English. Life insurers received [26,667 mis-selling complaints in 2024-25](https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html), 14.3% more than the year before. A buyer can cancel for a refund only in the first weeks, so the difference has to be found early.
 
 ## What it does
 
 - Takes a recording of the sale, your own retelling, or typed words, and the policy as a PDF or photos of the pages.
-- Puts each promise beside the clause that agrees with it or differs from it, marked on the policy page. Clauses are also shown in Telugu.
+- Puts each promise beside the clause that agrees with it or differs from it, marked on the policy page and translated into your language.
 - Works out the real yearly return and the days left to cancel, and drafts the cancellation letter.
-- Reads the result aloud in Telugu, and shares it with your family.
+- Reads the result aloud, and shares it with your family.
+
+## What makes it different
+
+- **It hears the sale.** Each promise plays from the moment in the call when the agent said it.
+- **It counts the money.** "Your money doubles" becomes "only ₹12,00,000 is guaranteed", about 1.2% a year on the sample policy.
+- **It is careful.** The model only points at numbered lines, our code decides, and a second reader must agree. Doubt is shown as "not sure".
+- **We publish the scores,** including the first-try ones, below.
 
 Built for the Sarvam Year-End Hackathon, Save More Money track.
 
@@ -25,17 +32,20 @@ Built for the Sarvam Year-End Hackathon, Save More Money track.
 |---|---|
 | Saaras v4 | Turns the call into text, with speakers and times |
 | Document AI Parse | Reads the policy and says where each passage stands on the page |
-| Sarvam 105B | Finds the promises, compares each with the policy, translates clauses |
+| Sarvam 105B | Finds the promises, compares each with the policy, translates, and checks the translations |
+| Sarvam Translate | Translates a clause when the first translation fails our check |
 | Bulbul v4 Flash | Reads the result aloud |
 
 ## Status
 
-The app works from start to finish on real Sarvam models: a recorded Telugu call and a PDF go in, and the comparison comes out. So far it has been tried only on made-up policies and calls.
+The app works from start to finish on real Sarvam models: a recorded call and a PDF go in, and the comparison comes out. Our calls are made up and read by Bulbul voices. No recording of two real people has been tested yet.
+
+On one real document, a blank 17-page LIC Jeevan Labh policy, seven typed Telugu promises gave 6 right, 1 "not sure" and 0 wrong in 67 seconds.
 
 | Last full run, 26 December 2026 | Result |
 |---|---|
-| Promises judged right by Sarvam 105B (14 made-up sales talks, three policies) | 55 of 58 |
-| Shown as "not sure" | 3 |
+| Promises judged right by Sarvam 105B (20 made-up sales talks in four languages, three policies) | 75 of 81 |
+| Shown as "not sure" | 6 |
 | Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
 | Three of those pages as tilted, blurred photos (simulated) | every word right |
@@ -56,8 +66,8 @@ These cases were used to tune the prompts, so expect lower scores on new materia
    - "Not in the policy" needs three searches, and every page read.
    - "It may be more" is a hope, so it never counts against the agent.
    - Anything else is shown as "not sure".
-6. **Sarvam 105B** translates the clauses we show into Telugu. If a figure is lost, we leave the translation out.
-7. **Bulbul v4 Flash** reads the summary aloud in Telugu.
+6. **Sarvam 105B** and **Sarvam Translate** put the clauses into your language. A translation is shown only if it keeps every figure and a second reader finds the same facts. More in [docs/LANGUAGES.md](docs/LANGUAGES.md).
+7. **Bulbul v4 Flash** reads the summary aloud.
 
 The buyer sees quotes, translations of quotes, and fixed sentences. Free text from a model is never shown.
 
@@ -83,11 +93,10 @@ Tests: `pip install -r requirements-dev.txt && pytest`
 
 `render.yaml` sets the app up on [Render](https://render.com)'s free plan. The steps are in [docs/HOSTING.md](docs/HOSTING.md). The `Dockerfile` works on any other host with HTTPS, which browsers need for the microphone. Run a single instance, because results are kept in memory.
 
-The Sarvam key stays on the server. Three limits protect the credit, and all start again at midnight in India:
+The Sarvam key stays on the server. These limits protect the credit, and all start again at midnight in India:
 
-- `SVS_DAILY_RUPEES` (40): paid work stops when the day's estimated cost reaches this.
-- `SVS_DAILY_LIMIT` (30): most files, checks and voice summaries a day.
-- `SVS_VISITOR_LIMIT` (5): the same for one visitor.
+- `SVS_DAILY_RUPEES` (100): paid work stops when the day's estimated cost reaches this. A typed promise costs about ₹0.05 to ₹0.10, and a 17-page policy with seven promises about ₹13.
+- `LIMITS` in `app/main.py`: the most files, checks, tries and voice summaries a day, for one visitor and for everyone.
 
 The counts live in memory, so a restart also resets them. The unchanged sample uses saved answers and costs nothing.
 
@@ -100,6 +109,7 @@ The counts live in memory, so a restart also resets them. The unchanged sample u
 
 ## Limits
 
+- Claude wrote the wording in every language. No native speaker has checked the Hindi, Tamil or Kannada yet.
 - Life insurance savings policies only, up to 100 pages. Recordings up to 20 minutes.
 - No return is shown for money-back or income policies.
 - There is no login. A few determined visitors could use up the daily limit.
@@ -107,4 +117,4 @@ The counts live in memory, so a restart also resets them. The unchanged sample u
 
 ## Other people's work
 
-PDF.js (Apache 2.0) draws the policy pages. Its licences are in `static/pdfjs`. Anek Telugu and Tiro Telugu are under the SIL Open Font License. The licences are in `static/fonts`.
+PDF.js (Apache 2.0) draws the policy pages. Its licences are in `static/pdfjs`. The Anek fonts and Tiro Telugu are under the SIL Open Font License. The licences are in `static/fonts`.

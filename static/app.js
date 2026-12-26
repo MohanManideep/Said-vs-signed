@@ -1,107 +1,21 @@
 import { drawPage, shrinkPhoto } from "./page.js";
+import * as te from "./lang/te.js";
+import * as en from "./lang/en.js";
+import * as hi from "./lang/hi.js";
+import * as ta from "./lang/ta.js";
+import * as kn from "./lang/kn.js";
 
-const TEXT = {
-  en: {
-    title: "Did the agent’s promise make it into your policy?",
-    intro: "Add what the agent told you and the policy you got. We show where the two differ.",
-    said: "What the agent said", signed: "What you signed",
-    file: "I have a recording", speak: "I’ll say it", type: "I’ll type it",
-    recording: "Call or meeting recording", record: "Start recording", stop: "Stop recording", recorded: "Recorded",
-    speakHint: "Say what the agent promised, in Telugu.", typed: "What did the agent promise? One promise per line.",
-    pdf: "Policy PDF, or photos of the pages", photos: "Take one clear photo of each page and choose them in order.", chosen: n => `${n} photos`, received: "Date you received the policy (optional)", receivedHint: "We use this to count the days left to cancel.",
-    check: "Check my policy", sample: "Hear a sample call", sampleHint: "No policy with you? Listen to a made-up sales call and see what the policy really says.",
-    noKey: "Checking your own files is not switched on yet. You can try the sample.",
-    reading: "Reading your files. This can take a few minutes.", comparing: "Comparing every promise with the policy.",
-    review: "Did we hear this right?", reviewIntro: "Fix any wrong words before we compare them with the policy.",
-    compare: "Compare with the policy", back: "Start again", agent: "Agent", buyer: "You", speaker: "Speaker",
-    problems: n => n === 1 ? "1 promise does not match" : `${n} promises do not match`,
-    noProblems: "We found no mismatch", noPromises: "We found no clear promises",
-    left: n => n === 1 ? "day left to cancel" : "days left to cancel", until: d => `Last day: ${d}. Check this date with the insurer.`,
-    late: "The cancel period is over", lateHint: "You can still complain to the insurer in writing.",
-    window: n => `days to cancel after you receive the policy`, noWindow: "Check the cancel period", noWindowHint: "We could not find it in this policy. Ask the insurer today.",
-    listen: "Listen in Telugu", share: "Share with family", inTelugu: "In Telugu", findings: "Said and signed, side by side", page: n => `Page ${n}`, seePage: "Show on the page", close: "Close", noPage: "We could not open this page.",
-    proposal: "Check your details in the proposal form", proposalHint: "Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong.",
-    proposalItems: ["Is the mobile number yours?", "Is the email yours?", "Are your income and job correct?", "Are your age and health answers correct?", "Is the signature yours?", "Is the nominee the person you chose?"],
-    recalled: "What you remember", notFound: "We could not find this in the policy.", noClause: "We could not find a clear clause for this.",
-    money: "What your money earns", guaranteed: "guaranteed, per year", projected: "a year if bonuses are paid, which is not guaranteed",
-    moneyLine: (paid, amount, term) => `You pay ${paid} in total. After ${term} years you get ${amount} guaranteed.`,
-    moneyLineP: (paid, amount, term) => `You pay ${paid} in total. After ${term} years the policy shows ${amount}, which is not guaranteed.`,
-    moneyHint: "This is before tax. It does not count the value of the life cover.",
-    letter: "Your cancellation letter", letterHint: "Fill in the parts in [brackets] and read it before you send it. We do not send it for you.",
-    copy: "Copy letter", copied: "Copied", download: "Download letter",
-    prepared: "This sale and policy are made up, and two AI voices read the call. The words heard and the matches are what Sarvam's models really answered, saved earlier.",
-    pages: (a, b) => `We could read only ${a} of ${b} pages, so we cannot say that a promise is missing.`,
-    foot: "Said vs Signed can make mistakes. It is not legal or financial advice.", offline: "We could not reach the server. Please try again.",
-    mic: "We could not use your microphone. Allow it in the browser, or type instead.", needPdf: "Add your policy PDF or photos.", badPhoto: "We could not open this photo. Take it again, or choose another one.", needSaid: "Add what the agent said.",
-  },
-  te: {
-    title: "ఏజెంట్ చెప్పిన మాట మీ పాలసీలో ఉందా?",
-    intro: "ఏజెంట్ చెప్పింది, మీకు వచ్చిన పాలసీ ఇవ్వండి. రెండింటికీ తేడా ఎక్కడుందో చూపిస్తాం.",
-    said: "ఏజెంట్ చెప్పింది", signed: "మీరు సంతకం చేసింది",
-    file: "రికార్డింగ్ ఉంది", speak: "నేను చెబుతాను", type: "టైప్ చేస్తాను",
-    recording: "కాల్ లేదా మీటింగ్ రికార్డింగ్", record: "రికార్డ్ చేయండి", stop: "ఆపండి", recorded: "రికార్డ్ అయింది",
-    speakHint: "ఏజెంట్ ఏం హామీ ఇచ్చారో తెలుగులో చెప్పండి.", typed: "ఏజెంట్ ఏం హామీ ఇచ్చారు? ఒక్కో లైన్‌లో ఒక్కటి రాయండి.",
-    pdf: "పాలసీ PDF, లేదా పేజీల ఫోటోలు", photos: "ప్రతి పేజీకి ఒక స్పష్టమైన ఫోటో తీసి, వరుసగా ఎంచుకోండి.", chosen: n => `${n} ఫోటోలు`, received: "పాలసీ మీకు అందిన తేదీ (తప్పనిసరి కాదు)", receivedHint: "రద్దు చేసుకోవడానికి ఎన్ని రోజులున్నాయో దీనితో లెక్కిస్తాం.",
-    check: "నా పాలసీని పరిశీలించండి", sample: "నమూనా కాల్ వినండి", sampleHint: "మీ దగ్గర పాలసీ లేదా? ఒక కల్పిత కాల్ విని, పాలసీలో నిజంగా ఏముందో చూడండి.",
-    noKey: "మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు.",
-    reading: "మీ ఫైళ్లు చదువుతున్నాం. కొన్ని నిమిషాలు పట్టవచ్చు.", comparing: "ప్రతి హామీని పాలసీతో పోలుస్తున్నాం.",
-    review: "మేము సరిగ్గా విన్నామా?", reviewIntro: "పాలసీతో పోల్చే ముందు తప్పు పదాలు ఉంటే సరిచేయండి.",
-    compare: "పాలసీతో పోల్చండి", back: "మళ్ళీ మొదలుపెట్టండి", agent: "ఏజెంట్", buyer: "మీరు", speaker: "వ్యక్తి",
-    problems: n => n === 1 ? "ఒక హామీ సరిపోలడం లేదు" : `${n} హామీలు సరిపోలడం లేదు`,
-    noProblems: "తేడా ఏదీ కనిపించలేదు", noPromises: "స్పష్టమైన హామీలు కనిపించలేదు",
-    left: n => "రోజుల్లోపు రద్దు చేసుకోవచ్చు", until: d => `చివరి తేదీ: ${d}. ఈ తేదీని కంపెనీతో నిర్ధారించుకోండి.`,
-    late: "రద్దు గడువు ముగిసింది", lateHint: "మీరు ఇప్పటికీ కంపెనీకి రాతపూర్వకంగా ఫిర్యాదు చేయవచ్చు.",
-    window: n => "రోజుల్లోపు రద్దు చేసుకోవచ్చు, పాలసీ అందిన తేదీ నుంచి", noWindow: "రద్దు గడువు తెలుసుకోండి", noWindowHint: "ఇది ఈ పాలసీలో మాకు కనిపించలేదు. ఈ రోజే కంపెనీని అడగండి.",
-    listen: "తెలుగులో వినండి", share: "కుటుంబంతో పంచుకోండి", inTelugu: "తెలుగులో", findings: "చెప్పింది, సంతకం చేసింది పక్కపక్కన", page: n => `పేజీ ${n}`, seePage: "పేజీలో చూపించండి", close: "మూసివేయండి", noPage: "ఈ పేజీ తెరవలేకపోయాం.",
-    proposal: "ప్రపోజల్ ఫారంలో మీ వివరాలు చూసుకోండి", proposalHint: "కొందరికి తాము ఇవ్వని వివరాలు కనిపించాయి. మీ పత్రాల్లో వీటిని చూడండి. ఏదైనా తప్పుగా ఉంటే కంపెనీకి రాయండి.",
-    proposalItems: ["మొబైల్ నంబర్ మీదేనా?", "ఈమెయిల్ మీదేనా?", "మీ ఆదాయం, ఉద్యోగం సరిగ్గా ఉన్నాయా?", "మీ వయసు, ఆరోగ్య వివరాలు సరిగ్గా ఉన్నాయా?", "సంతకం మీదేనా?", "నామినీ మీరు ఎంచుకున్న వ్యక్తేనా?"],
-    recalled: "మీకు గుర్తున్నది", notFound: "ఈ మాట పాలసీలో మాకు కనిపించలేదు.", noClause: "దీని గురించి స్పష్టమైన నిబంధన కనిపించలేదు.",
-    money: "మీ డబ్బుకు వచ్చే రాబడి", guaranteed: "సంవత్సరానికి, గ్యారంటీగా", projected: "సంవత్సరానికి, బోనస్‌లు వస్తే. ఇది గ్యారంటీ కాదు",
-    moneyLine: (paid, amount, term) => `మీరు మొత్తం ${paid} కడతారు. ${term} సంవత్సరాల తర్వాత గ్యారంటీగా ${amount} వస్తుంది.`,
-    moneyLineP: (paid, amount, term) => `మీరు మొత్తం ${paid} కడతారు. ${term} సంవత్సరాల తర్వాత ${amount} రావచ్చని పాలసీలో ఉంది. ఇది గ్యారంటీ కాదు.`,
-    moneyHint: "ఇది పన్నుకు ముందు లెక్క. లైఫ్ కవర్ విలువ ఇందులో కలపలేదు.",
-    letter: "పాలసీ రద్దు లేఖ", letterHint: "[బ్రాకెట్లలో] ఉన్నవి నింపి, పంపే ముందు చదవండి. మేము దీన్ని పంపము.",
-    copy: "లేఖ కాపీ చేయండి", copied: "కాపీ అయింది", download: "లేఖ డౌన్‌లోడ్ చేయండి",
-    prepared: "ఈ కాల్, పాలసీ కల్పితం. కాల్‌ను రెండు AI గొంతులు చదివాయి. విన్న మాటలు, పోలికలు Sarvam మోడల్స్ ఇచ్చిన నిజమైన జవాబులు, ముందుగా సేవ్ చేసినవి.",
-    pages: (a, b) => `${b} పేజీల్లో ${a} మాత్రమే చదవగలిగాం. అందుకే ఏదైనా హామీ పాలసీలో లేదని చెప్పలేం.`,
-    foot: "Said vs Signed పొరపాట్లు చేయవచ్చు. ఇది న్యాయ లేదా ఆర్థిక సలహా కాదు.", offline: "సర్వర్ అందుబాటులో లేదు. మళ్ళీ ప్రయత్నించండి.",
-    mic: "మీ మైక్ వాడలేకపోయాం. బ్రౌజర్‌లో అనుమతించండి లేదా టైప్ చేయండి.", needPdf: "మీ పాలసీ PDF లేదా ఫోటోలు ఇవ్వండి.", badPhoto: "ఈ ఫోటో తెరవలేకపోయాం. మళ్ళీ తీయండి, లేదా వేరేది ఎంచుకోండి.", needSaid: "ఏజెంట్ చెప్పింది ఇవ్వండి.",
-  },
-};
-
-// Server messages in Telugu. tests/test_app.py checks that none is missing.
-const ERRORS_TE = {
-  "This policy is too long to check in one go.": "ఈ పాలసీ చాలా పెద్దది. ఒకేసారి పరిశీలించలేం.",
-  "Sarvam could not read this policy.": "ఈ పాలసీని Sarvam చదవలేకపోయింది.",
-  "Something went wrong on our side. Please try again.": "మా వైపు ఏదో పొరపాటు జరిగింది. మళ్ళీ ప్రయత్నించండి.",
-  "We have reached today's limit. Please come back tomorrow, or try the sample.": "ఈ రోజు పరిమితి అయిపోయింది. రేపు రండి, లేదా నమూనా చూడండి.",
-  "Add a Sarvam API key to check your own files. You can try the sample without one.": "మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు.",
-  "The recording must be 20 minutes or shorter. Cut out the part with the promises.": "రికార్డింగ్ 20 నిమిషాల లోపు ఉండాలి. హామీలు చెప్పిన భాగం మాత్రమే ఇవ్వండి.",
-  "Sarvam did not accept this app's key. The owner of the app needs to check it.": "ఈ యాప్ కీని Sarvam అంగీకరించలేదు. యాప్ యజమాని దాన్ని సరిచూడాలి.",
-  "This app has no Sarvam credit left. You can still try the sample.": "ఈ యాప్‌లో Sarvam క్రెడిట్ అయిపోయింది. నమూనా మాత్రం చూడవచ్చు.",
-  "Too many people are using this app right now. Please try again in a few minutes.": "ఇప్పుడు చాలామంది ఈ యాప్ వాడుతున్నారు. కొన్ని నిమిషాల తర్వాత మళ్ళీ ప్రయత్నించండి.",
-  "This file is larger than 50 MB.": "ఈ ఫైల్ 50 MB కంటే పెద్దది.",
-  "We could not open this PDF. If it has a password, remove it first.": "ఈ PDF తెరవలేకపోయాం. పాస్‌వర్డ్ ఉంటే ముందు దాన్ని తీసేయండి.",
-  "We could not open these files. Add one PDF, or photos of the pages.": "ఈ ఫైళ్లు తెరవలేకపోయాం. ఒక PDF, లేదా పేజీల ఫోటోలు ఇవ్వండి.",
-  "The policy must have between 1 and 100 pages.": "పాలసీలో 1 నుంచి 100 పేజీలు మాత్రమే ఉండాలి.",
-  "We cannot read this kind of audio file.": "ఈ రకం ఆడియో ఫైల్ మేము చదవలేం.",
-  "Add a recording, or tell us what the agent promised.": "రికార్డింగ్ ఇవ్వండి, లేదా ఏజెంట్ ఏం హామీ ఇచ్చారో చెప్పండి.",
-  "The date you received the policy cannot be in the future.": "పాలసీ అందిన తేదీ రాబోయే తేదీ కాకూడదు.",
-  "This check has expired. Please start again.": "ఈ పరిశీలన గడువు ముగిసింది. మళ్ళీ మొదలుపెట్టండి.",
-  "Sarvam could not transcribe this audio.": "ఈ ఆడియోలోని మాటలను Sarvam రాయలేకపోయింది.",
-  "We could not hear any words in this audio.": "ఈ ఆడియోలో మాటలేవీ వినిపించలేదు.",
-  "Reading the policy took too long.": "పాలసీ చదవడానికి చాలా సమయం పట్టింది. మళ్ళీ ప్రయత్నించండి.",
-  "The answer was cut short. Try a shorter recording.": "సమాధానం మధ్యలో ఆగిపోయింది. చిన్న రికార్డింగ్‌తో ప్రయత్నించండి.",
-  "Sarvam's answer could not be read.": "Sarvam ఇచ్చిన సమాధానం చదవలేకపోయాం. మళ్ళీ ప్రయత్నించండి.",
-};
-const local = message => (lang === "te" && ERRORS_TE[message]) || message;
+const LANGUAGES = { te, en, hi, ta, kn };
+const NAMES = { te: "తెలుగు", hi: "हिन्दी", ta: "தமிழ்", kn: "ಕನ್ನಡ" };
+const local = message => LANGUAGES[lang].errors?.[message] || message;
 
 const $ = s => document.querySelector(s);
 const view = $("#view"), player = $("#player"), statusBox = $("#status");
 let lang = "te";
-try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch { /* storage is blocked */ }
+try { if (localStorage.getItem("lang") in LANGUAGES) lang = localStorage.getItem("lang"); } catch { /* storage is blocked */ }
 let live = false, screen = start, mode = "file", sound = null, soundUrl = null, stopAt = null, run = 0;
-const t = () => TEXT[lang];
+const t = () => LANGUAGES[lang].text;
+const voice = () => lang === "en" ? "te" : lang; // the result is read aloud in an Indian language
 
 function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -116,7 +30,7 @@ function h(tag, props = {}, ...children) {
 function show(next, focus = true) {
   screen = next;
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("#lang").value = lang; $("#english").hidden = lang === "en";
   $("#foot").textContent = t().foot;
   view.replaceChildren(...next().filter(Boolean));
   if (focus) { view.focus({ preventScroll: true }); scrollTo(0, 0); }
@@ -124,7 +38,7 @@ function show(next, focus = true) {
 const say = text => { statusBox.textContent = text; };
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const rupees = n => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
-const day = iso => new Date(`${iso}T00:00:00`).toLocaleDateString(lang === "te" ? "te-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
+const day = iso => new Date(`${iso}T00:00:00`).toLocaleDateString(`${lang}-IN`, { day: "numeric", month: "long", year: "numeric" });
 
 function setSound(file) {
   if (soundUrl) URL.revokeObjectURL(soundUrl);
@@ -132,10 +46,10 @@ function setSound(file) {
   player.pause(); player.removeAttribute("src");
   if (soundUrl) player.src = soundUrl;
 }
-function playButton(line) {
-  if (!soundUrl || line.start === null || line.start === undefined) return null;
+function playButton(line, url = soundUrl) {
+  if (!url || line.start === null || line.start === undefined) return null;
   return h("button", { type: "button", className: "play", onclick() {
-    if (player.src !== soundUrl) player.src = soundUrl;
+    if (player.src !== new URL(url, location).href) player.src = url;
     player.currentTime = line.start; stopAt = line.end; player.play();
   } }, clock(line.start));
 }
@@ -167,24 +81,94 @@ async function busy(button, message, work) {
 function fail(message) {
   view.querySelector(".error")?.remove();
   // The recorder has its own buttons, which may be hidden, so take the last visible row.
-  const row = [...view.querySelectorAll(".actions")].filter(x => x.offsetParent).at(-1);
+  const row = document.activeElement?.closest?.(".try .own") || [...view.querySelectorAll(".actions")].filter(x => x.offsetParent).at(-1);
   const error = h("p", { className: "error", role: "alert" }, message);
   row.before(error); error.scrollIntoView({ block: "center" });
 }
 
-const draft = { typed: "", policy: [], received: "" };
+// Be the agent: one promise against the sample policy.
+let chips = {}, own = "", tried = null, answer = null;
+async function ask(button, fields) {
+  view.querySelector(".error")?.remove();
+  answer?.replaceChildren();
+  await busy(button, "", async mine => {
+    const body = new FormData();
+    body.set("spoken", lang);
+    for (const [name, value] of Object.entries(fields)) body.set(name, value);
+    if (!("promise" in fields)) answer.replaceChildren(h("p", { className: "waiting" }, t().trying));
+    try {
+      const { job } = await call("api/try", { method: "POST", body });
+      const found = await finish(job, mine);
+      if (!found) return;
+      tried = found; resultJob = job;
+      if (found.heard) own = found.heard;
+      showAnswer(); translate();
+    } catch (error) { answer.replaceChildren(); throw error; }
+  });
+}
+function showAnswer() {
+  result = tried; sample = true;
+  const field = view.querySelector(".own input");
+  if (field && own) field.value = own;
+  answer.replaceChildren(...tried.findings.length ? tried.findings.map(finding) : [h("p", { className: "waiting" }, t().noPromises)]);
+  answer.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+function tryBox() {
+  const list = h("div", { className: "chips" });
+  const language = voice();
+  answer = h("div", { className: "answer", "aria-live": "polite" });
+  const fill = promises => list.replaceChildren(...promises.map(p =>
+    h("button", { type: "button", onclick: e => { own = ""; ask(e.currentTarget, { promise: p.id }); } }, lang === "en" ? p.english : p.quote)));
+  if (chips[language]) fill(chips[language]);
+  else call(`api/sample/promises/${language}`).then(found => { chips[language] = found; fill(found); }).catch(() => {});
+  const text = h("input", { type: "text", value: own, maxLength: 300, "aria-label": t().tryOwn, placeholder: t().tryOwn, oninput: e => { own = e.target.value; } });
+  const mic = recordButton(file => ask(mic, { audio: file }), 28);
+  const form = h("form", { className: "own", noValidate: true, onsubmit(e) {
+    e.preventDefault();
+    if (own.trim()) ask(e.submitter || form.querySelector("[type=submit]"), { typed: own }); else text.focus();
+  } }, text, h("button", { type: "submit" }, t().tryGo), mic);
+  if (tried) setTimeout(() => { if (answer.isConnected) { showAnswer(); translate(); } });
+  return h("section", { className: "try" }, h("h2", {}, t().tryTitle), h("p", {}, t().tryHint), list, live && form, answer);
+}
+/** A button that records until it is pressed again, or for at most so many seconds. */
+function recordButton(done, longest) {
+  let recorder = null;
+  const button = h("button", { type: "button", async onclick() {
+    if (recorder) return recorder.stop();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const parts = [];
+      recorder = new MediaRecorder(stream);
+      const timer = setTimeout(() => recorder?.stop(), longest * 1000);
+      recorder.ondataavailable = e => parts.push(e.data);
+      recorder.onstop = () => {
+        clearTimeout(timer); stream.getTracks().forEach(x => x.stop());
+        const type = recorder.mimeType, kind = ["mp4", "ogg"].find(x => type.includes(x)) || "webm";
+        recorder = null; button.textContent = t().record; button.classList.remove("on");
+        if (button.isConnected) done(new File(parts, `promise.${kind}`, { type }));
+      };
+      recorder.start(); button.textContent = t().stop; button.classList.add("on");
+    } catch { fail(t().mic); }
+  } }, t().record);
+  return button;
+}
+
+const draft = { typed: "", policy: [], received: "", spoken: null };
 function start() {
   const file = h("label", { hidden: mode !== "file" }, h("span", {}, t().recording),
     h("input", { type: "file", accept: "audio/*,.m4a,.amr,.opus,.mp4", onchange: e => setSound(e.target.files[0] || null) }),
     mode === "file" && sound && h("span", { className: "soft" }, sound.name));
   const speak = h("div", { hidden: mode !== "speak" }, h("p", {}, t().speakHint), recorder());
+  const spoken = h("label", { hidden: mode === "type" }, h("span", {}, t().spoken),
+    h("select", { onchange: e => { draft.spoken = e.target.value; } },
+      Object.entries(NAMES).map(([code, name]) => h("option", { value: code, lang: code, selected: code === (draft.spoken || voice()) }, name))));
   const type = h("label", { hidden: mode !== "type" }, h("span", {}, t().typed),
     h("textarea", { rows: 5, value: draft.typed, maxLength: 20000, oninput: e => { draft.typed = e.target.value; } }));
   const modes = h("div", { className: "modes" }, ["file", "speak", "type"].map(m =>
     h("button", { type: "button", "aria-pressed": String(m === mode), onclick() { if (m !== mode) { stopRecorder(); setSound(null); mode = m; show(start, false); } } }, t()[m])));
   const form = h("form", { onsubmit: submit, noValidate: true },
     h("div", { className: "pair" },
-      h("fieldset", { className: "said" }, h("legend", {}, t().said), modes, file, speak, type),
+      h("fieldset", { className: "said" }, h("legend", {}, t().said), modes, spoken, file, speak, type),
       h("fieldset", { className: "paper" }, h("legend", { className: "signed" }, t().signed),
         h("label", {}, h("span", {}, t().pdf), h("input", { type: "file", accept: "application/pdf,.pdf,image/*", multiple: true, onchange: e => { draft.policy = [...e.target.files]; } }),
           h("small", { className: "soft" }, draft.policy.length > 1 ? t().chosen(draft.policy.length) : draft.policy[0]?.name || t().photos)),
@@ -195,7 +179,7 @@ function start() {
       h("button", { type: "submit", className: live ? "main" : "", disabled: !live }, t().check),
       h("button", { type: "button", className: live ? "" : "main", onclick: trySample }, t().sample)),
     h("p", { className: "soft" }, t().sampleHint));
-  return [h("h1", {}, t().title), h("p", {}, t().intro), form];
+  return [h("h1", {}, t().title), tryBox(), h("h2", {}, t().own), h("p", {}, t().intro), form];
 }
 
 let media = null;
@@ -230,6 +214,7 @@ async function submit(event) {
   const body = new FormData();
   let chosen = draft.policy;
   body.set("source", mode === "file" ? "recording" : "retelling");
+  body.set("spoken", draft.spoken || voice());
   if (mode === "type") body.set("typed", draft.typed); else body.set("audio", sound);
   await busy(event.submitter || view.querySelector("[type=submit]"), t().reading, async mine => {
     try {
@@ -245,8 +230,10 @@ async function submit(event) {
 }
 async function trySample(event) {
   await busy(event.target, "", async mine => {
-    const [data, heard] = await Promise.all([call("api/sample"), fetch("api/sample/call.mp3").then(r => r.ok ? r.blob() : null).catch(() => null)]);
-    if (mine === run) { setSound(heard); read = data; received = data.received; sample = true; show(review); }
+    const [data, heard] = await Promise.all([call(`api/sample?language=${voice()}`), fetch(`api/sample/call/${voice()}`).then(r => r.ok ? r.blob() : null).catch(() => null)]);
+    if (mine !== run) return;
+    setSound(heard); read = data; received = data.received; sample = true;
+    await check(mine);
   });
 }
 
@@ -256,11 +243,9 @@ function who(line) {
 }
 function review() {
   return [h("h1", {}, t().review), h("p", {}, t().reviewIntro),
-    sample && h("p", { className: "notice" }, t().prepared),
     h("ol", { className: "lines" }, read.lines.map(line => h("li", {},
       h("div", { className: "soft" }, who(line), " ", playButton(line) || (line.start !== null && line.start !== undefined ? clock(line.start) : "")),
-      h("textarea", { rows: 1, lang: "te", value: line.text, maxLength: 5000, readOnly: sample && !live, "aria-label": `${who(line)} ${line.start ?? ""}`, oninput: e => { line.text = e.target.value; } }),
-      sample && lang === "en" && h("p", { className: "soft" }, line.english)))),
+      h("textarea", { rows: 1, value: line.text, maxLength: 5000, "aria-label": `${who(line)} ${line.start ?? ""}`, oninput: e => { line.text = e.target.value; } })))),
     h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: compare }, t().compare), again())];
 }
 const again = () => h("button", { type: "button", onclick() { run++; say(""); setSound(null); show(start); } }, t().back);
@@ -268,12 +253,13 @@ const again = () => h("button", { type: "button", onclick() { run++; say(""); se
 let result = null, resultJob = null, letterText = "";
 async function compare(event) {
   view.querySelector(".error")?.remove();
-  await busy(event.target, t().comparing, async mine => {
-    const body = { ...read, lines: read.lines.filter(x => x.text.trim()), received, sample };
-    const { job } = await call("api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    const done = await finish(job, mine);
-    if (done) { result = done; resultJob = job; letterText = done.letter; show(results); }
-  });
+  await busy(event.target, t().comparing, check);
+}
+async function check(mine) {
+  const body = { ...read, lines: read.lines.filter(x => x.text.trim()), received, sample };
+  const { job } = await call("api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const done = await finish(job, mine);
+  if (done) { result = done; resultJob = job; letterText = done.letter; show(results); }
 }
 
 function deadline() {
@@ -298,18 +284,47 @@ async function showPage(clause) {
     }
   } catch (error) { console.warn(error); sheet.replaceChildren(h("p", { className: "error" }, t().noPage)); }
 }
+// The quotes in the visitor's language. They arrive after the result and fill the places that translated() left for them.
+const known = {};
+async function translate() {
+  if (lang === "en") return;
+  const key = `${resultJob}/translations/${lang}`;
+  try {
+    const found = known[key] ||= await call(`api/jobs/${key}`);
+    if (key !== `${resultJob}/translations/${lang}`) return;
+    view.querySelectorAll(".translated").forEach(place => {
+      const text = found[place.dataset.quote];
+      if (text) { place.append(h("small", {}, t().translated), text); place.hidden = false; }
+    });
+  } catch { /* the original words are still there */ }
+}
+function translated(quote) {
+  const place = h("p", { className: "translated", hidden: true });
+  place.dataset.quote = quote;
+  return place;
+}
+/** The policy's side in a few words, where our code has the figure. */
+function inShort(f) {
+  const r = result.returns;
+  if (f.verdict === "missing") return [t().bigMissing];
+  if (f.verdict !== "differs") return null;
+  if (f.check === "payment_years" && f.policy_years > 1) return [t().bigYears(f.policy_years), r && t().bigTotal(rupees(r.total_paid))];
+  if (["return", "guaranteed"].includes(f.check) && r?.guaranteed) return [t().bigSure(rupees(r.guaranteed.amount))];
+  return null;
+}
 function finding(f) {
-  const p = f.promise;
+  const p = f.promise, short = inShort(f);
+  const big = short && h("p", { className: "big" }, short[0], short[1] && h("small", {}, short[1]));
   return h("article", { className: `finding ${f.verdict}` }, h("h3", {}, f.headline[lang]),
     h("div", { className: "pair" },
       h("div", { className: "said" },
-        h("div", { className: "where" }, result.source === "recording" ? t().said : t().recalled, playButton(p) || (p.start !== null && h("span", {}, clock(p.start)))),
-        h("blockquote", { lang: "te" }, p.quote), lang === "en" && h("p", { className: "english" }, p.english)),
+        h("div", { className: "where" }, result.source === "recording" || result === tried ? t().said : t().recalled, playButton(p, result === tried && result.prepared ? `api/sample/call/${result.spoken}` : soundUrl) || (p.start !== null && h("span", {}, clock(p.start)))),
+        h("blockquote", { className: p.quote.length < 90 ? "loud" : "" }, p.quote), lang === "en" ? h("p", { className: "english" }, p.english) : translated(p.quote)),
       f.clause
-        ? h("div", { className: "paper" }, h("div", { className: "where" }, t().signed, h("span", {}, t().page(f.clause.page))), h("blockquote", { className: "clause", lang: "en" }, f.clause.quote),
-            lang === "te" && f.clause.telugu && h("p", { className: "telugu", lang: "te" }, h("small", {}, t().inTelugu), f.clause.telugu),
+        ? h("div", { className: "paper" }, h("div", { className: "where" }, t().signed, h("span", {}, t().page(f.clause.page))), big, h("blockquote", { className: "clause", lang: "en" }, f.clause.quote),
+            translated(f.clause.quote),
             h("button", { type: "button", className: "see", onclick: () => showPage(f.clause) }, t().seePage))
-        : h("div", { className: "empty" }, h("div", { className: "where" }, t().signed), f.verdict === "missing" ? t().notFound : t().noClause)));
+        : h("div", { className: "empty" }, h("div", { className: "where" }, t().signed), big || (f.verdict === "missing" ? t().notFound : t().noClause))));
 }
 async function share() {
   const text = `Said vs Signed\n\n${result.summary[lang]}\n\n${location.origin}`;
@@ -326,7 +341,10 @@ function returnsBlock() {
     h("p", { className: "soft", style: "margin-top:1rem" }, t().moneyHint));
 }
 function results() {
+  setTimeout(translate); // once the result is on the page
   const bad = result.findings.filter(f => f.verdict === "differs" || f.verdict === "missing").length;
+  const open = result.findings.filter(f => !bad || f.verdict === "differs" || f.verdict === "missing");
+  const rest = result.findings.filter(f => !open.includes(f));
   const title = bad ? t().problems(bad) : result.findings.length ? t().noProblems : t().noPromises;
   const area = h("textarea", { className: "letter", lang: "en", value: letterText, "aria-label": t().letter, oninput: e => { letterText = e.target.value; } });
   return [
@@ -335,17 +353,20 @@ function results() {
     result.pages_read < result.pages_total && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().pages(result.pages_read, result.pages_total)),
     (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
       busy(e.currentTarget, "", async () => {
-        const response = await fetch(`api/jobs/${resultJob}/voice`);
+        const response = await fetch(`api/jobs/${resultJob}/voice/${voice()}`);
         if (!response.ok) throw new Error(t().offline);
         stopAt = null; player.src = URL.createObjectURL(await response.blob()); await player.play();
       });
     } }, t().listen),
       h("button", { type: "button", onclick: share }, t().share)),
-    result.findings.length > 0 && h("section", {}, h("h2", {}, t().findings), result.findings.map(finding)),
+    sample && soundUrl && h("section", { className: "whole" }, h("span", {}, t().wholeCall), h("audio", { controls: true, preload: "metadata", src: soundUrl })),
+    result.deadline?.window_days < 30 && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().newRule(result.deadline.window_days)),
+    open.length > 0 && h("section", {}, h("h2", {}, t().findings), open.map(finding)),
+    rest.length > 0 && h("details", {}, h("summary", {}, `${t().rest} (${rest.length})`), rest.map(finding)),
     returnsBlock(),
-    h("section", {}, h("h2", {}, t().proposal), h("p", {}, t().proposalHint),
+    h("details", {}, h("summary", {}, t().proposal), h("p", {}, t().proposalHint),
       h("ul", { className: "ticks" }, t().proposalItems.map(item => h("li", {}, h("label", {}, h("input", { type: "checkbox" }), item))))),
-    bad > 0 && h("section", {}, h("h2", {}, t().letter), h("p", {}, t().letterHint), area),
+    bad > 0 && h("details", {}, h("summary", {}, t().letter), h("p", {}, t().letterHint), area),
     h("div", { className: "actions" },
       bad > 0 && h("button", { type: "button", className: "main", async onclick(e) {
         const button = e.currentTarget;
@@ -358,6 +379,13 @@ function results() {
   ];
 }
 
-document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch { /* storage is blocked */ } say(""); show(screen, false); }));
+function speak(language) {
+  lang = language;
+  try { localStorage.setItem("lang", lang); } catch { /* storage is blocked */ }
+  say(""); show(screen, false);
+}
+$("#lang").append(...Object.entries({ ...NAMES, en: "English" }).map(([code, name]) => h("option", { value: code, lang: code }, name)));
+$("#lang").addEventListener("change", e => speak(e.target.value));
+$("#english").addEventListener("click", () => speak("en"));
 live = (await call("api/status").catch(() => ({ live: false }))).live;
 show(start, false);

@@ -1,5 +1,4 @@
 import logging
-import os
 import threading
 import time
 import uuid
@@ -22,8 +21,11 @@ STATIC = Path(__file__).parent.parent / "static"
 MAX_UPLOAD = 50 * 1024 * 1024
 MAX_PAGES = 100
 MAX_MINUTES = 20
+MAX_TRY_SECONDS = 29  # Saaras answers at once only below 30 seconds
 KEEP_SECONDS = 3600
 AUDIO = {".mp3", ".wav", ".m4a", ".mp4", ".aac", ".ogg", ".opus", ".webm", ".amr", ".flac"}
+
+Spoken = Literal["te", "hi", "ta", "kn"]  # languages for calls, translations and voices; English needs none of these
 
 # Results live in memory for an hour. Nothing is written to a database.
 _jobs: dict[str, dict] = {}
@@ -69,16 +71,28 @@ def _count(name: str, limit: int):
         _used[name] = _used.get(name, 0) + 1
 
 
+# For one visitor and for everyone, in a day.
+LIMITS = {"read": (8, 60), "check": (8, 60), "voice": (12, 120), "try": (25, 300)}
+
+
 def _spend(kind: str, request: Request):
     """Share the day between visitors. sarvam_api.budget is the hard stop, because it counts rupees."""
     # The host's proxy adds the visitor's address. A visitor can fake it, but still cannot pass the other two limits.
     visitor = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "")
-    _count(f"{kind} {visitor}", int(os.environ.get("SVS_VISITOR_LIMIT", "5")))
-    _count(kind, int(os.environ.get("SVS_DAILY_LIMIT", "30")))
+    each, everyone = LIMITS[kind]
+    _count(f"{kind} {visitor}", each)
+    _count(kind, everyone)
     try:
         sarvam_api.budget.check()
     except sarvam_api.SarvamError as error:
         raise HTTPException(429, str(error)) from None
+
+
+def _dress(result: dict, spoken: str, prepared: bool, received: date | None = None) -> dict:
+    """Add our fixed sentences and the letter to what the checks found."""
+    findings = [finding | {"headline": wording.headline(finding)} for finding in result["findings"]]
+    result = result | {"findings": findings, "prepared": prepared, "spoken": spoken}
+    return result | {"summary": wording.summary(result), "letter": wording.letter(result, received, datetime.now(IST).date())}
 
 
 def _need_key():
@@ -95,23 +109,68 @@ async def _read_upload(upload: UploadFile) -> bytes:
 
 @app.get("/api/status")
 def status():
-    return {"live": sarvam_api.has_key()}
+    return {"live": sarvam_api.has_key(), "rupees_a_day": sarvam_api.budget.limit()}
 
 
 @app.get("/api/sample")
-def sample():
+def sample(language: Spoken = "te"):
     today = datetime.now(IST).date()
     return {
-        "lines": samples.conversation(),
+        "lines": samples.conversation(language),
         "pages": samples.pages(),
         "source": "recording",
+        "spoken": language,
         "received": (today - timedelta(days=4)).isoformat(),
     }
 
 
-@app.get("/api/sample/call.mp3")
-def sample_call():
-    return FileResponse(samples.FOLDER / "call.mp3", media_type="audio/mpeg")
+@app.get("/api/sample/promises/{language}")
+def sample_promises(language: Spoken):
+    """The agent's promises in the sample call, for visitors who want to try one."""
+    promises = sorted((f["promise"] for f in samples.result(language)["findings"]), key=lambda p: p["id"])
+    return [{k: p[k] for k in ("id", "quote", "english")} for p in promises]
+
+
+@app.post("/api/try")
+async def try_promise(
+    request: Request,
+    spoken: Spoken | Literal["en"] = Form("te"),
+    promise: int | None = Form(None),
+    typed: str = Form("", max_length=300),
+    audio: UploadFile | None = File(None),
+):
+    """Be the agent: one promise against the sample policy. A promise from the sample call is free."""
+    language = "te" if spoken == "en" else spoken
+    if promise is not None:
+        result = samples.result(language)
+        findings = [f for f in result["findings"] if f["promise"]["id"] == promise]
+        return _start(lambda: _dress(result | {"findings": findings}, language, prepared=True))
+    _need_key()
+    sound, suffix = None, ""
+    if audio and audio.filename:
+        suffix = Path(audio.filename).suffix.lower()
+        sound = await _read_upload(audio)
+        try:
+            seconds = await run_in_threadpool(sarvam_api.audio_seconds, sound)
+        except Exception:
+            raise HTTPException(400, "We cannot read this kind of audio file.") from None
+        if suffix not in AUDIO or seconds > MAX_TRY_SECONDS:
+            raise HTTPException(400, "We cannot read this kind of audio file.")
+    elif not typed.strip():
+        raise HTTPException(400, "Add a recording, or tell us what the agent promised.")
+    _spend("try", request)
+
+    def work():
+        text = sarvam_api.hear(sound, suffix, None if spoken == "en" else spoken) if sound else " ".join(typed.split())
+        found = checks.try_one(sarvam_api.ask, samples.answers(), text, samples.pages(), language)
+        return _dress(found, language, prepared=False) | {"heard": text}
+
+    return _start(work)
+
+
+@app.get("/api/sample/call/{language}")
+def sample_call(language: Spoken):
+    return FileResponse(samples.call(language), media_type="audio/mpeg")
 
 
 @app.get("/api/sample/policy.pdf")
@@ -126,6 +185,7 @@ async def read(
     audio: UploadFile | None = File(None),
     source: Literal["recording", "retelling"] = Form("recording"),
     typed: str = Form("", max_length=20_000),
+    spoken: Spoken = Form("te"),
 ):
     _need_key()
     files = [await _read_upload(file) for file in policy]
@@ -162,11 +222,11 @@ async def read(
 
     def work():
         if sound:
-            lines = sarvam_api.transcribe(sound, suffix, 2 if source == "recording" else 1)
+            lines = sarvam_api.transcribe(sound, suffix, 2 if source == "recording" else 1, spoken)
         else:
             texts = [t.strip() for t in typed.splitlines() if t.strip()]
             lines = [{"id": f"L{i}", "speaker": "", "start": None, "end": None, "text": t} for i, t in enumerate(texts, 1)]
-        return {"lines": lines, "pages": sarvam_api.read_policy(pdf), "source": source if sound else "retelling"}
+        return {"lines": lines, "pages": sarvam_api.read_policy(pdf), "source": source if sound else "retelling", "spoken": spoken}
 
     return _start(work)
 
@@ -194,6 +254,7 @@ class CheckRequest(BaseModel):
     lines: list[Line] = Field(min_length=1, max_length=2000)
     pages: list[Page] = Field(min_length=1, max_length=MAX_PAGES)
     source: Literal["recording", "retelling"]
+    spoken: Spoken = "te"
     received: date | None = None
     sample: bool = False
 
@@ -204,23 +265,19 @@ def check(request: CheckRequest, visit: Request):
     if request.received and request.received > today:
         raise HTTPException(400, "The date you received the policy cannot be in the future.")
     data = request.model_dump()
-    unchanged = [x["text"] for x in data["lines"]] == [x["text"] for x in samples.conversation()]
-    if request.sample and (unchanged or not sarvam_api.has_key()):
+    unchanged = [x["text"] for x in data["lines"]] == [x["text"] for x in samples.conversation(request.spoken)]
+    prepared = request.sample and (unchanged or not sarvam_api.has_key())
+    if prepared:
         # The saved answers fit only the unchanged sample. They cost nothing, so the sample always works.
-        lines, pages, ask = samples.conversation(), samples.pages(), samples.ask
+        lines, pages, ask = samples.conversation(request.spoken), samples.pages(), samples.answers(request.spoken)
     else:
         _need_key()
         _spend("check", visit)
         lines, pages, ask = data["lines"], data["pages"], sarvam_api.ask
 
     def work():
-        result = checks.run(ask, lines, pages, request.source, request.received, today)
-        for finding in result["findings"]:
-            finding["headline"] = wording.headline(finding)
-        result["summary"] = wording.summary(result)
-        result["letter"] = wording.letter(result, request.received, today)
-        result["prepared"] = ask is samples.ask
-        return result
+        result = checks.run(ask, lines, pages, request.source, request.received, today, request.spoken)
+        return _dress(result, request.spoken, prepared, request.received)
 
     return _start(work)
 
@@ -233,20 +290,43 @@ def job(job_id: str):
     return {k: v for k, v in found.items() if k in ("status", "result", "error")}
 
 
-@app.get("/api/jobs/{job_id}/voice")
-def voice(job_id: str, request: Request):
-    """Speaks only summaries we wrote ourselves, so this cannot be used to read out any text."""
-    found = _jobs.get(job_id) or {}
-    result = found.get("result") or {}
+def _result(job_id: str) -> dict:
+    result = _jobs.get(job_id, {}).get("result") or {}
     if "summary" not in result:
         raise HTTPException(404, "This check has expired. Please start again.")
-    if "voice" not in found and result["summary"]["te"] == samples.spoken_text():
-        found["voice"] = samples.voice()
-    if "voice" not in found:
+    return result
+
+
+@app.get("/api/jobs/{job_id}/translations/{language}")
+def translations(job_id: str, language: Spoken):
+    """The page asks for these after it has shown the result, because they take a while."""
+    result = _result(job_id)
+    known = _jobs[job_id].setdefault("translations", {})
+    with _jobs[job_id].setdefault("translating", threading.Lock()):  # two open pages must not pay twice
+        if language not in known:
+            if result["prepared"]:
+                return samples.translations(language)
+            _need_key()
+            try:
+                known[language] = checks.translations(
+                    sarvam_api.ask, sarvam_api.translate, result["findings"], result["spoken"], language)
+            except sarvam_api.SarvamError as error:
+                raise HTTPException(503, str(error)) from None
+    return known[language]
+
+
+@app.get("/api/jobs/{job_id}/voice/{language}")
+def voice(job_id: str, language: Spoken, request: Request):
+    """Speaks only summaries we wrote ourselves, so this cannot be used to read out any text."""
+    text = _result(job_id)["summary"][language]
+    if text == samples.spoken_text(language):
+        return Response(samples.voice(language), media_type="audio/mpeg")
+    voices = _jobs[job_id].setdefault("voices", {})
+    if language not in voices:
         _need_key()
         _spend("voice", request)
-        found["voice"] = sarvam_api.speak(result["summary"]["te"])
-    return Response(found["voice"], media_type="audio/mpeg")
+        voices[language] = sarvam_api.speak(text, language)
+    return Response(voices[language], media_type="audio/mpeg")
 
 
 app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")

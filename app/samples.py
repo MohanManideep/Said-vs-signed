@@ -1,6 +1,14 @@
-"""A made-up sale and policy, so the app can be tried without a Sarvam key."""
+"""A made-up sale and policy, so the app can be tried without a Sarvam key.
+
+Every language has its own call in samples/<language>, read by two Bulbul voices. What Saaras v4 heard, what Sarvam 105B answered
+and what Bulbul said about the result are saved beside it by evals/record.py.
+"""
 import json
+from datetime import date
+from functools import lru_cache
 from pathlib import Path
+
+from . import checks
 
 FOLDER = Path(__file__).parent.parent / "samples"
 
@@ -9,24 +17,37 @@ def _load(name):
     return json.loads((FOLDER / name).read_text("utf-8"))
 
 
-def conversation() -> list[dict]:
-    """What Saaras v4 really heard in samples/call.mp3, which two Bulbul voices read from agent_script.md. The English is ours."""
-    return _load("conversation.json")
+def call(language: str = "te") -> Path:
+    return FOLDER / language / "call.mp3"
+
+
+def conversation(language: str = "te") -> list[dict]:
+    return _load(f"{language}/conversation.json")
 
 
 def pages() -> list[dict]:
     return _load("policy_pages.json")
 
 
-def ask(name, system, user, schema, think=False) -> dict:
-    """What Sarvam 105B really answered for this sample, saved by evals/record.py."""
-    return _load("recorded_answers.json")[name]
+def answers(language: str = "te"):
+    """Stands in for sarvam_api.ask, with the saved answers."""
+    saved = _load(f"{language}/answers.json")
+    return lambda name, system, user, schema, think=False: saved[name]
 
 
-def spoken_text() -> str:
-    return (FOLDER / "recorded_voice.txt").read_text("utf-8").strip()
+@lru_cache
+def result(language: str) -> dict:
+    """What the app says about the sample, without the dates."""
+    return checks.run(answers(language), conversation(language), pages(), "recording", None, date.today(), language)
 
 
-def voice() -> bytes:
-    """What Bulbul v4 Flash really said for this sample, also saved by evals/record.py."""
-    return (FOLDER / "recorded_voice.mp3").read_bytes()
+def translations(language: str) -> dict:
+    return _load("translations.json")[language]
+
+
+def spoken_text(language: str) -> str:
+    return (FOLDER / language / "summary.txt").read_text("utf-8").strip()
+
+
+def voice(language: str) -> bytes:
+    return (FOLDER / language / "summary.mp3").read_bytes()

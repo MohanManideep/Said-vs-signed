@@ -52,3 +52,13 @@ Written with Claude Code.
 - Our test call with added noise at phone quality was still understood, figures included. Both voices in it are Bulbul's, so a call between real people is still to be tested.
 - The sample is now a call you can hear. Before, we wrote its text ourselves. Now Saaras v4 transcribed a call read by two Bulbul voices, and every promise plays from that recording. English readers get a translation of each line, which we wrote.
 - The README now starts with the live app, a short demo and the reason for building this.
+
+Later the same day, more languages and a faster start:
+
+- "Be the agent": tap, type or say one promise, and the sample policy answers. The policy's figures are read in advance, so an answer takes about 3 seconds.
+- Hindi, Tamil and Kannada, for the call, the screens, the translations and the voice. Each has its own made-up call, which the app plays. Each sample is a clean run that we chose from up to four.
+- Checking translations by hand showed serious mistakes: "on death" became "if murdered", and 10 lakh became 20 lakh. Now code checks the script and figures, a slower second reader compares the facts, and Sarvam Translate steps in when a clause fails.
+- In the Hindi call the model swapped the seller and the buyer in half of the lines. Now it names the seller once, from the whole call, and our code keeps to that.
+- Where our code knows the figure, the policy's side is shown in a few large words. Things that match, the proposal checklist and the letter are folded away.
+- A review on a real blank LIC policy showed a heading as if it were a rule. Now the app moves on to the text below the heading. It also says when a policy names fewer than the 30 days to cancel that apply [since 2024](https://www.amsshardul.com/insight/simplified-norms-to-protect-policyholders/).
+- Drafts for posts, the video and the submission are no longer kept in this repository.

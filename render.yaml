@@ -13,8 +13,4 @@ services:
       - key: SARVAM_API_KEY
         sync: false # Render asks for it. It is never stored in this repository.
       - key: SVS_DAILY_RUPEES
-        value: "40"
-      - key: SVS_DAILY_LIMIT
-        value: "30"
-      - key: SVS_VISITOR_LIMIT
-        value: "5"
+        value: "100"

@@ -6,15 +6,15 @@ from datetime import date
 import pytest
 from fastapi.testclient import TestClient
 
-from app import checks, main, money, samples, sarvam_api, wording
-from app.text import numbers, passages, pieces
+from app import checks, main, money, samples, sarvam_api, wording, words
+from app.text import SCRIPTS, numbers, passages, pieces, written_in
 
 TODAY = date(2026, 12, 24)
 
 
 @pytest.fixture
 def answers():
-    return copy.deepcopy(samples._load("recorded_answers.json"))
+    return copy.deepcopy(samples._load("te/answers.json"))
 
 
 def replies(answers):
@@ -22,9 +22,11 @@ def replies(answers):
     return lambda name, *_, think=False: answers.get(name)
 
 
-def run(answers, pages=None, **options):
+def run(answers, pages=None, labels=("agent", "buyer"), **options):
     args = {"source": "recording", "received": date(2026, 12, 20), "today": TODAY} | options
-    return checks.run(replies(answers), samples.conversation(), pages or samples.pages(), **args)
+    names = dict(zip(("agent", "buyer"), labels, strict=True))
+    lines = [line | {"speaker": names[line["speaker"]]} for line in samples.conversation()]
+    return checks.run(replies(answers), lines, pages or samples.pages(), **args)
 
 
 def by_promise(result):
@@ -67,7 +69,10 @@ def test_what_the_seller_only_hoped_is_no_reason_to_accuse(answers):
 def test_buyer_lines_count_only_in_a_retelling(answers):
     for item in lines_of(answers, 1):
         item["who"] = "buyer"
-    assert len(run(answers)["findings"]) == 3
+    assert len(run(answers)["findings"]) == 5  # the labels name the seller, whatever a reading says
+    assert len(run(answers, labels=("", ""))["findings"]) == 3
+    assert len(run(answers | {"seller": {"seller": "0"}}, labels=("0", "1"))["findings"]) == 5
+    assert len(run(answers | {"seller": {"seller": "unsure"}}, labels=("0", "1"))["findings"]) == 3
     assert len(run(answers, source="retelling")["findings"]) >= 5
 
 
@@ -279,8 +284,7 @@ class Visit:
 
 
 def test_daily_limits(monkeypatch):
-    monkeypatch.setenv("SVS_DAILY_LIMIT", "3")
-    monkeypatch.setenv("SVS_VISITOR_LIMIT", "2")
+    monkeypatch.setitem(main.LIMITS, "check", (2, 3))
     monkeypatch.setattr(main, "_used", {})
     main._spend("check", Visit("1.1.1.1"))
     main._spend("check", Visit("1.1.1.1"))
@@ -337,16 +341,44 @@ def test_photos_become_upright_pages_in_order():
         sarvam_api.pdf_from_photos([b"junk"])
 
 
-def test_telugu_clause_must_keep_every_figure(answers):
-    assert all(f["clause"]["telugu"] for f in run(answers)["findings"] if f["clause"])
-    for name in answers:
-        if name.startswith("telugu:"):
-            answers[name] = {"telugu": "ప్రీమియం కట్టాలి"}
-    assert not any(f["clause"]["telugu"] for f in run(answers)["findings"] if f["clause"])
+def test_translations_are_shown_only_if_every_figure_and_a_second_reader_agree(answers):
+    findings = run(answers)["findings"]
+    clauses = {f["clause"]["quote"] for f in findings if f["clause"]}
+    spoken = {f["promise"]["quote"] for f in findings}
+
+    def found(language="hi", translation=lambda text: "अनुवाद " + text, faithful="yes", machine=lambda text, language: "बेकार"):
+        def ask(name, system, user, schema, think=False):
+            return {"faithful": faithful} if name.startswith("faithful") else {"translation": translation(user)}
+        return checks.translations(ask, machine, findings, "te", language)
+
+    assert set(found(translation=lambda text: "हिन्दी " * 40 + text)) == clauses | spoken
+    assert set(found("te", lambda text: "తెలుగు " * 40 + text)) == clauses  # the call is in Telugu already
+    assert not found(translation=lambda text: "हिन्दी " * 40 + text, faithful="no")
+    assert not found(translation=lambda text: text)  # not translated at all
+    lost = found(translation=lambda text: "हिन्दी " * 40 + "".join(x for x in text if not x.isdigit()))
+    assert not [text for text in lost if numbers(text)]
+    assert set(found(translation=lambda text: "", machine=lambda text, language: "हिन्दी " * 40 + text)) == clauses
+
+
+def test_every_language_has_every_sentence():
+    for language, said in words.WORDS.items():
+        missing = set(words.WORDS["en"]) - set(said) - {"one_day", "one_unsure_more", "unsure_more"}
+        assert not missing, language
+        for key, text in said.items():
+            assert set(re.findall(r"{(\w+)}", text)) == set(re.findall(r"{(\w+)}", words.WORDS["en"][key])), (language, key)
+            assert written_in(text) == SCRIPTS.get(language)
+
+
+def test_amounts_in_every_language():
+    for text in ("5 लाख", "5 லட்சம்", "5 ಲಕ್ಷ", "5 లక్షలు", "5 lakh", "५,००,०००"):
+        assert numbers(text) == {500_000}, text
+    for text in ("2 करोड़", "2 கோடி", "2 ಕೋಟಿ", "2 కోట్లు"):
+        assert numbers(text) == {20_000_000}, text
+    assert written_in("Policy 5 lakh") is None and written_in("यह policy अच्छी है।") == "Devanagari"
 
 
 def test_length_of_a_recording():
-    assert sarvam_api.audio_seconds(samples.voice()) == pytest.approx(30, abs=1)
+    assert sarvam_api.audio_seconds(samples.voice("te")) == pytest.approx(30, abs=1)
     with pytest.raises(Exception):
         sarvam_api.audio_seconds(b"junk")
 
@@ -380,12 +412,12 @@ def finish(client, response):
 def test_web_sample_without_a_key(monkeypatch):
     monkeypatch.delenv("SARVAM_API_KEY", raising=False)
     client = TestClient(main.app)
-    assert client.get("/api/sample/call.mp3").headers["content-type"] == "audio/mpeg"
+    assert client.get("/api/sample/call/te").headers["content-type"] == "audio/mpeg"
     sample = client.get("/api/sample").json()
     job = finish(client, client.post("/api/check", json=sample | {"sample": True}))
     assert job["status"] == "done" and job["result"]["prepared"] is True
     assert "4 promises" in job["result"]["summary"]["en"]
-    assert client.get(f"/api/jobs/{list(main._jobs)[-1]}/voice").content == samples.voice()
+    assert client.get(f"/api/jobs/{list(main._jobs)[-1]}/voice/te").content == samples.voice("te")
     assert client.post("/api/check", json=sample).status_code == 503
     assert client.post("/api/read", files={"policy": b"x"}).status_code == 503
 
@@ -402,15 +434,48 @@ def test_unchanged_sample_is_free_even_with_a_key(monkeypatch, answers):
     assert not finish(client, client.post("/api/check", json=sample))["result"]["prepared"] and asked
 
 
+def test_be_the_agent(monkeypatch, answers):
+    asked = []
+    monkeypatch.setattr(main, "_used", {})
+    monkeypatch.setattr(sarvam_api, "ask", lambda name, *_, think=False: asked.append(name) or answers.get(name))
+    monkeypatch.setattr(sarvam_api, "hear", lambda sound, suffix, language: "pay once")
+    client = TestClient(main.app)
+    monkeypatch.delenv("SARVAM_API_KEY", raising=False)
+    for language in sarvam_api.VOICES:
+        promises = client.get(f"/api/sample/promises/{language}").json()
+        assert len(promises) == 5
+        for promise in promises:
+            job = finish(client, client.post("/api/try", data={"spoken": language, "promise": promise["id"]}))["result"]
+            assert [f["promise"]["quote"] for f in job["findings"]] == [promise["quote"]] and job["prepared"]
+    assert not asked and client.post("/api/try", data={"typed": "pay once"}).status_code == 503
+    monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
+    assert client.post("/api/try", data={"typed": " "}).status_code == 400
+    answers["promises:1:1"]["lines"] = [x | {"line": 1} for x in lines_of(answers, 1) if x["kind"] == "claim"][:1]
+    answers["promises:1:2"] = answers["promises:1:3"] = answers["promises:1:1"]
+    done = finish(client, client.post("/api/try", data={"typed": "pay once", "spoken": "en"}))["result"]
+    assert done["findings"][0]["policy_years"] == 10 and not [x for x in asked if x.startswith("facts")]
+    monkeypatch.setattr(sarvam_api, "audio_seconds", lambda sound: 5)
+    spoken = finish(client, client.post("/api/try", files={"audio": ("a.webm", b"x")}))["result"]
+    assert spoken["heard"] == "pay once"
+    monkeypatch.setattr(sarvam_api, "audio_seconds", lambda sound: 40)
+    assert client.post("/api/try", files={"audio": ("a.webm", b"x")}).status_code == 400
+
+
+def test_a_heading_is_never_the_evidence():
+    pages = [{"page": 1, "ok": True, "blocks": [{"text": x, "box": None} for x in ("Participation in profits", "The bonus is not guaranteed.")]}]
+    clauses = checks._clauses(pages)
+    assert checks._under(clauses, 1) == 2 and checks._under(clauses, 2) == 2
+
+
 def test_web_upload_flow_with_sarvam_replaced(monkeypatch, answers):
     monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
     monkeypatch.setattr(main, "_used", {})
-    monkeypatch.setattr(sarvam_api, "transcribe", lambda sound, suffix, speakers: samples.conversation())
+    monkeypatch.setattr(sarvam_api, "transcribe", lambda sound, suffix, speakers, spoken: samples.conversation())
     monkeypatch.setattr(sarvam_api, "read_policy", lambda pdf: samples.pages())
     monkeypatch.setattr(sarvam_api, "ask", replies(answers))
     client = TestClient(main.app)
     pdf = (samples.FOLDER / "policy.pdf").read_bytes()
-    read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice())}))["result"]
+    read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice("te"))}))["result"]
     done = finish(client, client.post("/api/check", json=read | {"received": None}))["result"]
     assert done["prepared"] is False and "days_left" not in done["deadline"]
     photos = [("policy", ("1.jpg", photo())), ("policy", ("2.jpg", photo()))]
@@ -418,7 +483,7 @@ def test_web_upload_flow_with_sarvam_replaced(monkeypatch, answers):
     assert client.post("/api/read", files=[*photos, ("policy", ("p.pdf", pdf))], data={"typed": "x"}).status_code == 400
     assert client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", b"junk")}).status_code == 400
     monkeypatch.setattr(sarvam_api, "audio_seconds", lambda sound: 1201)
-    assert client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice())}).status_code == 400
+    assert client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice("te"))}).status_code == 400
     assert client.post("/api/read", files={"policy": ("p.pdf", b"junk")}, data={"typed": "x"}).status_code == 400
     assert client.post("/api/read", files={"policy": ("p.pdf", pdf)}).status_code == 400
     assert client.post("/api/check", json=read | {"received": "2999-01-01"}).status_code == 400
@@ -440,6 +505,8 @@ def test_sarvam_calls_match_the_sdk(monkeypatch):
             message = {"role": "assistant", "content": '```json\n{"matches": []}\n```'}
             return httpx.Response(200, json={"id": "1", "object": "chat.completion", "created": 1, "model": "sarvam-105b",
                                              "choices": [{"index": 0, "finish_reason": "stop", "message": message}]})
+        if path.endswith("speech-to-text"):
+            return httpx.Response(200, json={"request_id": "1", "transcript": "pay once", "language_code": "en-IN"})
         if "text-to-speech" in path:
             return httpx.Response(200, json={"request_id": "1", "audios": [base64.b64encode(b"mp3").decode()]})
         usage = {"pages_total": 1, "pages_processed": 1, "pages_succeeded": 1, "pages_failed": 0}
@@ -459,15 +526,19 @@ def test_sarvam_calls_match_the_sdk(monkeypatch):
     assert sarvam_api.ask("matches", "s", "u", {"type": "object"}) == {"matches": []}
     assert b'"json_schema"' in seen[-1][2] and seen[-1][1] == "k"
     assert sarvam_api.speak("నమస్తే") == b"mp3"
+    monkeypatch.setattr(sarvam_api, "audio_seconds", lambda sound: 5)
+    assert sarvam_api.hear(b"x", ".webm", None) == "pay once" and b"unknown" in seen[-1][2]
     pages = sarvam_api.read_policy((samples.FOLDER / "policy.pdf").read_bytes())
     assert pages[0] == {"page": 1, "ok": True, "blocks": [{"text": "Hello", "box": [0, 0, 1, 1]}]}
     assert len(pages) == 6 and not pages[5]["ok"]
 
 
-def test_every_error_has_telugu():
+def test_every_error_is_translated():
     root = main.STATIC.parent
     server = "".join((root / "app" / f"{name}.py").read_text("utf-8") for name in ("main", "checks", "sarvam_api"))
     messages = re.findall(r'(?:SarvamError|CannotCheck)\("([^"]+)"', server) + re.findall(r'HTTPException\(\d+, "([^"]+)"', server)
     messages += re.findall(r'"error": "([^"]+)"', server)
-    translated = (main.STATIC / "app.js").read_text("utf-8")
-    assert len(messages) >= 17 and not [m for m in messages if f'"{m}": "' not in translated]
+    assert len(messages) >= 17
+    for language in ("te", "hi", "ta", "kn"):
+        translated = (main.STATIC / "lang" / f"{language}.js").read_text("utf-8")
+        assert not [m for m in messages if f'"{m}": "' not in translated], language

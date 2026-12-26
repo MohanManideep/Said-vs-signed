@@ -27,10 +27,13 @@ class SarvamError(RuntimeError):
 class Budget:
     """Count what Sarvam costs and stop for the day at SVS_DAILY_RUPEES, so that a public site cannot use up the credit."""
 
-    PRICES = {"input": 10 / 1e6, "output": 25 / 1e6, "page": 0.5, "second": 0.59 / 60, "letter": 2 / 1000}
+    PRICES = {"input": 10 / 1e6, "output": 25 / 1e6, "page": 0.5, "second": 0.59 / 60, "letter": 2 / 1000, "translated": 20 / 10_000}
 
     def __init__(self):
         self.day, self.spent, self.lock = None, 0.0, threading.Lock()
+
+    def limit(self) -> float:
+        return float(os.environ.get("SVS_DAILY_RUPEES", "100"))
 
     def _today(self):
         today = datetime.now(IST).date()
@@ -44,10 +47,9 @@ class Budget:
 
     def check(self, **amounts):
         """Call before spending. amounts is what the next step will use, where we know it."""
-        limit = float(os.environ.get("SVS_DAILY_RUPEES", "40"))
         with self.lock:
             self._today()
-            if self.spent + sum(self.PRICES[kind] * amount for kind, amount in amounts.items()) >= limit:
+            if self.spent + sum(self.PRICES[kind] * amount for kind, amount in amounts.items()) >= self.limit():
                 raise SarvamError("We have reached today's limit. Please come back tomorrow, or try the sample.")
 
 
@@ -134,7 +136,7 @@ def audio_seconds(audio: bytes) -> float:
     return max(times) - min(times)
 
 
-def transcribe(audio: bytes, suffix: str, speakers: int) -> list[dict]:
+def transcribe(audio: bytes, suffix: str, speakers: int, language: str = "te") -> list[dict]:
     def call():
         seconds = audio_seconds(audio)
         budget.check(second=seconds)
@@ -145,7 +147,7 @@ def transcribe(audio: bytes, suffix: str, speakers: int) -> list[dict]:
             job = _patiently(lambda: _client().speech_to_text_job.create_job(
                 model="saaras:v4",
                 mode="codemix",
-                language_code="te-IN",
+                language_code=f"{language}-IN",
                 with_diarization=True,
                 num_speakers=speakers,
                 keyterms=KEYTERMS,
@@ -160,11 +162,30 @@ def transcribe(audio: bytes, suffix: str, speakers: int) -> list[dict]:
             job.download_outputs(str(out))
             return json.loads(next(out.glob("*.json")).read_text("utf-8"))
 
-    output = _cached("speech", audio + str(speakers).encode(), call)
+    output = _cached("speech", audio + f"{speakers}{language}".encode(), call)
     lines = lines_from_output(output)
     if not lines:
         raise SarvamError("We could not hear any words in this audio.")
     return lines
+
+
+def hear(audio: bytes, suffix: str, language: str | None) -> str:
+    """One short sentence, answered at once. Longer sound goes through transcribe. Without a language, Saaras finds it out."""
+    def call():
+        seconds = audio_seconds(audio)
+        budget.check(second=seconds)
+        budget.pay(second=seconds)
+        return _patiently(lambda: _client().speech_to_text.transcribe(
+            file=(f"audio{suffix}", audio),
+            model="saaras:v4",
+            mode="codemix",
+            language_code=f"{language}-IN" if language else "unknown",
+        )).transcript
+
+    text = (_cached("hear", audio + str(language).encode(), call) or "").strip()
+    if not text:
+        raise SarvamError("We could not hear any words in this audio.")
+    return text
 
 
 def pdf_from_photos(photos: list[bytes]) -> bytes:
@@ -301,17 +322,32 @@ def ask(name: str, system: str, user: str, schema: dict, think: bool = False) ->
     return _cached(name.split(":")[0], json.dumps([name, tries, user], ensure_ascii=False).encode(), call)
 
 
-def speak(text: str) -> bytes:
+def translate(text: str, language: str) -> str:
+    """Sarvam Translate, from English."""
+    def call():
+        budget.check(translated=len(text))
+        budget.pay(translated=len(text))
+        return _patiently(lambda: _client().text.translate(
+            input=text[:2000], source_language_code="en-IN", target_language_code=f"{language}-IN", model="sarvam-translate:v1",
+        )).translated_text
+
+    return _cached("translate", f"{language}{text}".encode(), call)
+
+
+VOICES = {"te": "kavitha_te_conversation", "hi": "ritu_hi_conversation", "ta": "gokul_ta_narration", "kn": "chaitra_kn_conversation"}
+
+
+def speak(text: str, language: str = "te") -> bytes:
     def call():
         budget.check(letter=len(text[:2500]))
         budget.pay(letter=len(text[:2500]))
         reply = _patiently(lambda: _client().text_to_speech.convert(
             text=text[:2500],
-            language_code="te-IN",
+            language_code=f"{language}-IN",
             model="bulbul:v4-flash",
-            speaker="kavitha_te_conversation",
+            speaker=VOICES[language],
             output_audio_codec="mp3",
         ))
         return "".join(reply.audios)
 
-    return base64.b64decode(_cached("voice", text.encode(), call))
+    return base64.b64decode(_cached("voice", f"{language}{text}".encode(), call))

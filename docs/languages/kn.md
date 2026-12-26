@@ -1,0 +1,157 @@
+# Kannada: every sentence in the app
+
+Claude wrote this wording. Please mark anything that sounds wrong or unnatural. Made by `python -m evals.wording`; to change a sentence, edit `static/lang/kn.js` or `app/words.py`.
+
+## Results and the spoken summary
+
+| English | Kannada |
+| --- | --- |
+| We could not find this promise in the policy. | ಈ ಭರವಸೆ ಪಾಲಿಸಿಯಲ್ಲಿ ನಮಗೆ ಸಿಗಲಿಲ್ಲ. |
+| We are not sure about this one. Ask the insurer in writing. | ಇದರ ಬಗ್ಗೆ ನಮಗೆ ಖಚಿತವಾಗಿ ಹೇಳಲು ಆಗುತ್ತಿಲ್ಲ. ಕಂಪನಿಯನ್ನು ಲಿಖಿತವಾಗಿ ಕೇಳಿ. |
+| This matches the policy. | ಇದು ಪಾಲಿಸಿಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ. |
+| The policy describes the return differently. | ವಾಪಸ್ ಸಿಗುವ ಹಣದ ಬಗ್ಗೆ ಪಾಲಿಸಿಯಲ್ಲಿ ಬೇರೆ ರೀತಿ ಇದೆ. |
+| The policy does not guarantee everything you were told. | ಗ್ಯಾರಂಟಿ ಎಂದು ಹೇಳಿದ ಎಲ್ಲದಕ್ಕೂ ಪಾಲಿಸಿಯಲ್ಲಿ ಗ್ಯಾರಂಟಿ ಇಲ್ಲ. |
+| The policy limits when you can take money out. | ಹಣ ಯಾವಾಗ ತೆಗೆಯಬಹುದು ಎಂಬುದಕ್ಕೆ ಪಾಲಿಸಿಯಲ್ಲಿ ಮಿತಿ ಇದೆ. |
+| Under the policy, leaving early can cost you money. | ಪಾಲಿಸಿಯ ಪ್ರಕಾರ, ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲಿಸಿದರೆ ನಿಮಗೆ ಹಣ ನಷ್ಟವಾಗಬಹುದು. |
+| The policy has different payment terms. | ಎಷ್ಟು ವರ್ಷ ಕಟ್ಟಬೇಕು ಎಂಬುದು ಪಾಲಿಸಿಯಲ್ಲಿ ಬೇರೆ ರೀತಿ ಇದೆ. |
+| The policy says something different. | ಪಾಲಿಸಿಯಲ್ಲಿ ಬೇರೆ ರೀತಿ ಇದೆ. |
+| You were told to pay once. The policy asks for payments for {policy} years. | ಒಂದೇ ಸಲ ಕಟ್ಟಿದರೆ ಸಾಕು ಎಂದು ಹೇಳಿದ್ದರು. ಪಾಲಿಸಿಯ ಪ್ರಕಾರ {policy} ವರ್ಷ ಕಟ್ಟಬೇಕು. |
+| You were told to pay for {said} years. The policy asks for one payment. | {said} ವರ್ಷ ಕಟ್ಟಬೇಕು ಎಂದು ಹೇಳಿದ್ದರು. ಪಾಲಿಸಿಯ ಪ್ರಕಾರ ಒಂದೇ ಸಲ ಕಟ್ಟಿದರೆ ಸಾಕು. |
+| You were told to pay for {said} years. The policy says {policy} years. | {said} ವರ್ಷ ಕಟ್ಟಬೇಕು ಎಂದು ಹೇಳಿದ್ದರು. ಪಾಲಿಸಿಯಲ್ಲಿ {policy} ವರ್ಷ ಎಂದು ಇದೆ. |
+| We did not find any clear promises to check. | ಪರಿಶೀಲಿಸಲು ಸ್ಪಷ್ಟವಾದ ಭರವಸೆಗಳು ನಮಗೆ ಸಿಗಲಿಲ್ಲ. |
+| 1 promise does not match your policy. | ಒಂದು ಭರವಸೆ ನಿಮ್ಮ ಪಾಲಿಸಿಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ. |
+| {n} promises do not match your policy. | {n} ಭರವಸೆಗಳು ನಿಮ್ಮ ಪಾಲಿಸಿಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ. |
+| We could not find one of them in the policy at all. | ಅವುಗಳಲ್ಲಿ ಒಂದು ಪಾಲಿಸಿಯಲ್ಲಿ ಎಲ್ಲೂ ಸಿಗಲಿಲ್ಲ. |
+| We could not find {n} of them in the policy at all. | ಅವುಗಳಲ್ಲಿ {n} ಪಾಲಿಸಿಯಲ್ಲಿ ಎಲ್ಲೂ ಸಿಗಲಿಲ್ಲ. |
+| Every promise we checked matches your policy. | ನಾವು ನೋಡಿದ ಎಲ್ಲಾ ಭರವಸೆಗಳೂ ನಿಮ್ಮ ಪಾಲಿಸಿಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ. |
+| We are not sure about 1. | ಒಂದು ವಿಷಯದ ಬಗ್ಗೆ ನಮಗೆ ಖಚಿತವಾಗಿ ಹೇಳಲು ಆಗುತ್ತಿಲ್ಲ. |
+| We are not sure about {n}. | {n} ವಿಷಯಗಳ ಬಗ್ಗೆ ನಮಗೆ ಖಚಿತವಾಗಿ ಹೇಳಲು ಆಗುತ್ತಿಲ್ಲ. |
+| The guaranteed amount works out to about {rate}% a year. | ಗ್ಯಾರಂಟಿ ಇರುವ ಮೊತ್ತಕ್ಕೆ ಸಿಗುವ ಲಾಭ ವರ್ಷಕ್ಕೆ ಸುಮಾರು {rate} ಶೇಕಡಾ ಮಾತ್ರ. |
+| Today is the last day to cancel. | ಪಾಲಿಸಿ ರದ್ದು ಮಾಡಲು ಇವತ್ತೇ ಕೊನೆಯ ದಿನ. |
+| You have 1 day left to cancel. | ಪಾಲಿಸಿ ರದ್ದು ಮಾಡಲು ನಿಮಗೆ ಇನ್ನೂ 1 ದಿನ ಇದೆ. |
+| You have {n} days left to cancel. | ಪಾಲಿಸಿ ರದ್ದು ಮಾಡಲು ನಿಮಗೆ ಇನ್ನೂ {n} ದಿನ ಇದೆ. |
+
+## Screens
+
+| English | Kannada |
+| --- | --- |
+| Did the agent’s promise make it into your policy? | ಏಜೆಂಟ್ ಹೇಳಿದ ಮಾತು ನಿಮ್ಮ ಪಾಲಿಸಿಯಲ್ಲಿ ಇದೆಯಾ? |
+| Add what the agent told you and the policy you got. We show where the two differ. | ಏಜೆಂಟ್ ಹೇಳಿದ್ದನ್ನು ಮತ್ತು ನಿಮಗೆ ಬಂದ ಪಾಲಿಸಿಯನ್ನು ಕೊಡಿ. ಎರಡರಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಎಲ್ಲಿದೆ ಎಂದು ತೋರಿಸುತ್ತೇವೆ. |
+| What the agent said | ಏಜೆಂಟ್ ಹೇಳಿದ್ದು |
+| What you signed | ನೀವು ಸಹಿ ಮಾಡಿದ್ದು |
+| I have a recording | ರೆಕಾರ್ಡಿಂಗ್ ಇದೆ |
+| I’ll say it | ನಾನೇ ಹೇಳುತ್ತೇನೆ |
+| I’ll type it | ಟೈಪ್ ಮಾಡುತ್ತೇನೆ |
+| Call or meeting recording | ಕಾಲ್ ಅಥವಾ ಮೀಟಿಂಗ್ ರೆಕಾರ್ಡಿಂಗ್ |
+| Language spoken | ಮಾತನಾಡಿದ ಭಾಷೆ |
+| Start recording | ರೆಕಾರ್ಡ್ ಮಾಡಿ |
+| Stop recording | ನಿಲ್ಲಿಸಿ |
+| Recorded | ರೆಕಾರ್ಡ್ ಆಗಿದೆ |
+| Say what the agent promised. | ಏಜೆಂಟ್ ಏನು ಭರವಸೆ ಕೊಟ್ಟರು ಎಂದು ಹೇಳಿ. |
+| What did the agent promise? One promise per line. | ಏಜೆಂಟ್ ಏನು ಭರವಸೆ ಕೊಟ್ಟರು? ಒಂದು ಸಾಲಿನಲ್ಲಿ ಒಂದು ಬರೆಯಿರಿ. |
+| Policy PDF, or photos of the pages | ಪಾಲಿಸಿ PDF, ಅಥವಾ ಪುಟಗಳ ಫೋಟೋಗಳು |
+| Take one clear photo of each page and choose them in order. | ಪ್ರತಿ ಪುಟದ ಒಂದು ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆದು, ಕ್ರಮವಾಗಿ ಆಯ್ಕೆ ಮಾಡಿ. |
+| 5 photos | 5 ಫೋಟೋಗಳು |
+| Date you received the policy (optional) | ಪಾಲಿಸಿ ನಿಮಗೆ ಸಿಕ್ಕ ದಿನಾಂಕ (ಕಡ್ಡಾಯವಲ್ಲ) |
+| We use this to count the days left to cancel. | ರದ್ದು ಮಾಡಲು ಎಷ್ಟು ದಿನ ಉಳಿದಿದೆ ಎಂದು ಇದರಿಂದ ಲೆಕ್ಕ ಹಾಕುತ್ತೇವೆ. |
+| Check my policy | ನನ್ನ ಪಾಲಿಸಿ ಪರಿಶೀಲಿಸಿ |
+| Hear a sample call | ಮಾದರಿ ಕಾಲ್ ಕೇಳಿ |
+| No policy with you? Listen to a made-up sales call and see what the policy really says. | ನಿಮ್ಮ ಬಳಿ ಪಾಲಿಸಿ ಇಲ್ಲವೇ? ಒಂದು ಕಾಲ್ಪನಿಕ ಕಾಲ್ ಕೇಳಿ, ಪಾಲಿಸಿಯಲ್ಲಿ ನಿಜವಾಗಿ ಏನಿದೆ ಎಂದು ನೋಡಿ. |
+| Checking your own files is not switched on yet. You can try the sample. | ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸುವ ಸೌಲಭ್ಯ ಇನ್ನೂ ಶುರುವಾಗಿಲ್ಲ. ಮಾದರಿಯನ್ನು ನೋಡಬಹುದು. |
+| Reading your files. This often takes under a minute, and longer for a long policy. | ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಓದುತ್ತಿದ್ದೇವೆ. ಹೆಚ್ಚಾಗಿ ಒಂದು ನಿಮಿಷದೊಳಗೆ ಆಗುತ್ತದೆ. ಪಾಲಿಸಿ ದೊಡ್ಡದಾದರೆ ಹೆಚ್ಚು ಸಮಯ ಬೇಕು. |
+| Comparing every promise with the policy. | ಪ್ರತಿ ಭರವಸೆಯನ್ನು ಪಾಲಿಸಿಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತಿದ್ದೇವೆ. |
+| Did we hear this right? | ನಾವು ಸರಿಯಾಗಿ ಕೇಳಿಸಿಕೊಂಡೆವಾ? |
+| Fix any wrong words before we compare them with the policy. | ಪಾಲಿಸಿಯೊಂದಿಗೆ ಹೋಲಿಸುವ ಮೊದಲು ತಪ್ಪು ಪದಗಳಿದ್ದರೆ ಸರಿಪಡಿಸಿ. |
+| Compare with the policy | ಪಾಲಿಸಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ |
+| Start again | ಮತ್ತೆ ಶುರು ಮಾಡಿ |
+| Agent | ಏಜೆಂಟ್ |
+| You | ನೀವು |
+| Speaker | ವ್ಯಕ್ತಿ |
+| 5 promises do not match | 5 ಭರವಸೆಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ |
+| We found no mismatch | ಯಾವ ವ್ಯತ್ಯಾಸವೂ ಕಾಣಲಿಲ್ಲ |
+| We found no clear promises | ಸ್ಪಷ್ಟವಾದ ಭರವಸೆಗಳು ಕಾಣಲಿಲ್ಲ |
+| days left to cancel | ದಿನಗಳ ಒಳಗೆ ರದ್ದು ಮಾಡಬಹುದು |
+| Last day: [date]. Check this date with the insurer. | ಕೊನೆಯ ದಿನಾಂಕ: [date]. ಈ ದಿನಾಂಕವನ್ನು ಕಂಪನಿಯೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. |
+| The cancel period is over | ರದ್ದು ಮಾಡುವ ಅವಧಿ ಮುಗಿದಿದೆ |
+| You can still complain to the insurer in writing. | ನೀವು ಈಗಲೂ ಕಂಪನಿಗೆ ಲಿಖಿತವಾಗಿ ದೂರು ಕೊಡಬಹುದು. |
+| days to cancel after you receive the policy | ದಿನಗಳ ಒಳಗೆ ರದ್ದು ಮಾಡಬಹುದು, ಪಾಲಿಸಿ ಸಿಕ್ಕ ದಿನಾಂಕದಿಂದ |
+| Check the cancel period | ರದ್ದು ಮಾಡುವ ಅವಧಿಯನ್ನು ತಿಳಿದುಕೊಳ್ಳಿ |
+| We could not find it in this policy. Ask the insurer today. | ಇದು ಈ ಪಾಲಿಸಿಯಲ್ಲಿ ನಮಗೆ ಸಿಗಲಿಲ್ಲ. ಇವತ್ತೇ ಕಂಪನಿಯನ್ನು ಕೇಳಿ. |
+| Listen in Telugu | ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ |
+| Share with family | ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ |
+| In Telugu | ಕನ್ನಡದಲ್ಲಿ |
+| Said and signed, side by side | ಹೇಳಿದ್ದು ಮತ್ತು ಸಹಿ ಮಾಡಿದ್ದು, ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ |
+| Page 5 | ಪುಟ 5 |
+| Show on the page | ಪುಟದಲ್ಲಿ ತೋರಿಸಿ |
+| Close | ಮುಚ್ಚಿ |
+| We could not open this page. | ಈ ಪುಟವನ್ನು ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. |
+| Check your details in the proposal form | ಪ್ರಪೋಸಲ್ ಫಾರ್ಮ್‌ನಲ್ಲಿ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನೋಡಿಕೊಳ್ಳಿ |
+| Some buyers found details they never gave. Look for these in your papers, and write to the insurer if any are wrong. | ಕೆಲವರಿಗೆ ತಾವು ಕೊಡದ ವಿವರಗಳು ಕಂಡುಬಂದಿವೆ. ನಿಮ್ಮ ಪತ್ರಗಳಲ್ಲಿ ಇವುಗಳನ್ನು ನೋಡಿ. ಏನಾದರೂ ತಪ್ಪಿದ್ದರೆ ಕಂಪನಿಗೆ ಬರೆಯಿರಿ. |
+| Is the mobile number yours? | ಮೊಬೈಲ್ ನಂಬರ್ ನಿಮ್ಮದೇನಾ? |
+| Is the email yours? | ಇಮೇಲ್ ನಿಮ್ಮದೇನಾ? |
+| Are your income and job correct? | ನಿಮ್ಮ ಆದಾಯ ಮತ್ತು ಕೆಲಸ ಸರಿಯಾಗಿದೆಯಾ? |
+| Are your age and health answers correct? | ನಿಮ್ಮ ವಯಸ್ಸು, ಆರೋಗ್ಯದ ವಿವರ ಸರಿಯಾಗಿದೆಯಾ? |
+| Is the signature yours? | ಸಹಿ ನಿಮ್ಮದೇನಾ? |
+| Is the nominee the person you chose? | ನಾಮಿನಿ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ವ್ಯಕ್ತಿಯೇನಾ? |
+| What you remember | ನಿಮಗೆ ನೆನಪಿರುವುದು |
+| We could not find this in the policy. | ಈ ಮಾತು ಪಾಲಿಸಿಯಲ್ಲಿ ನಮಗೆ ಸಿಗಲಿಲ್ಲ. |
+| We could not find a clear clause for this. | ಇದರ ಬಗ್ಗೆ ಸ್ಪಷ್ಟವಾದ ನಿಯಮ ಸಿಗಲಿಲ್ಲ. |
+| What your money earns | ನಿಮ್ಮ ಹಣಕ್ಕೆ ಸಿಗುವ ಲಾಭ |
+| guaranteed, per year | ವರ್ಷಕ್ಕೆ, ಗ್ಯಾರಂಟಿಯಾಗಿ |
+| a year if bonuses are paid, which is not guaranteed | ವರ್ಷಕ್ಕೆ, ಬೋನಸ್ ಬಂದರೆ. ಇದಕ್ಕೆ ಗ್ಯಾರಂಟಿ ಇಲ್ಲ |
+| You pay [1] in total. After [3] years you get [2] guaranteed. | ನೀವು ಒಟ್ಟು [1] ಕಟ್ಟುತ್ತೀರಿ. [3] ವರ್ಷಗಳ ನಂತರ ಗ್ಯಾರಂಟಿಯಾಗಿ [2] ಸಿಗುತ್ತದೆ. |
+| You pay [1] in total. After [3] years the policy shows [2], which is not guaranteed. | ನೀವು ಒಟ್ಟು [1] ಕಟ್ಟುತ್ತೀರಿ. [3] ವರ್ಷಗಳ ನಂತರ [2] ಎಂದು ಪಾಲಿಸಿಯಲ್ಲಿದೆ. ಇದಕ್ಕೆ ಗ್ಯಾರಂಟಿ ಇಲ್ಲ. |
+| This is before tax. It does not count the value of the life cover. | ಇದು ತೆರಿಗೆಗೆ ಮೊದಲಿನ ಲೆಕ್ಕ. ಲೈಫ್ ಕವರ್ ಮೌಲ್ಯವನ್ನು ಇದರಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ. |
+| Your cancellation letter | ಪಾಲಿಸಿ ರದ್ದು ಮಾಡುವ ಪತ್ರ |
+| Fill in the parts in [brackets] and read it before you send it. We do not send it for you. | [ಬ್ರಾಕೆಟ್‌ನಲ್ಲಿ] ಇರುವುದನ್ನು ತುಂಬಿ, ಕಳುಹಿಸುವ ಮೊದಲು ಓದಿ. ನಾವು ಇದನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ. |
+| Copy letter | ಪತ್ರ ಕಾಪಿ ಮಾಡಿ |
+| Copied | ಕಾಪಿ ಆಗಿದೆ |
+| Download letter | ಪತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ |
+| This sale and policy are made up, and two AI voices read the call. The words heard and the matches are what Sarvam's models really answered, saved earlier. | ಈ ಕಾಲ್ ಮತ್ತು ಪಾಲಿಸಿ ಕಾಲ್ಪನಿಕ. ಕಾಲ್ ಅನ್ನು ಎರಡು AI ಧ್ವನಿಗಳು ಓದಿವೆ. ಕೇಳಿದ ಮಾತುಗಳು ಮತ್ತು ಹೋಲಿಕೆಗಳು Sarvam ಮಾಡೆಲ್‌ಗಳು ಕೊಟ್ಟ ನಿಜವಾದ ಉತ್ತರಗಳು, ಮೊದಲೇ ಸೇವ್ ಮಾಡಿದ್ದು. |
+| We could read only [1] of [2] pages, so we cannot say that a promise is missing. | [2] ಪುಟಗಳಲ್ಲಿ [1] ಮಾತ್ರ ಓದಲು ಸಾಧ್ಯವಾಯಿತು. ಆದ್ದರಿಂದ ಒಂದು ಭರವಸೆ ಪಾಲಿಸಿಯಲ್ಲಿ ಇಲ್ಲ ಎಂದು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. |
+| Said vs Signed can make mistakes. It is not legal or financial advice. | Said vs Signed ತಪ್ಪು ಮಾಡಬಹುದು. ಇದು ಕಾನೂನು ಅಥವಾ ಹಣಕಾಸು ಸಲಹೆ ಅಲ್ಲ. |
+| We could not reach the server. Please try again. | ಸರ್ವರ್ ಸಂಪರ್ಕ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |
+| We could not use your microphone. Allow it in the browser, or type instead. | ನಿಮ್ಮ ಮೈಕ್ ಬಳಸಲು ಆಗಲಿಲ್ಲ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅನುಮತಿ ಕೊಡಿ, ಅಥವಾ ಟೈಪ್ ಮಾಡಿ. |
+| Add your policy PDF or photos. | ನಿಮ್ಮ ಪಾಲಿಸಿ PDF ಅಥವಾ ಫೋಟೋಗಳನ್ನು ಕೊಡಿ. |
+| We could not open this photo. Take it again, or choose another one. | ಈ ಫೋಟೋ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ತೆಗೆಯಿರಿ, ಅಥವಾ ಬೇರೆಯದನ್ನು ಆಯ್ಕೆ ಮಾಡಿ. |
+| Add what the agent said. | ಏಜೆಂಟ್ ಹೇಳಿದ್ದನ್ನು ಕೊಡಿ. |
+| Be the agent | ನೀವೇ ಏಜೆಂಟ್ ಆಗಿ |
+| Promise something. A sample policy answers in seconds. | ಏನಾದರೂ ಭರವಸೆ ಕೊಡಿ. ಮಾದರಿ ಪಾಲಿಸಿ ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಉತ್ತರ ಕೊಡುತ್ತದೆ. |
+| Or make your own promise | ಅಥವಾ ನಿಮ್ಮದೇ ಭರವಸೆ ಕೊಡಿ |
+| Check it | ಪರಿಶೀಲಿಸಿ |
+| Looking in the policy… | ಪಾಲಿಸಿಯಲ್ಲಿ ನೋಡುತ್ತಿದ್ದೇವೆ… |
+| Check your own policy | ನಿಮ್ಮ ಪಾಲಿಸಿ ಪರಿಶೀಲಿಸಿ |
+| pay for 5 years | 5 ವರ್ಷ ಕಟ್ಟಬೇಕು |
+| 5 in all | ಒಟ್ಟು 5 |
+| only 5 is guaranteed | ಗ್ಯಾರಂಟಿ 5 ಮಾತ್ರ |
+| not in the policy | ಪಾಲಿಸಿಯಲ್ಲಿ ಇಲ್ಲ |
+| This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | ಈ ಪಾಲಿಸಿಯಲ್ಲಿ 5 ದಿನ ಎಂದು ಇದೆ. ಆದರೆ 2024ರ ನಿಯಮಗಳ ಪ್ರಕಾರ ಹೊಸ ಲೈಫ್ ಪಾಲಿಸಿಗೆ 30 ದಿನ ಸಿಗುತ್ತದೆ. ನಿಮಗೆ ಯಾವುದು ಅನ್ವಯಿಸುತ್ತದೆ ಎಂದು ಕಂಪನಿಯನ್ನು ಕೇಳಿ. |
+| Matches, and what we are not sure about | ಹೊಂದಿಕೆಯಾದವು, ನಮಗೆ ಖಚಿತವಿಲ್ಲದವು |
+| The whole call | ಪೂರ್ತಿ ಕಾಲ್ |
+
+## Error messages
+
+| English | Kannada |
+| --- | --- |
+| This policy is too long to check in one go. | ಈ ಪಾಲಿಸಿ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. ಒಂದೇ ಸಲ ಪರಿಶೀಲಿಸಲು ಆಗುವುದಿಲ್ಲ. |
+| Sarvam could not read this policy. | ಈ ಪಾಲಿಸಿಯನ್ನು Sarvam ಓದಲು ಆಗಲಿಲ್ಲ. |
+| Something went wrong on our side. Please try again. | ನಮ್ಮ ಕಡೆ ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |
+| We have reached today's limit. Please come back tomorrow, or try the sample. | ಇವತ್ತಿನ ಮಿತಿ ಮುಗಿದಿದೆ. ನಾಳೆ ಬನ್ನಿ, ಅಥವಾ ಮಾದರಿಯನ್ನು ನೋಡಿ. |
+| Add a Sarvam API key to check your own files. You can try the sample without one. | ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸುವ ಸೌಲಭ್ಯ ಇನ್ನೂ ಶುರುವಾಗಿಲ್ಲ. ಮಾದರಿಯನ್ನು ನೋಡಬಹುದು. |
+| The recording must be 20 minutes or shorter. Cut out the part with the promises. | ರೆಕಾರ್ಡಿಂಗ್ 20 ನಿಮಿಷಗಳ ಒಳಗೆ ಇರಬೇಕು. ಭರವಸೆಗಳಿರುವ ಭಾಗವನ್ನು ಮಾತ್ರ ಕೊಡಿ. |
+| Sarvam did not accept this app's key. The owner of the app needs to check it. | ಈ ಆ್ಯಪ್‌ನ key ಅನ್ನು Sarvam ಒಪ್ಪಲಿಲ್ಲ. ಆ್ಯಪ್‌ನ ಮಾಲೀಕರು ಅದನ್ನು ಸರಿಪಡಿಸಬೇಕು. |
+| This app has no Sarvam credit left. You can still try the sample. | ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ Sarvam ಕ್ರೆಡಿಟ್ ಮುಗಿದಿದೆ. ಮಾದರಿಯನ್ನು ಈಗಲೂ ನೋಡಬಹುದು. |
+| Too many people are using this app right now. Please try again in a few minutes. | ಈಗ ತುಂಬಾ ಜನ ಈ ಆ್ಯಪ್ ಬಳಸುತ್ತಿದ್ದಾರೆ. ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |
+| This file is larger than 50 MB. | ಈ ಫೈಲ್ 50 MB ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ. |
+| We could not open this PDF. If it has a password, remove it first. | ಈ PDF ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಪಾಸ್‌ವರ್ಡ್ ಇದ್ದರೆ ಮೊದಲು ಅದನ್ನು ತೆಗೆಯಿರಿ. |
+| We could not open these files. Add one PDF, or photos of the pages. | ಈ ಫೈಲ್‌ಗಳನ್ನು ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಒಂದು PDF, ಅಥವಾ ಪುಟಗಳ ಫೋಟೋಗಳನ್ನು ಕೊಡಿ. |
+| The policy must have between 1 and 100 pages. | ಪಾಲಿಸಿಯಲ್ಲಿ 1 ರಿಂದ 100 ಪುಟಗಳು ಇರಬೇಕು. |
+| We cannot read this kind of audio file. | ಈ ರೀತಿಯ ಆಡಿಯೋ ಫೈಲ್ ಅನ್ನು ನಾವು ಓದಲು ಆಗುವುದಿಲ್ಲ. |
+| Add a recording, or tell us what the agent promised. | ರೆಕಾರ್ಡಿಂಗ್ ಕೊಡಿ, ಅಥವಾ ಏಜೆಂಟ್ ಏನು ಭರವಸೆ ಕೊಟ್ಟರು ಎಂದು ಹೇಳಿ. |
+| The date you received the policy cannot be in the future. | ಪಾಲಿಸಿ ಸಿಕ್ಕ ದಿನಾಂಕ ಮುಂದಿನ ದಿನಾಂಕ ಆಗಿರಬಾರದು. |
+| This check has expired. Please start again. | ಈ ಪರಿಶೀಲನೆಯ ಅವಧಿ ಮುಗಿದಿದೆ. ಮತ್ತೆ ಶುರು ಮಾಡಿ. |
+| Sarvam could not transcribe this audio. | ಈ ಆಡಿಯೋದ ಮಾತುಗಳನ್ನು Sarvam ಬರೆಯಲು ಆಗಲಿಲ್ಲ. |
+| We could not hear any words in this audio. | ಈ ಆಡಿಯೋದಲ್ಲಿ ಯಾವ ಮಾತೂ ಕೇಳಿಸಲಿಲ್ಲ. |
+| Reading the policy took too long. | ಪಾಲಿಸಿ ಓದಲು ತುಂಬಾ ಸಮಯ ಬೇಕಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |
+| The answer was cut short. Try a shorter recording. | ಉತ್ತರ ಮಧ್ಯದಲ್ಲೇ ನಿಂತಿತು. ಚಿಕ್ಕ ರೆಕಾರ್ಡಿಂಗ್‌ನೊಂದಿಗೆ ಪ್ರಯತ್ನಿಸಿ. |
+| Sarvam's answer could not be read. | Sarvam ಕೊಟ್ಟ ಉತ್ತರವನ್ನು ಓದಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. |

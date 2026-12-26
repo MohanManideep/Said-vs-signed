@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from . import money, prompts
-from .text import normalise, numbers, passages, pieces, plain
+from .text import normalise, numbers, passages, pieces, plain, SCRIPTS, written_in
 from .wording import rupees
 
 ORDER = ["missing", "payment_years", "return", "guaranteed", "lock_in", "exit_loss", "other"]
@@ -38,10 +38,20 @@ def page_text(page: dict) -> str:
 
 def _clauses(pages: list[dict]) -> dict[int, dict]:
     """Number every passage of the policy, with its place on the page."""
-    found = [{"page": p["page"], "quote": quote, "box": b["box"]} for p in pages for b in p["blocks"] for quote in passages(b["text"])]
+    found = [
+        {"page": p["page"], "quote": quote, "box": b["box"], "heading": len(quote) < 70 and not re.search(r"\d|[.:;,]$|</t[dr]>", b["text"])}
+        for p in pages for b in p["blocks"] for quote in passages(b["text"])
+    ]
     if sum(len(x["quote"]) for x in found) > MAX_POLICY_CHARS:
         raise CannotCheck("This policy is too long to check in one go.")
     return dict(enumerate(found, 1))
+
+
+def _under(clauses: dict[int, dict], number: int) -> int:
+    """A heading alone proves nothing, so move on to the rule below it."""
+    while clauses[number]["heading"] and clauses.get(number + 1, {}).get("page") == clauses[number]["page"]:
+        number += 1
+    return number
 
 
 def _numbered(items: dict[int, str]) -> str:
@@ -142,20 +152,37 @@ def _same_figures(original: str, english: str) -> bool:
     return {x for x in numbers(original) if x >= 1000} <= numbers(english)
 
 
-def _find_promises(ask, lines: list[dict], source: str) -> list[dict]:
+def _seller(ask, lines: list[dict]) -> str | None:
+    """The speaker label of the seller. Asked for every few lines alone, the model sometimes swapped the two."""
+    labels = {line.get("speaker") for line in lines} - {"", None}
+    if len(labels) < 2:
+        return None
+    if "agent" in labels:
+        return "agent"
+    talk = "\n".join(f"Speaker {line['speaker']}: {line['text']}" for line in lines[:60] if line.get("speaker"))
+    reply = ask("seller", prompts.WHO_SELLS, talk, prompts.who_sells_schema(sorted(labels)), think=True) or {}
+    return reply.get("seller") if reply.get("seller") in labels else None
+
+
+def _find_promises(ask, lines: list[dict], source: str, spoken: str = "te") -> list[dict]:
+    seller = _seller(ask, lines) if source == "recording" else None
     parts = dict(enumerate((part for line in lines for part in _split_line(line)), 1))
     kind = "a recording of the sale" if source == "recording" else "the buyer's own retelling"
+
+    find_promises = prompts.FIND_PROMISES.format(spoken=prompts.LANGUAGE_NAMES[spoken])
 
     def look(first):
         last = min(first + LINES_AT_ONCE - 1, len(parts))
         shown = {}
         for i in range(max(1, first - LINES_BEFORE), last + 1):
             speaker = parts[i][0].get("speaker")  # a retelling has none, and a made-up label ends up in the translation
+            if seller:
+                speaker = "seller" if speaker == seller else "buyer"
             shown[i] = f"{speaker}: {parts[i][1]}" if speaker else parts[i][1]
         question = f"This is part of {kind}. Report on lines {first} to {last}.\n\n{_numbered(shown)}"
         found = {}
         # Three readings, because one alone now and then overlooks a promise. The later checks weigh each promise anyway.
-        replies = [ask(f"promises:{first}:{reading}", prompts.FIND_PROMISES, question, prompts.LINES_SCHEMA) for reading in (1, 2, 3)]
+        replies = _each(lambda reading: ask(f"promises:{first}:{reading}", find_promises, question, prompts.LINES_SCHEMA), (1, 2, 3))
         if not any(replies):
             raise CannotCheck("Sarvam's answer could not be read.")
         for reply in filter(None, replies):
@@ -164,7 +191,8 @@ def _find_promises(ask, lines: list[dict], source: str) -> list[dict]:
                     continue  # invented
                 # The model sometimes calls the seller's answer to a question a question.
                 claim = item["kind"] == "claim" or (item["kind"] == "question" and "?" not in parts[item["line"]][1])
-                if not claim or (item["who"] != "seller" and source != "retelling"):
+                by_seller = item["who"] == "seller" or (seller and parts[item["line"]][0].get("speaker") == seller)
+                if not claim or not (by_seller or source == "retelling"):
                     continue
                 kept = found.setdefault(item["line"], {**item, "readings": 0})
                 kept["readings"] += 1
@@ -219,7 +247,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
     def chosen_from(found):
         # The model sometimes lists the whole policy; then only its best passage means anything.
         listed = found["passages"] if len(found["passages"]) <= 8 else []
-        return [i for i in dict.fromkeys([found["best"], *listed]) if i in clauses]
+        return list(dict.fromkeys(_under(clauses, i) for i in [found["best"], *listed] if i in clauses))
 
     def is_promise(promise):
         reply = ask(f"is_promise:{promise['id']}", prompts.IS_PROMISE, _brief(promise), prompts.IS_PROMISE_SCHEMA, think=True)
@@ -290,20 +318,52 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
     return [finding for finding in _each(judge, promises) if finding["verdict"]]
 
 
-def _add_telugu(ask, findings) -> None:
-    """Put a Telugu translation beside each clause we show. Without every figure of the original, it is left out."""
-    shown = {f["clause"]["quote"]: f["clause"] for f in findings if f["clause"]}
+def translations(ask, machine, findings: list[dict], spoken: str, language: str) -> dict:
+    """The promises and clauses we show, in another language: {original: translation}. machine(text, language) is Sarvam Translate.
+
+    Quick translations have turned "on death" into "if murdered", and 10 lakh into 20 lakh. So every figure must survive, and a
+    second reader must find the same facts in both. Otherwise there is no entry, and the visitor sees only the original.
+    """
+    wanted = {f["clause"]["quote"]: "clause" for f in findings if f["clause"]}
+    if spoken != language:
+        wanted |= {f["promise"]["quote"]: "promise" for f in findings if written_in(f["promise"]["quote"])}
+
+    def by_model(kind, number, text, think):
+        reply = ask(f"{kind}:{language}:{number}", prompts.translate(kind, language), text, prompts.TRANSLATION_SCHEMA, think=think) or {}
+        return (reply.get("translation") or "").strip()
+
+    def faithful(number, text, found):
+        if written_in(found) != SCRIPTS[language] or not numbers(text) <= numbers(found):
+            return False
+        pair = f"Original:\n{text}\n\nTranslation:\n{found}"
+        second = ask(f"faithful:{language}:{number}", prompts.FAITHFUL, pair, prompts.FAITHFUL_SCHEMA, think=True) or {}
+        return second.get("faithful") == "yes"
 
     def translate(item):
-        number, quote = item
-        reply = ask(f"telugu:{number}", prompts.IN_TELUGU, quote, prompts.TELUGU_SCHEMA) or {}
-        text = (reply.get("telugu") or "").strip()
-        return text if numbers(quote) <= numbers(text) else None
+        number, (text, kind) = item
+        # Sarvam Translate is exact with policy language but embellishes speech, so speech goes straight to 105B with time to think.
+        tries = [lambda: by_model(kind, number, text, False), lambda: by_model(kind, number, text, True)]
+        if kind == "clause":
+            tries.insert(1, lambda: machine(text, language))
+        for attempt in tries:
+            found = attempt()
+            if faithful(number, text, found):
+                return found
+        return None
 
-    texts = dict(zip(shown, _each(translate, enumerate(shown, 1)), strict=True))
-    for finding in findings:
-        if finding["clause"]:
-            finding["clause"] = {**finding["clause"], "telugu": texts[finding["clause"]["quote"]]}
+    texts = _each(translate, enumerate(wanted.items(), 1))
+    return {text: found for text, found in zip(wanted, texts, strict=True) if found}
+
+
+def try_one(ask, sample_answer, text: str, pages: list[dict], spoken: str) -> dict:
+    """One promise, against the sample policy. The policy's figures were read before, so only the promise needs the model."""
+    def ask_or_know(name, *question, **options):
+        known = name.startswith(("facts:", "early_payout"))
+        return sample_answer(name, *question, **options) if known else ask(name, *question, **options)
+
+    line = {"id": "L1", "speaker": "", "start": None, "end": None, "text": text}
+    # As in a retelling, every word counts as the seller's.
+    return run(ask_or_know, [line], pages, "retelling", None, date.today(), spoken)
 
 
 def _rank(finding):
@@ -311,7 +371,7 @@ def _rank(finding):
     return VERDICT_ORDER[finding["verdict"]], ORDER.index(kind)
 
 
-def run(ask, lines: list[dict], pages: list[dict], source: str, received: date | None, today: date) -> dict:
+def run(ask, lines: list[dict], pages: list[dict], source: str, received: date | None, today: date, spoken: str = "te") -> dict:
     """ask(name, system, user, schema, think=False) is the only way to reach a model. It gives None if the reply is unusable."""
     good_pages = [p for p in pages if p["ok"]]
     if not good_pages:
@@ -320,10 +380,9 @@ def run(ask, lines: list[dict], pages: list[dict], source: str, received: date |
     clauses = _clauses(good_pages)
     facts, pays_early = _read_facts(ask, clauses)
     returned = returns(facts, pays_early)
-    promises = _find_promises(ask, lines, source)
+    promises = _find_promises(ask, lines, source, spoken)
     findings = _judge(ask, promises, clauses, facts, _worked_out(facts, returned), all_pages_read) if promises else []
     findings.sort(key=_rank)
-    _add_telugu(ask, findings)
 
     free_look = facts.get("free_look_days")
     deadline = None

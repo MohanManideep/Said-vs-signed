@@ -3,7 +3,9 @@
 expect maps a line to the verdicts we accept. Lines without a promise are left out.
 """
 import copy
+import json
 import re
+from pathlib import Path
 
 from app import samples
 
@@ -273,3 +275,20 @@ CASES = [
         "expect": {"L1": {"differs", "missing"}, "L2": {"agrees"}, "L3": {"missing"}, "L4": {"missing", "differs"}},
     },
 ]
+
+
+def _other_languages():
+    """The sample sale as Saaras v4 heard it from two Bulbul voices, and an honest agent, in each other language of the app."""
+    for language, said in json.loads(Path(__file__).with_name("calls.json").read_text("utf-8")).items():
+        sale = [{"id": f"L{i}", **line} for i, line in enumerate(said["sale"], 1)]
+        yield {
+            "name": f"sample sale in {language}", "source": "recording", "spoken": language, "lines": sale, "pages": samples.pages(),
+            "expect": {"L3": {"differs"}, "L5": {"differs"}, "L7": {"differs"}, "L9": {"missing"}, "L11": {"agrees"}},
+        }
+        yield {
+            "name": f"honest agent in {language}", "source": "recording", "spoken": language, "lines": lines(*said["honest"]),
+            "pages": samples.pages(), "expect": {f"L{i}": {"agrees"} for i in (1, 2, 3)},
+        }
+
+
+CASES += _other_languages()

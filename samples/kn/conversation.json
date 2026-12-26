@@ -1,0 +1,79 @@
+[
+ {
+  "id": "L1",
+  "speaker": "agent",
+  "start": 0.01,
+  "end": 4.87,
+  "text": "ನಮಸ್ಕಾರ Sir. Sample Life-ನಿಂದ ಮಾತಾಡ್ತಿದ್ದೀನಿ. ನಿಮಗೆ ಒಂದು ಒಳ್ಳೆ savings plan ಇದೆ."
+ },
+ {
+  "id": "L2",
+  "speaker": "buyer",
+  "start": 5.45,
+  "end": 7.61,
+  "text": "ಹೇಳಿ, ಎಷ್ಟು ಸಲ ಹಣ ಕಟ್ಟಬೇಕು?"
+ },
+ {
+  "id": "L3",
+  "speaker": "agent",
+  "start": 8.07,
+  "end": 12.39,
+  "text": "ಒಂದೇ ಸಲ 1,00,000 ರೂಪಾಯಿ ಕಟ್ಟಿದರೆ ಸಾಕು, ಮತ್ತೆ ಕಟ್ಟಬೇಕಾಗಿಲ್ಲ."
+ },
+ {
+  "id": "L4",
+  "speaker": "buyer",
+  "start": 12.93,
+  "end": 14.31,
+  "text": "ಎಷ್ಟು ವಾಪಸ್ ಸಿಗುತ್ತೆ?"
+ },
+ {
+  "id": "L5",
+  "speaker": "agent",
+  "start": 14.87,
+  "end": 17.87,
+  "text": "ನಿಮ್ಮ ಹಣ double ಆಗುತ್ತೆ. ಅದು guaranteed."
+ },
+ {
+  "id": "L6",
+  "speaker": "buyer",
+  "start": 18.35,
+  "end": 19.89,
+  "text": "ಮಧ್ಯದಲ್ಲಿ ಹಣ ಬೇಕಾದರೆ,"
+ },
+ {
+  "id": "L7",
+  "speaker": "agent",
+  "start": 20.45,
+  "end": 24.85,
+  "text": "ಯಾವಾಗ ಬೇಕಾದರೂ ಪೂರ್ತಿ ಹಣ ವಾಪಸ್ ತಗೋಬಹುದು. 1 ರೂಪಾಯಿನೂ cut ಆಗಲ್ಲ."
+ },
+ {
+  "id": "L8",
+  "speaker": "buyer",
+  "start": 25.37,
+  "end": 26.59,
+  "text": "ಬೇರೆ ಏನಾದ್ರೂ ಇದೆಯಾ?"
+ },
+ {
+  "id": "L9",
+  "speaker": "agent",
+  "start": 27.03,
+  "end": 32.15,
+  "text": "ಹೌದು sir, ಈ policy ತಗೊಂಡ್ರೆ 1 ತಿಂಗಳಲ್ಲಿ 5 ಲಕ್ಷ ಬಡ್ಡಿ ಇಲ್ಲದ loan ಕೊಡ್ತೀವಿ."
+ },
+ {
+  "id": "L10",
+  "speaker": "buyer",
+  "start": 32.71,
+  "end": 33.91,
+  "text": "life cover ಇದೆಯಾ?"
+ },
+ {
+  "id": "L11",
+  "speaker": "agent",
+  "start": 34.37,
+  "end": 36.55,
+  "text": "ಇದೆ sir, 10 ಲಕ್ಷ life cover ಇದೆ."
+ }
+]

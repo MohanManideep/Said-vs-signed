@@ -1,0 +1,13 @@
+name: Keep the app awake
+# Render's free server sleeps after 15 minutes without a visitor, and then the next one waits a minute.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl --fail --silent --show-error --max-time 120 --retry 2 https://said-vs-signed-ws6o.onrender.com/api/status
