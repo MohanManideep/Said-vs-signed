@@ -8,6 +8,7 @@ import sys
 from datetime import date, timedelta
 
 from app import checks, samples, sarvam_api, wording
+from app.prompts import LANGUAGE_NAMES
 
 WANTED = ["differs", "differs", "differs", "missing", "agrees"]  # pay once, doubles, any time, the loan, life cover
 
@@ -34,7 +35,7 @@ def save(name, data):
 def main():
     today = date.today()
     path = samples.FOLDER / "translations.json"
-    for language in sys.argv[1:] or sarvam_api.VOICES:
+    for language in sys.argv[1:] or LANGUAGE_NAMES:
         if not any(record_check(language) for _ in range(4)):  # answers vary from run to run; the sample shows a clean one
             raise SystemExit("Not saved: the answers are not clean enough for a sample.")
         result = checks.run(samples.answers(language), samples.conversation(language), samples.pages(), "recording",

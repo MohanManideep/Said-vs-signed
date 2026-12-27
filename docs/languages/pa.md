@@ -71,6 +71,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | ਤੁਸੀਂ |
 | Speaker | ਵਿਅਕਤੀ |
 | 5 promises do not match | 5 ਵਾਅਦੇ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ |
+| We are not sure about 5 promises | 5 ਵਾਅਦਿਆਂ ਬਾਰੇ ਅਸੀਂ ਪੱਕੇ ਨਹੀਂ |
 | We found no mismatch | ਸਾਨੂੰ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਮਿਲਿਆ |
 | We found no clear promises | ਸਾਨੂੰ ਕੋਈ ਸਾਫ਼ ਵਾਅਦਾ ਨਹੀਂ ਮਿਲਿਆ |
 | days left to cancel | ਦਿਨ ਬਚੇ ਹਨ ਰੱਦ ਕਰਨ ਲਈ |
@@ -80,7 +81,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | ਦਿਨਾਂ ਦੇ ਅੰਦਰ ਰੱਦ ਕਰ ਸਕਦੇ ਹੋ, ਪਾਲਿਸੀ ਮਿਲਣ ਦੀ ਤਾਰੀਖ਼ ਤੋਂ |
 | Check the cancel period | ਰੱਦ ਕਰਨ ਦਾ ਸਮਾਂ ਪਤਾ ਕਰੋ |
 | We could not find it in this policy. Ask the insurer today. | ਇਹ ਸਾਨੂੰ ਇਸ ਪਾਲਿਸੀ ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ। ਅੱਜ ਹੀ ਕੰਪਨੀ ਨੂੰ ਪੁੱਛੋ। |
-| Listen in Telugu | ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ |
+| Listen in English | ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ |
 | Share with family | ਪਰਿਵਾਰ ਨੂੰ ਭੇਜੋ |
 | In Telugu | ਪੰਜਾਬੀ ਵਿੱਚ |
 | Said and signed, side by side | ਜੋ ਕਿਹਾ ਅਤੇ ਜਿਸ 'ਤੇ ਦਸਤਖ਼ਤ ਕੀਤੇ, ਨਾਲੋ-ਨਾਲ |

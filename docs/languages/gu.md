@@ -70,6 +70,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | તમે |
 | Speaker | વ્યક્તિ |
 | 5 promises do not match | 5 વચનો મેળ ખાતાં નથી |
+| We are not sure about 5 promises | 5 વચનો વિશે અમને ખાતરી નથી |
 | We found no mismatch | અમને કોઈ ફરક મળ્યો નથી |
 | We found no clear promises | અમને કોઈ સ્પષ્ટ વચન મળ્યું નથી |
 | days left to cancel | દિવસ બાકી છે રદ કરવા માટે |
@@ -79,7 +80,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | દિવસની અંદર રદ કરી શકાય, પોલિસી મળ્યાની તારીખથી |
 | Check the cancel period | રદ કરવાનો સમય જાણી લો |
 | We could not find it in this policy. Ask the insurer today. | તે અમને આ પોલિસીમાં મળ્યો નથી. આજે જ કંપનીને પૂછો. |
-| Listen in Telugu | ગુજરાતીમાં સાંભળો |
+| Listen in English | ગુજરાતીમાં સાંભળો |
 | Share with family | પરિવારને મોકલો |
 | In Telugu | ગુજરાતીમાં |
 | Said and signed, side by side | જે કહ્યું અને જેના પર સહી કરી, બાજુબાજુમાં |

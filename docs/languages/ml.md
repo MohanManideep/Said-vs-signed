@@ -70,6 +70,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | നിങ്ങൾ |
 | Speaker | വ്യക്തി |
 | 5 promises do not match | 5 വാഗ്ദാനങ്ങൾ ഒത്തുപോകുന്നില്ല |
+| We are not sure about 5 promises | 5 വാഗ്ദാനങ്ങളെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല |
 | We found no mismatch | വ്യത്യാസമൊന്നും കണ്ടില്ല |
 | We found no clear promises | വ്യക്തമായ വാഗ്ദാനങ്ങളൊന്നും കണ്ടില്ല |
 | days left to cancel | ദിവസത്തിനുള്ളിൽ റദ്ദാക്കാം |
@@ -79,7 +80,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | ദിവസത്തിനുള്ളിൽ റദ്ദാക്കാം, പോളിസി കിട്ടിയ തീയതി മുതൽ |
 | Check the cancel period | റദ്ദാക്കാനുള്ള സമയം അറിയൂ |
 | We could not find it in this policy. Ask the insurer today. | അത് ഈ പോളിസിയിൽ ഞങ്ങൾക്ക് കണ്ടെത്താനായില്ല. ഇന്നുതന്നെ കമ്പനിയോട് ചോദിക്കൂ. |
-| Listen in Telugu | മലയാളത്തിൽ കേൾക്കൂ |
+| Listen in English | മലയാളത്തിൽ കേൾക്കൂ |
 | Share with family | കുടുംബവുമായി പങ്കിടൂ |
 | In Telugu | മലയാളത്തിൽ |
 | Said and signed, side by side | പറഞ്ഞതും ഒപ്പിട്ടതും, അടുത്തടുത്ത് |

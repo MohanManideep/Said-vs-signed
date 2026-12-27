@@ -70,6 +70,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | आप |
 | Speaker | व्यक्ति |
 | 5 promises do not match | 5 वादे मेल नहीं खाते |
+| We are not sure about 5 promises | 5 वादों पर हम पक्का नहीं कह सकते |
 | We found no mismatch | हमें कोई फ़र्क नहीं मिला |
 | We found no clear promises | हमें कोई साफ़ वादा नहीं मिला |
 | days left to cancel | दिन बचे हैं रद्द करने के लिए |
@@ -79,7 +80,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | दिनों के अंदर रद्द कर सकते हैं, पॉलिसी मिलने की तारीख से |
 | Check the cancel period | रद्द करने का समय पता कीजिए |
 | We could not find it in this policy. Ask the insurer today. | यह हमें इस पॉलिसी में नहीं मिला। कंपनी से आज ही पूछिए। |
-| Listen in Telugu | हिन्दी में सुनें |
+| Listen in English | हिन्दी में सुनें |
 | Share with family | परिवार को भेजें |
 | In Telugu | हिन्दी में |
 | Said and signed, side by side | जो कहा और जो साइन किया, साथ-साथ |

@@ -37,7 +37,7 @@ Built for the Sarvam Year-End Hackathon, Save More Money track.
 | Sarvam 105B | Finds the promises, compares each with the policy, translates, and checks the translations |
 | Sarvam Prism | Second reader: says in under a second whether the clause keeps or breaks the promise, and how sure it is. When it is unsure, Sarvam 105B thinks it over |
 | Sarvam Translate | Translates a clause when the first translation fails our check |
-| Bulbul v4 Flash | Reads the result aloud |
+| Bulbul v4 Flash | Reads the result aloud, in ten Indian languages and English |
 
 ## Status
 

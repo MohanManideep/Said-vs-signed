@@ -22,7 +22,7 @@ let lang = "te";
 try { if (localStorage.getItem("lang") in LANGUAGES) lang = localStorage.getItem("lang"); } catch { /* storage is blocked */ }
 let live = false, screen = start, mode = "file", sound = null, soundUrl = null, stopAt = null, run = 0;
 const t = () => LANGUAGES[lang].text;
-const voice = () => lang === "en" ? "te" : lang; // the result is read aloud in an Indian language
+const voice = () => lang === "en" ? "te" : lang; // the sample call in English screens is the Telugu one
 
 function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -246,7 +246,7 @@ async function submit(event) {
   const body = new FormData();
   let chosen = draft.policy;
   body.set("source", mode === "file" ? "recording" : "retelling");
-  body.set("spoken", draft.spoken || voice());
+  body.set("spoken", draft.spoken || lang);
   if (mode === "type") body.set("typed", draft.typed); else body.set("audio", sound);
   await busy(event.submitter || view.querySelector("[type=submit]"), t().reading, async mine => {
     try {
@@ -280,7 +280,14 @@ function review() {
       h("textarea", { rows: 1, value: line.text, maxLength: 5000, "aria-label": `${who(line)} ${line.start ?? ""}`, oninput: e => { line.text = e.target.value; } })))),
     h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: compare }, t().compare), again())];
 }
-const again = () => h("button", { type: "button", onclick() { run++; say(""); setSound(null); show(start); } }, t().back);
+const again = () => h("button", { type: "button", onclick() {
+  run++; say(""); setSound(null);
+  if (!sample) {
+    Object.assign(draft, { typed: "", policy: [], received: "", spoken: null });
+    mode = "file"; read = received = policyFile = null;
+  }
+  show(start);
+} }, t().back);
 
 let result = null, resultJob = null, letterText = "";
 async function compare(event) {
@@ -405,9 +412,10 @@ function results() {
   const open = result.findings.filter(f => f.verdict === "differs" || f.verdict === "missing");
   const group = (verdict, title) => {
     const found = result.findings.filter(f => f.verdict === verdict);
-    return found.length > 0 && h("details", { open: !bad }, h("summary", {}, `${title} (${found.length})`), found.map(finding));
+    return found.length > 0 && h("details", { open: !bad || verdict === "not_sure" }, h("summary", {}, `${title} (${found.length})`), found.map(finding));
   };
-  const title = bad ? t().problems(bad) : result.findings.length ? t().noProblems : t().noPromises;
+  const unsure = result.findings.filter(f => f.verdict === "not_sure").length;
+  const title = bad ? t().problems(bad) : unsure ? t().unsureTitle(unsure) : result.findings.length ? t().noProblems : t().noPromises;
   const area = h("textarea", { className: "letter", lang: "en", value: letterText, "aria-label": t().letter, oninput: e => { letterText = e.target.value; } });
   return [
     h("section", { className: "top" }, h("h1", {}, title), deadline()),
@@ -415,7 +423,7 @@ function results() {
     result.pages_read < result.pages_total && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().pages(result.pages_read, result.pages_total)),
     (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
       busy(e.currentTarget, "", async () => {
-        const response = await fetch(`api/jobs/${resultJob}/voice/${voice()}`);
+        const response = await fetch(`api/jobs/${resultJob}/voice/${lang}`);
         if (!response.ok) throw new Error(t().offline);
         stopAt = null; player.src = URL.createObjectURL(await response.blob()); await player.play();
       });

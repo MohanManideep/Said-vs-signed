@@ -378,7 +378,7 @@ async def evidence_file(
 
 
 @app.get("/api/jobs/{job_id}/voice/{language}")
-def voice(job_id: str, language: Spoken, request: Request):
+def voice(job_id: str, language: Heard, request: Request):
     """Speaks only summaries we wrote ourselves, so this cannot be used to read out any text."""
     text = _result(job_id)["summary"][language]
     if text == samples.spoken_text(language):

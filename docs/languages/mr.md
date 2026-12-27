@@ -71,6 +71,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | तुम्ही |
 | Speaker | व्यक्ती |
 | 5 promises do not match | 5 आश्वासनं जुळत नाहीत |
+| We are not sure about 5 promises | 5 आश्वासनांबद्दल आम्हाला खात्री नाही |
 | We found no mismatch | आम्हाला काही फरक सापडला नाही |
 | We found no clear promises | आम्हाला स्पष्ट आश्वासनं सापडली नाहीत |
 | days left to cancel | दिवस उरले आहेत रद्द करायला |
@@ -80,7 +81,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | दिवसांच्या आत रद्द करता येते, पॉलिसी मिळाल्याच्या तारखेपासून |
 | Check the cancel period | रद्द करायची मुदत जाणून घ्या |
 | We could not find it in this policy. Ask the insurer today. | ती आम्हाला या पॉलिसीत सापडली नाही. कंपनीला आजच विचारा. |
-| Listen in Telugu | मराठीत ऐका |
+| Listen in English | मराठीत ऐका |
 | Share with family | कुटुंबाला पाठवा |
 | In Telugu | मराठीत |
 | Said and signed, side by side | जे सांगितलं आणि ज्यावर सही केली, शेजारी शेजारी |

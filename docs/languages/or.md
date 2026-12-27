@@ -70,6 +70,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | ଆପଣ |
 | Speaker | ବ୍ୟକ୍ତି |
 | 5 promises do not match | 5ଟି ପ୍ରତିଶ୍ରୁତି ମେଳ ଖାଉନାହିଁ |
+| We are not sure about 5 promises | 5ଟି ପ୍ରତିଶ୍ରୁତି ବିଷୟରେ ଆମେ ନିଶ୍ଚିତ ନୁହଁ |
 | We found no mismatch | ଆମକୁ କୌଣସି ଫରକ ମିଳିଲା ନାହିଁ |
 | We found no clear promises | ଆମକୁ କୌଣସି ସ୍ପଷ୍ଟ ପ୍ରତିଶ୍ରୁତି ମିଳିଲା ନାହିଁ |
 | days left to cancel | ଦିନ ବାକି ଅଛି ବାତିଲ କରିବାକୁ |
@@ -79,7 +80,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | ଦିନ ମଧ୍ୟରେ ବାତିଲ କରିହେବ, ପଲିସି ମିଳିବା ତାରିଖରୁ |
 | Check the cancel period | ବାତିଲ କରିବାର ସମୟସୀମା ଜାଣନ୍ତୁ |
 | We could not find it in this policy. Ask the insurer today. | ଏହି ପଲିସିରେ ଆମକୁ ତାହା ମିଳିଲା ନାହିଁ। ଆଜି ହିଁ କମ୍ପାନୀକୁ ପଚାରନ୍ତୁ। |
-| Listen in Telugu | ଓଡ଼ିଆରେ ଶୁଣନ୍ତୁ |
+| Listen in English | ଓଡ଼ିଆରେ ଶୁଣନ୍ତୁ |
 | Share with family | ପରିବାରକୁ ପଠାନ୍ତୁ |
 | In Telugu | ଓଡ଼ିଆରେ |
 | Said and signed, side by side | ଯାହା କୁହାଗଲା ଏବଂ ଯେଉଁଥିରେ ଦସ୍ତଖତ ହେଲା, ପାଖାପାଖି |

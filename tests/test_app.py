@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import checks, main, money, samples, sarvam_api, wording, words
+from app.prompts import LANGUAGE_NAMES
 from app.text import SCRIPTS, numbers, passages, pieces, written_in
 
 TODAY = date(2026, 12, 24)
@@ -418,6 +419,7 @@ def test_web_sample_without_a_key(monkeypatch):
     assert job["status"] == "done" and job["result"]["prepared"] is True
     assert "4 promises" in job["result"]["summary"]["en"]
     assert client.get(f"/api/jobs/{list(main._jobs)[-1]}/voice/te").content == samples.voice("te")
+    assert client.get(f"/api/jobs/{list(main._jobs)[-1]}/voice/en").content == samples.voice("en")
     assert client.post("/api/check", json=sample).status_code == 503
     assert client.post("/api/read", files={"policy": b"x"}).status_code == 503
 
@@ -441,7 +443,7 @@ def test_be_the_agent(monkeypatch, answers):
     monkeypatch.setattr(sarvam_api, "hear", lambda sound, suffix, language: "pay once")
     client = TestClient(main.app)
     monkeypatch.delenv("SARVAM_API_KEY", raising=False)
-    for language in sarvam_api.VOICES:
+    for language in LANGUAGE_NAMES:
         promises = client.get(f"/api/sample/promises/{language}").json()
         assert len(promises) == 5
         for promise in promises:
@@ -584,6 +586,6 @@ def test_every_error_is_translated():
     messages = re.findall(r'(?:SarvamError|CannotCheck)\("([^"]+)"', server) + re.findall(r'HTTPException\(\d+, "([^"]+)"', server)
     messages += re.findall(r'"error": "([^"]+)"', server)
     assert len(messages) >= 17
-    for language in sarvam_api.VOICES:
+    for language in LANGUAGE_NAMES:
         translated = (main.STATIC / "lang" / f"{language}.js").read_text("utf-8")
         assert not [m for m in messages if f'"{m}": "' not in translated], language

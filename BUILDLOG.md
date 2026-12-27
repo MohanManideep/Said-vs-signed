@@ -81,3 +81,12 @@ Written with Claude Code.
 - Calls in English work too. We tested one made-up call read by two Bulbul voices and one honest agent: 8 of 8 right.
 - Results are now deleted after an hour by a timer. Before, they stayed until the next visitor came.
 - Security scans again: Wren found nothing in the browser code, and bandit found nothing in the Python code.
+
+## 28 December 2026, honest about doubt
+
+Written with Claude Code, after a second written review of the live app.
+
+- The heading said "We found no mismatch" even when some promises were still "not sure". Now it says how many we are not sure about, and that list is always open.
+- "Start again" clears your text, files and date. Before, they stayed on the screen.
+- On the English screen the result is now read aloud in English. Before, it was in Telugu.
+- We found a mistake of our own from the day before: the English screen offered "English" as the spoken language, but sent "Telugu" unless you chose it again. Fixed.

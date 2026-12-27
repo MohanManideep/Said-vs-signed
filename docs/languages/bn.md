@@ -70,6 +70,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | আপনি |
 | Speaker | ব্যক্তি |
 | 5 promises do not match | 5টি প্রতিশ্রুতি মিলছে না |
+| We are not sure about 5 promises | 5টা প্রতিশ্রুতি নিয়ে আমরা নিশ্চিত নই |
 | We found no mismatch | কোনো ফারাক পাওয়া যায়নি |
 | We found no clear promises | স্পষ্ট কোনো প্রতিশ্রুতি পাওয়া যায়নি |
 | days left to cancel | দিন বাকি আছে বাতিল করার |
@@ -79,7 +80,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | দিনের মধ্যে বাতিল করা যায়, পলিসি পাওয়ার তারিখ থেকে |
 | Check the cancel period | বাতিল করার সময়সীমা জেনে নিন |
 | We could not find it in this policy. Ask the insurer today. | এই পলিসিতে আমরা সেটা পাইনি। আজই কোম্পানিকে জিজ্ঞেস করুন। |
-| Listen in Telugu | বাংলায় শুনুন |
+| Listen in English | বাংলায় শুনুন |
 | Share with family | পরিবারকে পাঠান |
 | In Telugu | বাংলায় |
 | Said and signed, side by side | যা বলা হয়েছে আর যাতে সই করেছেন, পাশাপাশি |

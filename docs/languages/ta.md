@@ -71,6 +71,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | நீங்கள் |
 | Speaker | நபர் |
 | 5 promises do not match | 5 வாக்குறுதிகள் பொருந்தவில்லை |
+| We are not sure about 5 promises | 5 வாக்குறுதிகள் பற்றி எங்களுக்கு உறுதியாகத் தெரியவில்லை |
 | We found no mismatch | எந்த வேறுபாடும் தெரியவில்லை |
 | We found no clear promises | தெளிவான வாக்குறுதிகள் எதுவும் கிடைக்கவில்லை |
 | days left to cancel | நாட்களுக்குள் ரத்து செய்யலாம் |
@@ -80,7 +81,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | நாட்களுக்குள் ரத்து செய்யலாம், பாலிசி கிடைத்த தேதியிலிருந்து |
 | Check the cancel period | ரத்து செய்யும் காலத்தைத் தெரிந்துகொள்ளுங்கள் |
 | We could not find it in this policy. Ask the insurer today. | இது இந்தப் பாலிசியில் எங்களுக்குக் கிடைக்கவில்லை. இன்றே நிறுவனத்திடம் கேளுங்கள். |
-| Listen in Telugu | தமிழில் கேளுங்கள் |
+| Listen in English | தமிழில் கேளுங்கள் |
 | Share with family | குடும்பத்துடன் பகிருங்கள் |
 | In Telugu | தமிழில் |
 | Said and signed, side by side | சொன்னதும் கையெழுத்திட்டதும், பக்கத்தில் பக்கத்தில் |

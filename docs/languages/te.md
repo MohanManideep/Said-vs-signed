@@ -70,6 +70,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | మీరు |
 | Speaker | వ్యక్తి |
 | 5 promises do not match | 5 హామీలు సరిపోలడం లేదు |
+| We are not sure about 5 promises | 5 హామీల గురించి మాకు కచ్చితంగా తెలియదు |
 | We found no mismatch | తేడా ఏదీ కనిపించలేదు |
 | We found no clear promises | స్పష్టమైన హామీలు కనిపించలేదు |
 | days left to cancel | రోజుల్లోపు రద్దు చేసుకోవచ్చు |
@@ -79,7 +80,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | రోజుల్లోపు రద్దు చేసుకోవచ్చు, పాలసీ అందిన తేదీ నుంచి |
 | Check the cancel period | రద్దు గడువు తెలుసుకోండి |
 | We could not find it in this policy. Ask the insurer today. | ఇది ఈ పాలసీలో మాకు కనిపించలేదు. ఈ రోజే కంపెనీని అడగండి. |
-| Listen in Telugu | తెలుగులో వినండి |
+| Listen in English | తెలుగులో వినండి |
 | Share with family | కుటుంబంతో పంచుకోండి |
 | In Telugu | తెలుగులో |
 | Said and signed, side by side | చెప్పింది, సంతకం చేసింది పక్కపక్కన |

@@ -373,6 +373,7 @@ def translate(text: str, language: str) -> str:
 
 
 VOICES = {
+    "en": "neha_en_customer",
     "te": "kavitha_te_conversation",
     "hi": "ritu_hi_conversation",
     "ta": "gokul_ta_narration",

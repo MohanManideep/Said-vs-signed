@@ -71,6 +71,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | You | ನೀವು |
 | Speaker | ವ್ಯಕ್ತಿ |
 | 5 promises do not match | 5 ಭರವಸೆಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ |
+| We are not sure about 5 promises | 5 ಭರವಸೆಗಳ ಬಗ್ಗೆ ನಮಗೆ ಖಚಿತವಿಲ್ಲ |
 | We found no mismatch | ಯಾವ ವ್ಯತ್ಯಾಸವೂ ಕಾಣಲಿಲ್ಲ |
 | We found no clear promises | ಸ್ಪಷ್ಟವಾದ ಭರವಸೆಗಳು ಕಾಣಲಿಲ್ಲ |
 | days left to cancel | ದಿನಗಳ ಒಳಗೆ ರದ್ದು ಮಾಡಬಹುದು |
@@ -80,7 +81,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | days to cancel after you receive the policy | ದಿನಗಳ ಒಳಗೆ ರದ್ದು ಮಾಡಬಹುದು, ಪಾಲಿಸಿ ಸಿಕ್ಕ ದಿನಾಂಕದಿಂದ |
 | Check the cancel period | ರದ್ದು ಮಾಡುವ ಅವಧಿಯನ್ನು ತಿಳಿದುಕೊಳ್ಳಿ |
 | We could not find it in this policy. Ask the insurer today. | ಇದು ಈ ಪಾಲಿಸಿಯಲ್ಲಿ ನಮಗೆ ಸಿಗಲಿಲ್ಲ. ಇವತ್ತೇ ಕಂಪನಿಯನ್ನು ಕೇಳಿ. |
-| Listen in Telugu | ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ |
+| Listen in English | ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ |
 | Share with family | ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ |
 | In Telugu | ಕನ್ನಡದಲ್ಲಿ |
 | Said and signed, side by side | ಹೇಳಿದ್ದು ಮತ್ತು ಸಹಿ ಮಾಡಿದ್ದು, ಅಕ್ಕಪಕ್ಕದಲ್ಲಿ |
