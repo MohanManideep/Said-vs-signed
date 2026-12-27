@@ -28,7 +28,8 @@ MAX_TRY_SECONDS = 29  # Saaras answers at once only below 30 seconds
 KEEP_SECONDS = 3600
 AUDIO = {".mp3", ".wav", ".m4a", ".mp4", ".aac", ".ogg", ".opus", ".webm", ".amr", ".flac"}
 
-Spoken = Literal["te", "hi", "ta", "kn", "ml", "mr", "bn", "gu", "pa", "or"]  # languages for calls, translations and voices; English needs none of these
+Spoken = Literal["te", "hi", "ta", "kn", "ml", "mr", "bn", "gu", "pa", "or"]  # languages with a sample call, translations and a voice
+Heard = Spoken | Literal["en"]
 
 # Results live in memory for an hour. Nothing is written to a database.
 _jobs: dict[str, dict] = {}
@@ -53,9 +54,10 @@ def _start(work) -> dict:
     """work(report) runs in the background. It may call report(step=[done, total]) for the page to show."""
     job_id = uuid.uuid4().hex
     with _lock:
-        for old in [k for k, v in _jobs.items() if time.time() - v["created"] > KEEP_SECONDS]:
-            del _jobs[old]
-        _jobs[job_id] = {"status": "running", "created": time.time(), "progress": {}}
+        _jobs[job_id] = {"status": "running", "progress": {}}
+    forget = threading.Timer(KEEP_SECONDS, _jobs.pop, (job_id, None))
+    forget.daemon = True
+    forget.start()
 
     def report(**steps):
         with _lock:
@@ -169,12 +171,12 @@ def sample_promises(language: Spoken):
 @app.post("/api/try")
 async def try_promise(
     request: Request,
-    spoken: Spoken | Literal["en"] = Form("te"),
+    spoken: Heard = Form("te"),
     promise: int | None = Form(None),
     typed: str = Form("", max_length=300),
     audio: UploadFile | None = File(None),
 ):
-    """Be the agent: one promise against the sample policy. A promise from the sample call is free."""
+    """One promise against the sample policy. A promise from the sample call is free."""
     language = "te" if spoken == "en" else spoken
     if promise is not None:
         result = samples.result(language)
@@ -220,7 +222,7 @@ async def read(
     audio: UploadFile | None = File(None),
     source: Literal["recording", "retelling"] = Form("recording"),
     typed: str = Form("", max_length=20_000),
-    spoken: Spoken = Form("te"),
+    spoken: Heard = Form("te"),
 ):
     _need_key()
     pdf = await _policy_pdf(policy)
@@ -291,7 +293,7 @@ class CheckRequest(BaseModel):
     lines: list[Line] = Field(min_length=1, max_length=2000)
     pages: list[Page] = Field(min_length=1, max_length=MAX_PAGES)
     source: Literal["recording", "retelling"]
-    spoken: Spoken = "te"
+    spoken: Heard = "te"
     received: date | None = None
     sample: bool = False
 
@@ -302,8 +304,9 @@ def check(request: CheckRequest, visit: Request):
     if request.received and request.received > today:
         raise HTTPException(400, "The date you received the policy cannot be in the future.")
     data = request.model_dump()
-    unchanged = [x["text"] for x in data["lines"]] == [x["text"] for x in samples.conversation(request.spoken)]
-    prepared = request.sample and (unchanged or not sarvam_api.has_key())
+    sample = request.sample and request.spoken != "en" and samples.conversation(request.spoken)
+    unchanged = sample and [x["text"] for x in data["lines"]] == [x["text"] for x in sample]
+    prepared = bool(sample) and (unchanged or not sarvam_api.has_key())
     if prepared:
         # The saved answers fit only the unchanged sample. They cost nothing, so the sample always works.
         lines, pages, ask = samples.conversation(request.spoken), samples.pages(), samples.answers(request.spoken)

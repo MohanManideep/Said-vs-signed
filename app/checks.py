@@ -171,7 +171,8 @@ def _find_promises(ask, lines: list[dict], source: str, spoken: str = "te") -> l
     parts = dict(enumerate((part for line in lines for part in _split_line(line)), 1))
     kind = "a recording of the sale" if source == "recording" else "the buyer's own retelling"
 
-    find_promises = prompts.FIND_PROMISES.format(spoken=prompts.LANGUAGE_NAMES[spoken])
+    find_promises = prompts.FIND_PROMISES.format(
+        spoken="English" if spoken == "en" else f"{prompts.LANGUAGE_NAMES[spoken]} mixed with English")
 
     def look(first):
         last = min(first + LINES_AT_ONCE - 1, len(parts))
@@ -304,11 +305,11 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
 
     def judge(promise):
         years, said = facts.get("paying_years"), promise["said_paying_years"]
-        finding = {"promise": promise, "check": promise["check"]}
+        finding = {"promise": promise, "check": promise["check"], "by": "readers"}
         if promise["check"] == "payment_years" and said is not None and years:
             # Two verified numbers: compare them in code, without the model.
             verdict, clause = "agrees" if said == years["value"] else "differs", years["clause"]
-            finding["policy_years"] = int(years["value"])
+            finding |= {"policy_years": int(years["value"]), "by": "years"}
         else:
             verdict, clause = compare(promise)
             if verdict == "differs" and said and years and said != years["value"] and years["value"] in numbers(clause["quote"]):
@@ -338,7 +339,7 @@ def translations(ask, machine, findings: list[dict], spoken: str, language: str)
     """
     wanted = {f["clause"]["quote"]: "clause" for f in findings if f["clause"]}
     if spoken != language:
-        wanted |= {f["promise"]["quote"]: "promise" for f in findings if written_in(f["promise"]["quote"])}
+        wanted |= {f["promise"]["quote"]: "promise" for f in findings if spoken == "en" or written_in(f["promise"]["quote"])}
 
     def by_model(kind, number, text, think):
         reply = ask(f"{kind}:{language}:{number}", prompts.translate(kind, language), text, prompts.TRANSLATION_SCHEMA, think=think) or {}

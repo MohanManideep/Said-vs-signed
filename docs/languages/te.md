@@ -119,9 +119,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add what the agent said. | ఏజెంట్ చెప్పింది ఇవ్వండి. |
 | Everything in one PDF | అన్నీ ఒకే PDF లో |
 | What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | ఎప్పుడు ఏం చెప్పారో, పాలసీ షరతులు, మీ లేఖ, గుర్తు పెట్టిన పాలసీ పేజీలు అన్నీ ఇందులో ఉంటాయి. దీన్ని కంపెనీకి పంపండి. |
-| Be the agent | మీరే ఏజెంట్ అవ్వండి |
-| Promise something. A sample policy answers in seconds. | ఏదైనా హామీ ఇవ్వండి. నమూనా పాలసీ కొన్ని సెకన్లలో జవాబు ఇస్తుంది. |
-| Or make your own promise | లేదా మీ సొంత హామీ ఇవ్వండి |
+| Did your agent say one of these? | మీ ఏజెంట్ వీటిలో ఏదైనా చెప్పారా? |
+| Tap a promise. A made-up policy answers in seconds. | ఒక హామీని నొక్కండి. ఒక కల్పిత పాలసీ కొన్ని సెకన్లలో జవాబు ఇస్తుంది. |
+| Or type a promise you heard | లేదా మీరు విన్న హామీ టైప్ చేయండి |
 | Check it | పరిశీలించండి |
 | Looking in the policy… | పాలసీలో చూస్తున్నాం… |
 | Check your own policy | మీ సొంత పాలసీ పరిశీలించండి |
@@ -130,8 +130,29 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | only 5 is guaranteed | గ్యారంటీ 5 మాత్రమే |
 | not in the policy | పాలసీలో లేదు |
 | This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | ఈ పాలసీలో 5 రోజులు అని ఉంది. కానీ 2024 నిబంధనల ప్రకారం కొత్త లైఫ్ పాలసీకి 30 రోజులు ఉంటాయి. మీకు ఏది వర్తిస్తుందో కంపెనీని అడగండి. |
-| Matches, and what we are not sure about | సరిపోయినవి, మాకు కచ్చితంగా తెలియనివి |
 | The whole call | పూర్తి కాల్ |
+| MP3, M4A, WAV, AMR, OGG and other common types. Up to 20 minutes and 50 MB. | MP3, M4A, WAV, AMR, OGG వంటి ఫైళ్లు. గరిష్ఠంగా 20 నిమిషాలు, 50 MB. |
+| Up to 100 pages and 50 MB. | గరిష్ఠంగా 100 పేజీలు, 50 MB. |
+| What happens to your files | మీ ఫైళ్లు ఏమవుతాయి? |
+| Sarvam’s privacy policy | Sarvam ప్రైవసీ పాలసీ |
+| This app does not save your files. It keeps the result in memory for an hour at most, then deletes it. | ఈ యాప్ మీ ఫైళ్లను సేవ్ చేయదు. ఫలితం గరిష్ఠంగా ఒక గంట మెమరీలో ఉంటుంది, తర్వాత తొలగిపోతుంది. |
+| Sarvam AI’s models read your files. Sarvam may keep copies for a time and may use them to improve its models. We cannot delete those copies from here. | Sarvam AI మోడల్స్ మీ ఫైళ్లు చదువుతాయి. Sarvam కొంతకాలం కాపీలు ఉంచుకోవచ్చు, తన మోడల్స్ మెరుగుపరచడానికి వాడవచ్చు. ఆ కాపీలను మేము ఇక్కడి నుంచి తొలగించలేం. |
+| The check does not need your name, phone number or policy number. You can cover them in the photos. | పరిశీలనకు మీ పేరు, ఫోన్ నంబర్, పాలసీ నంబర్ అవసరం లేదు. ఫోటోల్లో వాటిని కప్పేయవచ్చు. |
+| How we worked this out | ఇది ఎలా లెక్కించాం |
+| You received the policy on [1]. Page [3] gives you [2] days from then. | పాలసీ మీకు [1] న అందింది. [3]వ పేజీ ప్రకారం అప్పటి నుంచి [2] రోజులు ఉంటాయి. |
+| Think of a savings account where you pay in the same amounts on the same dates. This is the yearly interest it would need to reach [1] after [2] years. That amount is on page [3]. Our own code does this sum, not the AI. | ఇవే మొత్తాలు, ఇవే తేదీల్లో ఒక సేవింగ్స్ ఖాతాలో వేశారనుకోండి. [2] సంవత్సరాల తర్వాత [1] రావాలంటే ఏటా ఇంత వడ్డీ కావాలి. ఆ మొత్తం [3]వ పేజీలో ఉంది. ఈ లెక్క చేసేది మా కోడ్, AI కాదు. |
+| Promises that match | సరిపోయిన హామీలు |
+| What we are not sure about | మాకు కచ్చితంగా తెలియనివి |
+| Our code compared the number of years in both. | రెండింటిలోని సంవత్సరాల సంఖ్యను మా కోడ్ పోల్చింది. |
+| Two separate AI checks pointed to this clause. | విడివిడిగా చేసిన రెండు AI పరిశీలనలు ఈ నిబంధననే చూపాయి. |
+| We searched the whole policy three times and did not find it. | పాలసీ మొత్తం మూడుసార్లు వెతికాం. ఇది కనిపించలేదు. |
+| The policy does not settle this clearly. Ask the company in writing before you rely on it. | పాలసీలో దీనికి స్పష్టమైన సమాధానం లేదు. దీన్ని నమ్మే ముందు కంపెనీని రాతపూర్వకంగా అడగండి. |
+| Opening the page… | పేజీ తెరుస్తున్నాం… |
+| Need help? | సహాయం కావాలా? |
+| For a problem with your policy, write to the insurance company first. If that does not help, complain to the regulator, IRDAI. Call 155255 or 1800 4254 732 (free), or use its website: | పాలసీతో సమస్య ఉంటే ముందు ఇన్సూరెన్స్ కంపెనీకి రాయండి. ఫలితం లేకపోతే నియంత్రణ సంస్థ IRDAI కి ఫిర్యాదు చేయండి. 155255 లేదా 1800 4254 732 కు ఉచితంగా కాల్ చేయండి, లేదా వెబ్‌సైట్ వాడండి: |
+| Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ఈ యాప్‌లో పొరపాటు కనిపించిందా? GitHub లో చెప్పండి. అక్కడ రాసింది ఎవరైనా చదవగలరు, కాబట్టి వ్యక్తిగత వివరాలు రాయకండి: |
+| Write to us | మాకు రాయండి |
+| This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ఇది ఒక స్వతంత్ర హ్యాకథాన్ ప్రాజెక్ట్. ఏ ఇన్సూరెన్స్ కంపెనీతోనూ, IRDAI తోనూ దీనికి సంబంధం లేదు. |
 
 ## Error messages
 

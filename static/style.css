@@ -81,12 +81,16 @@ blockquote { margin: 0; font-size: 1.1875rem; overflow-wrap: anywhere; }
 .english { margin: .6rem 0 0; color: var(--soft); }
 .translated { margin: .9rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
 .translated small { display: block; color: var(--soft); font-size: .9375rem; }
+.why { margin: .6rem 0 0; color: var(--soft); font-size: .9375rem; }
 .empty { border: 1px dashed var(--soft); border-left-width: 0; }
 .see { margin-top: 1rem; }
 dialog { width: min(52rem, 100% - 1.5rem); max-height: 92dvh; border: 0; border-radius: 8px; padding: 1rem; color: inherit; }
 dialog::backdrop { background: #14302bb3; }
 dialog .where { position: sticky; top: -1rem; z-index: 1; background: var(--paper); padding: .5rem 0; font-size: 1.0625rem; }
 .sheet { position: relative; border: 1px solid var(--line); }
+.sheet:has(.wait) { min-height: 60dvh; }
+.sheet:has(.wait) canvas { visibility: hidden; position: absolute; }
+.wait { padding: 2rem 1rem; text-align: center; max-width: none; }
 .sheet canvas { display: block; width: 100%; height: auto; }
 .mark-box { position: absolute; background: #f2b01e59; outline: 3px solid var(--said-line); outline-offset: 3px; }
 .ticks { list-style: none; padding: 0; }
@@ -120,6 +124,14 @@ details > .finding:first-of-type { margin-top: .5rem; }
 .steps li { padding: .5rem 0; }
 .steps .done span::after { content: " ✓"; font-weight: 700; }
 .steps progress { display: block; width: 100%; height: .5rem; margin-top: .35rem; accent-color: var(--ink); }
+a { color: inherit; }
+.privacy { margin-top: 1.5rem; }
+.privacy h3 { margin-bottom: .5rem; }
+.privacy ul { margin: 0 0 .5rem; padding-left: 1.25rem; max-width: 65ch; }
+.privacy li { margin-bottom: .35rem; }
+.how { border: 0; margin-top: .75rem; }
+.how summary { font-size: 1rem; font-weight: 500; padding: .6rem 0; text-decoration: underline; text-underline-offset: 3px; }
+footer details { margin: 0 0 1rem; border-top: 0; color: var(--ink); }
 footer { padding: 3rem 0 2rem; color: var(--soft); font-size: .9375rem; }
 @media (max-width: 26rem) {
   header { flex-wrap: nowrap; gap: .25rem; }

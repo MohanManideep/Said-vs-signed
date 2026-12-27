@@ -119,9 +119,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add what the agent said. | ଏଜେଣ୍ଟ କଣ କହିଲେ ତାହା ଦିଅନ୍ତୁ। |
 | Everything in one PDF | ସବୁକିଛି ଗୋଟିଏ PDF ରେ |
 | What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | କେବେ କଣ କୁହାଗଲା, ପଲିସିର ସର୍ତ୍ତ, ଆପଣଙ୍କ ଚିଠି, ଏବଂ ଚିହ୍ନିତ ପଲିସି ପୃଷ୍ଠା, ସବୁ ଏଥିରେ ଅଛି। ଏହାକୁ କମ୍ପାନୀକୁ ପଠାନ୍ତୁ। |
-| Be the agent | ଆପଣ ନିଜେ ଏଜେଣ୍ଟ ହୁଅନ୍ତୁ |
-| Promise something. A sample policy answers in seconds. | ଗୋଟିଏ ପ୍ରତିଶ୍ରୁତି ଦିଅନ୍ତୁ। ନମୁନା ପଲିସି କିଛି ସେକେଣ୍ଡରେ ଉତ୍ତର ଦେବ। |
-| Or make your own promise | କିମ୍ବା ନିଜର ପ୍ରତିଶ୍ରୁତି ଦିଅନ୍ତୁ |
+| Did your agent say one of these? | ଆପଣଙ୍କ ଏଜେଣ୍ଟ ଏଥିରୁ କିଛି କହିଥିଲେ କି? |
+| Tap a promise. A made-up policy answers in seconds. | ଗୋଟିଏ ପ୍ରତିଶ୍ରୁତି ଉପରେ ଟାପ୍ କରନ୍ତୁ। ଏକ କାଳ୍ପନିକ ପଲିସି କିଛି ସେକେଣ୍ଡରେ ଉତ୍ତର ଦେବ। |
+| Or type a promise you heard | କିମ୍ବା ଆପଣ ଶୁଣିଥିବା ପ୍ରତିଶ୍ରୁତି ଲେଖନ୍ତୁ |
 | Check it | ଯାଞ୍ଚ କରନ୍ତୁ |
 | Looking in the policy… | ପଲିସିରେ ଦେଖାଯାଉଛି… |
 | Check your own policy | ନିଜ ପଲିସି ଯାଞ୍ଚ କରନ୍ତୁ |
@@ -130,8 +130,29 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | only 5 is guaranteed | ଗ୍ୟାରେଣ୍ଟି କେବଳ 5 |
 | not in the policy | ପଲିସିରେ ନାହିଁ |
 | This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | ଏହି ପଲିସିରେ 5 ଦିନ ଲେଖା ଅଛି, କିନ୍ତୁ 2024 ନିୟମ ଅନୁସାରେ ନୂଆ ଲାଇଫ୍ ପଲିସିରେ 30 ଦିନ ମିଳେ। ଆପଣଙ୍କ ପାଇଁ କେଉଁଟି ଲାଗୁ, କମ୍ପାନୀକୁ ପଚାରନ୍ତୁ। |
-| Matches, and what we are not sure about | ଯାହା ମେଳ ଖାଏ, ଏବଂ ଯାହା ବିଷୟରେ ଆମେ ନିଶ୍ଚିତ ନୋହୁଁ |
 | The whole call | ପୂରା କଲ୍ |
+| MP3, M4A, WAV, AMR, OGG and other common types. Up to 20 minutes and 50 MB. | MP3, M4A, WAV, AMR, OGG ଭଳି ଫାଇଲ୍। ସର୍ବାଧିକ 20 ମିନିଟ୍ ଓ 50 MB। |
+| Up to 100 pages and 50 MB. | ସର୍ବାଧିକ 100 ପୃଷ୍ଠା ଓ 50 MB। |
+| What happens to your files | ଆପଣଙ୍କ ଫାଇଲ୍‌ର କ'ଣ ହୁଏ? |
+| Sarvam’s privacy policy | Sarvam ର ପ୍ରାଇଭେସି ପଲିସି |
+| This app does not save your files. It keeps the result in memory for an hour at most, then deletes it. | ଏହି ଆପ୍ ଆପଣଙ୍କ ଫାଇଲ୍ ସେଭ୍ କରେ ନାହିଁ। ଫଳାଫଳ ସର୍ବାଧିକ ଏକ ଘଣ୍ଟା ମେମୋରିରେ ରହେ, ତା'ପରେ ଲିଭିଯାଏ। |
+| Sarvam AI’s models read your files. Sarvam may keep copies for a time and may use them to improve its models. We cannot delete those copies from here. | Sarvam AI ର ମଡେଲ୍ ଆପଣଙ୍କ ଫାଇଲ୍ ପଢ଼େ। Sarvam କିଛି ସମୟ କପି ରଖିପାରେ ଓ ନିଜ ମଡେଲ୍ ଉନ୍ନତ କରିବାକୁ ବ୍ୟବହାର କରିପାରେ। ସେହି କପି ଆମେ ଏଠାରୁ ଲିଭାଇ ପାରିବୁ ନାହିଁ। |
+| The check does not need your name, phone number or policy number. You can cover them in the photos. | ଯାଞ୍ଚ ପାଇଁ ଆପଣଙ୍କ ନାମ, ଫୋନ୍ ନମ୍ବର କିମ୍ବା ପଲିସି ନମ୍ବର ଦରକାର ନାହିଁ। ଫଟୋରେ ସେଗୁଡ଼ିକ ଘୋଡ଼ାଇ ପାରିବେ। |
+| How we worked this out | ଏହା ଆମେ କିପରି ହିସାବ କଲୁ |
+| You received the policy on [1]. Page [3] gives you [2] days from then. | ପଲିସି ଆପଣଙ୍କୁ [1] ରେ ମିଳିଲା। ପୃଷ୍ଠା [3] ଅନୁସାରେ ସେହି ଦିନଠାରୁ [2] ଦିନ ମିଳେ। |
+| Think of a savings account where you pay in the same amounts on the same dates. This is the yearly interest it would need to reach [1] after [2] years. That amount is on page [3]. Our own code does this sum, not the AI. | ଭାବନ୍ତୁ, ଆପଣ ଏହି ଟଙ୍କା ଏହି ତାରିଖରେ ଏକ ସଞ୍ଚୟ ଖାତାରେ ଜମା କରୁଛନ୍ତି। [2] ବର୍ଷ ପରେ [1] ପାଇବାକୁ ହେଲେ ସେହି ଖାତା ବର୍ଷକୁ ଏତିକି ସୁଧ ଦେବା ଦରକାର। ସେହି ଟଙ୍କା ପୃଷ୍ଠା [3] ରେ ଅଛି। ଏହି ହିସାବ ଆମ କୋଡ୍ କରେ, AI ନୁହେଁ। |
+| Promises that match | ମେଳ ଖାଉଥିବା ପ୍ରତିଶ୍ରୁତି |
+| What we are not sure about | ଯାହା ବିଷୟରେ ଆମେ ନିଶ୍ଚିତ ନୁହଁ |
+| Our code compared the number of years in both. | ଦୁଇଟିରେ ଥିବା ବର୍ଷ ସଂଖ୍ୟାକୁ ଆମ କୋଡ୍ ତୁଳନା କଲା। |
+| Two separate AI checks pointed to this clause. | ଅଲଗା ଅଲଗା କରାଯାଇଥିବା ଦୁଇଟି AI ଯାଞ୍ଚ ଏହି ସର୍ତ୍ତକୁ ଦେଖାଇଲା। |
+| We searched the whole policy three times and did not find it. | ଆମେ ପୂରା ପଲିସି ତିନି ଥର ଖୋଜିଲୁ। ଏହା ମିଳିଲା ନାହିଁ। |
+| The policy does not settle this clearly. Ask the company in writing before you rely on it. | ପଲିସିରୁ ଏହା ସ୍ପଷ୍ଟ ହୁଏ ନାହିଁ। ଏହା ଉପରେ ଭରସା କରିବା ପୂର୍ବରୁ କମ୍ପାନୀକୁ ଲେଖି ପଚାରନ୍ତୁ। |
+| Opening the page… | ପୃଷ୍ଠା ଖୋଲୁଛି… |
+| Need help? | ସାହାଯ୍ୟ ଦରକାର? |
+| For a problem with your policy, write to the insurance company first. If that does not help, complain to the regulator, IRDAI. Call 155255 or 1800 4254 732 (free), or use its website: | ପଲିସିରେ ସମସ୍ୟା ଥିଲେ ପ୍ରଥମେ ବୀମା କମ୍ପାନୀକୁ ଲେଖନ୍ତୁ। କାମ ନ ହେଲେ ବୀମା ନିୟାମକ IRDAI ପାଖରେ ଅଭିଯୋଗ କରନ୍ତୁ। 155255 କିମ୍ବା 1800 4254 732 କୁ ମାଗଣାରେ ଫୋନ୍ କରନ୍ତୁ, କିମ୍ବା ୱେବସାଇଟ୍ ଦେଖନ୍ତୁ: |
+| Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ଏହି ଆପ୍‌ରେ ଭୁଲ୍ ମିଳିଲା? GitHub ରେ ଜଣାନ୍ତୁ। ସେଠାରେ ଲେଖା ଯେ କେହି ପଢ଼ିପାରିବେ, ତେଣୁ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଲେଖନ୍ତୁ ନାହିଁ: |
+| Write to us | ଆମକୁ ଲେଖନ୍ତୁ |
+| This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ଏହା ଏକ ସ୍ୱାଧୀନ ହ୍ୟାକାଥନ୍ ପ୍ରୋଜେକ୍ଟ। କୌଣସି ବୀମା କମ୍ପାନୀ କିମ୍ବା IRDAI ସହ ଏହାର ସମ୍ପର୍କ ନାହିଁ। |
 
 ## Error messages
 

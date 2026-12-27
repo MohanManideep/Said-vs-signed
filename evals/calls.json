@@ -682,5 +682,81 @@
    "ଦୁଇ ବର୍ଷ ଦେବା ପରେ surrender କଲେ ଦେଇଥିବା ଟଙ୍କାର ତିରିଶ ପ୍ରତିଶତ ହିଁ ମିଳିବ।",
    "ଘରେ କଥା ହୋଇ ଧୀରେସୁସ୍ଥେ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ।"
   ]
+ },
+ "en": {
+  "sale": [
+   {
+    "speaker": "0",
+    "start": 0.01,
+    "end": 5.03,
+    "text": "Hello, I am calling from Sample Life. We have a very good savings policy for you."
+   },
+   {
+    "speaker": "1",
+    "start": 5.63,
+    "end": 8.47,
+    "text": "Tell me how many times do I have to pay."
+   },
+   {
+    "speaker": "0",
+    "start": 9.07,
+    "end": 13.31,
+    "text": "Just pay 1 lakh rupees once. You do not have to pay again."
+   },
+   {
+    "speaker": "1",
+    "start": 13.89,
+    "end": 16.01,
+    "text": "And how much will I get back?"
+   },
+   {
+    "speaker": "0",
+    "start": 16.61,
+    "end": 19.63,
+    "text": "Your money will double, and that is guaranteed."
+   },
+   {
+    "speaker": "1",
+    "start": 20.23,
+    "end": 22.65,
+    "text": "What if I need the money in between?"
+   },
+   {
+    "speaker": "0",
+    "start": 23.27,
+    "end": 28.23,
+    "text": "Take out the full amount whenever you want. Not even one rupee will be cut."
+   },
+   {
+    "speaker": "1",
+    "start": 28.83,
+    "end": 30.43,
+    "text": "Is there any other benefit?"
+   },
+   {
+    "speaker": "0",
+    "start": 31.11,
+    "end": 36.99,
+    "text": "Yes, within one month of taking the policy, we will also give you a loan of five lakhs without interest."
+   },
+   {
+    "speaker": "1",
+    "start": 37.59,
+    "end": 39.19,
+    "text": "Is there life cover also?"
+   },
+   {
+    "speaker": "0",
+    "start": 39.85,
+    "end": 42.71,
+    "text": "Yes, there is a life cover of ten lakhs."
+   }
+  ],
+  "honest": [
+   "In this policy you pay one lakh rupees every year, for ten years.",
+   "After twenty years you will get twelve lakhs guaranteed. The bonus is not guaranteed.",
+   "If you surrender after paying for two years, you get back only thirty percent of what you paid.",
+   "Talk it over at home and decide without any hurry."
+  ]
  }
 }

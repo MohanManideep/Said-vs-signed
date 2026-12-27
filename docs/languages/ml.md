@@ -119,9 +119,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add what the agent said. | ഏജന്റ് പറഞ്ഞത് തരൂ. |
 | Everything in one PDF | എല്ലാം ഒറ്റ PDF-ൽ |
 | What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | എപ്പോൾ എന്തു പറഞ്ഞു, പോളിസിയിലെ വ്യവസ്ഥകൾ, നിങ്ങളുടെ കത്ത്, അടയാളമിട്ട പോളിസി പേജുകൾ എന്നിവയെല്ലാം ഇതിലുണ്ട്. ഇത് കമ്പനിക്ക് അയയ്ക്കൂ. |
-| Be the agent | നിങ്ങൾ തന്നെ ഏജന്റ് ആകൂ |
-| Promise something. A sample policy answers in seconds. | എന്തെങ്കിലും ഒരു വാഗ്ദാനം നൽകൂ. മാതൃകാ പോളിസി സെക്കൻഡുകൾക്കുള്ളിൽ മറുപടി തരും. |
-| Or make your own promise | അല്ലെങ്കിൽ നിങ്ങളുടെ സ്വന്തം വാഗ്ദാനം നൽകൂ |
+| Did your agent say one of these? | നിങ്ങളുടെ ഏജന്റ് ഇതിൽ ഏതെങ്കിലും പറഞ്ഞോ? |
+| Tap a promise. A made-up policy answers in seconds. | ഒരു വാഗ്ദാനത്തിൽ തൊടൂ. ഒരു സാങ്കൽപ്പിക പോളിസി സെക്കൻഡുകൾക്കുള്ളിൽ മറുപടി തരും. |
+| Or type a promise you heard | അല്ലെങ്കിൽ നിങ്ങൾ കേട്ട വാഗ്ദാനം എഴുതൂ |
 | Check it | പരിശോധിക്കൂ |
 | Looking in the policy… | പോളിസിയിൽ നോക്കുന്നു… |
 | Check your own policy | നിങ്ങളുടെ പോളിസി പരിശോധിക്കൂ |
@@ -130,8 +130,29 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | only 5 is guaranteed | ഗ്യാരന്റി 5 മാത്രം |
 | not in the policy | പോളിസിയിൽ ഇല്ല |
 | This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | ഈ പോളിസിയിൽ 5 ദിവസം എന്നാണുള്ളത്. എന്നാൽ 2024-ലെ നിയമമനുസരിച്ച് പുതിയ ലൈഫ് പോളിസിക്ക് 30 ദിവസം കിട്ടും. നിങ്ങൾക്ക് ഏതാണ് ബാധകമെന്ന് കമ്പനിയോട് ചോദിക്കൂ. |
-| Matches, and what we are not sure about | ഒത്തുപോകുന്നവയും ഞങ്ങൾക്ക് ഉറപ്പില്ലാത്തവയും |
 | The whole call | മുഴുവൻ കോൾ |
+| MP3, M4A, WAV, AMR, OGG and other common types. Up to 20 minutes and 50 MB. | MP3, M4A, WAV, AMR, OGG പോലുള്ള ഫയലുകൾ. പരമാവധി 20 മിനിറ്റ്, 50 MB. |
+| Up to 100 pages and 50 MB. | പരമാവധി 100 പേജ്, 50 MB. |
+| What happens to your files | നിങ്ങളുടെ ഫയലുകൾക്ക് എന്ത് സംഭവിക്കും? |
+| Sarvam’s privacy policy | Sarvam സ്വകാര്യതാ നയം |
+| This app does not save your files. It keeps the result in memory for an hour at most, then deletes it. | ഈ ആപ്പ് നിങ്ങളുടെ ഫയലുകൾ സൂക്ഷിക്കുന്നില്ല. ഫലം പരമാവധി ഒരു മണിക്കൂർ മെമ്മറിയിൽ ഉണ്ടാകും, പിന്നെ മായ്ക്കപ്പെടും. |
+| Sarvam AI’s models read your files. Sarvam may keep copies for a time and may use them to improve its models. We cannot delete those copies from here. | Sarvam AI മോഡലുകൾ നിങ്ങളുടെ ഫയലുകൾ വായിക്കുന്നു. Sarvam കുറച്ചുകാലം പകർപ്പുകൾ സൂക്ഷിക്കാം, സ്വന്തം മോഡലുകൾ മെച്ചപ്പെടുത്താൻ ഉപയോഗിക്കുകയും ചെയ്യാം. ആ പകർപ്പുകൾ ഇവിടെ നിന്ന് മായ്ക്കാൻ ഞങ്ങൾക്ക് കഴിയില്ല. |
+| The check does not need your name, phone number or policy number. You can cover them in the photos. | പരിശോധനയ്ക്ക് നിങ്ങളുടെ പേരോ ഫോൺ നമ്പറോ പോളിസി നമ്പറോ വേണ്ട. ഫോട്ടോയിൽ അവ മറയ്ക്കാം. |
+| How we worked this out | ഇത് എങ്ങനെ കണക്കാക്കി |
+| You received the policy on [1]. Page [3] gives you [2] days from then. | പോളിസി നിങ്ങൾക്ക് [1]-ന് കിട്ടി. പേജ് [3] അനുസരിച്ച് അന്നുമുതൽ [2] ദിവസമുണ്ട്. |
+| Think of a savings account where you pay in the same amounts on the same dates. This is the yearly interest it would need to reach [1] after [2] years. That amount is on page [3]. Our own code does this sum, not the AI. | ഇതേ തുകകൾ ഇതേ തീയതികളിൽ ഒരു സേവിങ്സ് അക്കൗണ്ടിൽ ഇടുന്നുവെന്ന് കരുതൂ. [2] വർഷം കഴിഞ്ഞ് [1] കിട്ടാൻ ആ അക്കൗണ്ട് വർഷം ഇത്ര പലിശ തരണം. ആ തുക പേജ് [3]-ൽ ഉണ്ട്. ഈ കണക്ക് ചെയ്യുന്നത് ഞങ്ങളുടെ കോഡാണ്, AI അല്ല. |
+| Promises that match | പൊരുത്തപ്പെടുന്ന വാഗ്ദാനങ്ങൾ |
+| What we are not sure about | ഞങ്ങൾക്ക് ഉറപ്പില്ലാത്തവ |
+| Our code compared the number of years in both. | രണ്ടിലെയും വർഷങ്ങളുടെ എണ്ണം ഞങ്ങളുടെ കോഡ് താരതമ്യം ചെയ്തു. |
+| Two separate AI checks pointed to this clause. | വെവ്വേറെ നടത്തിയ രണ്ട് AI പരിശോധനകളും ഈ വ്യവസ്ഥയാണ് കാണിച്ചത്. |
+| We searched the whole policy three times and did not find it. | പോളിസി മുഴുവൻ മൂന്ന് തവണ തിരഞ്ഞു. ഇത് കണ്ടില്ല. |
+| The policy does not settle this clearly. Ask the company in writing before you rely on it. | പോളിസിയിൽ ഇതിന് വ്യക്തമായ ഉത്തരമില്ല. ഇത് വിശ്വസിക്കുന്നതിന് മുമ്പ് കമ്പനിയോട് എഴുതി ചോദിക്കൂ. |
+| Opening the page… | പേജ് തുറക്കുന്നു… |
+| Need help? | സഹായം വേണോ? |
+| For a problem with your policy, write to the insurance company first. If that does not help, complain to the regulator, IRDAI. Call 155255 or 1800 4254 732 (free), or use its website: | പോളിസിയിൽ പ്രശ്നമുണ്ടെങ്കിൽ ആദ്യം ഇൻഷുറൻസ് കമ്പനിക്ക് എഴുതൂ. പരിഹാരമായില്ലെങ്കിൽ നിയന്ത്രണ സ്ഥാപനമായ IRDAI-ക്ക് പരാതി നൽകൂ. 155255 അല്ലെങ്കിൽ 1800 4254 732 എന്ന നമ്പറിൽ സൗജന്യമായി വിളിക്കാം, അല്ലെങ്കിൽ വെബ്സൈറ്റ് നോക്കൂ: |
+| Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ഈ ആപ്പിൽ തെറ്റ് കണ്ടോ? GitHub-ൽ പറയൂ. അവിടെ എഴുതുന്നത് ആർക്കും വായിക്കാം, അതിനാൽ സ്വകാര്യ വിവരങ്ങൾ എഴുതരുത്: |
+| Write to us | ഞങ്ങൾക്ക് എഴുതൂ |
+| This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ഇത് ഒരു സ്വതന്ത്ര ഹാക്കത്തോൺ പ്രോജക്റ്റാണ്. ഒരു ഇൻഷുറൻസ് കമ്പനിയുമായോ IRDAI-യുമായോ ബന്ധമില്ല. |
 
 ## Error messages
 

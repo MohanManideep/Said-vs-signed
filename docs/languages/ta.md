@@ -120,9 +120,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add what the agent said. | ஏஜென்ட் சொன்னதைக் கொடுங்கள். |
 | Everything in one PDF | எல்லாம் ஒரே PDF-இல் |
 | What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | எப்போது என்ன சொன்னார்கள், பாலிசி விதிகள், உங்கள் கடிதம், குறியிட்ட பாலிசி பக்கங்கள் எல்லாம் இதில் இருக்கும். இதை நிறுவனத்துக்கு அனுப்புங்கள். |
-| Be the agent | நீங்களே ஏஜென்ட் ஆகுங்கள் |
-| Promise something. A sample policy answers in seconds. | ஏதாவது ஒரு வாக்குறுதி கொடுங்கள். மாதிரி பாலிசி சில நொடிகளில் பதில் சொல்லும். |
-| Or make your own promise | அல்லது உங்கள் சொந்த வாக்குறுதியைக் கொடுங்கள் |
+| Did your agent say one of these? | உங்கள் ஏஜென்ட் இவற்றில் ஏதாவது சொன்னாரா? |
+| Tap a promise. A made-up policy answers in seconds. | ஒரு வாக்குறுதியைத் தட்டுங்கள். ஒரு கற்பனை பாலிசி சில நொடிகளில் பதில் சொல்லும். |
+| Or type a promise you heard | அல்லது நீங்கள் கேட்ட வாக்குறுதியை எழுதுங்கள் |
 | Check it | சரிபாருங்கள் |
 | Looking in the policy… | பாலிசியில் பார்க்கிறோம்… |
 | Check your own policy | உங்கள் பாலிசியைச் சரிபாருங்கள் |
@@ -131,8 +131,29 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | only 5 is guaranteed | உத்தரவாதம் 5 மட்டுமே |
 | not in the policy | பாலிசியில் இல்லை |
 | This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | இந்த பாலிசியில் 5 நாட்கள் என்று உள்ளது. ஆனால் 2024 விதிகளின்படி புதிய லைஃப் பாலிசிக்கு 30 நாட்கள் உண்டு. உங்களுக்கு எது பொருந்தும் என்று நிறுவனத்திடம் கேளுங்கள். |
-| Matches, and what we are not sure about | பொருந்துபவை, எங்களுக்கு உறுதியாகத் தெரியாதவை |
 | The whole call | முழு அழைப்பு |
+| MP3, M4A, WAV, AMR, OGG and other common types. Up to 20 minutes and 50 MB. | MP3, M4A, WAV, AMR, OGG போன்ற கோப்புகள். அதிகபட்சம் 20 நிமிடம், 50 MB. |
+| Up to 100 pages and 50 MB. | அதிகபட்சம் 100 பக்கங்கள், 50 MB. |
+| What happens to your files | உங்கள் கோப்புகள் என்ன ஆகும்? |
+| Sarvam’s privacy policy | Sarvam தனியுரிமைக் கொள்கை |
+| This app does not save your files. It keeps the result in memory for an hour at most, then deletes it. | இந்த ஆப் உங்கள் கோப்புகளைச் சேமிக்காது. முடிவு அதிகபட்சம் ஒரு மணி நேரம் நினைவகத்தில் இருக்கும், பிறகு அழிந்துவிடும். |
+| Sarvam AI’s models read your files. Sarvam may keep copies for a time and may use them to improve its models. We cannot delete those copies from here. | Sarvam AI மாடல்கள் உங்கள் கோப்புகளைப் படிக்கின்றன. Sarvam சில காலம் நகல்களை வைத்திருக்கலாம், தன் மாடல்களை மேம்படுத்தப் பயன்படுத்தலாம். அந்த நகல்களை எங்களால் இங்கிருந்து அழிக்க முடியாது. |
+| The check does not need your name, phone number or policy number. You can cover them in the photos. | சரிபார்க்க உங்கள் பெயர், போன் எண், பாலிசி எண் தேவையில்லை. போட்டோவில் அவற்றை மறைக்கலாம். |
+| How we worked this out | இதை எப்படிக் கணக்கிட்டோம் |
+| You received the policy on [1]. Page [3] gives you [2] days from then. | பாலிசி உங்களுக்கு [1] அன்று கிடைத்தது. பக்கம் [3] படி அன்றிலிருந்து [2] நாட்கள் உண்டு. |
+| Think of a savings account where you pay in the same amounts on the same dates. This is the yearly interest it would need to reach [1] after [2] years. That amount is on page [3]. Our own code does this sum, not the AI. | இதே தொகைகளை இதே தேதிகளில் ஒரு சேமிப்புக் கணக்கில் போடுவதாக நினையுங்கள். [2] ஆண்டுகளுக்குப் பிறகு [1] கிடைக்க, அந்தக் கணக்கு ஆண்டுக்கு இவ்வளவு வட்டி தர வேண்டும். அந்தத் தொகை பக்கம் [3]-இல் உள்ளது. இந்தக் கணக்கைச் செய்வது எங்கள் கோடு, AI அல்ல. |
+| Promises that match | பொருந்தும் வாக்குறுதிகள் |
+| What we are not sure about | எங்களுக்கு உறுதியாகத் தெரியாதவை |
+| Our code compared the number of years in both. | இரண்டிலும் உள்ள ஆண்டுகளை எங்கள் கோடு ஒப்பிட்டது. |
+| Two separate AI checks pointed to this clause. | தனித்தனியாகச் செய்த இரண்டு AI சோதனைகளும் இந்த விதியையே காட்டின. |
+| We searched the whole policy three times and did not find it. | முழு பாலிசியையும் மூன்று முறை தேடினோம். இது கிடைக்கவில்லை. |
+| The policy does not settle this clearly. Ask the company in writing before you rely on it. | பாலிசியில் இதற்குத் தெளிவான பதில் இல்லை. இதை நம்பும் முன் நிறுவனத்திடம் எழுத்தில் கேளுங்கள். |
+| Opening the page… | பக்கம் திறக்கிறது… |
+| Need help? | உதவி வேண்டுமா? |
+| For a problem with your policy, write to the insurance company first. If that does not help, complain to the regulator, IRDAI. Call 155255 or 1800 4254 732 (free), or use its website: | பாலிசியில் பிரச்சினை என்றால் முதலில் காப்பீட்டு நிறுவனத்துக்கு எழுதுங்கள். தீராவிட்டால் ஒழுங்குமுறை அமைப்பான IRDAI-யிடம் புகார் செய்யுங்கள். 155255 அல்லது 1800 4254 732 எண்ணுக்கு இலவசமாக அழைக்கலாம், அல்லது இணையதளம்: |
+| Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | இந்த ஆப்பில் தவறு கண்டீர்களா? GitHub-இல் சொல்லுங்கள். அங்கே எழுதுவதை யாரும் படிக்கலாம், அதனால் சொந்த விவரங்களை எழுதாதீர்கள்: |
+| Write to us | எங்களுக்கு எழுதுங்கள் |
+| This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | இது ஒரு தனிப்பட்ட ஹேக்கத்தான் திட்டம். எந்தக் காப்பீட்டு நிறுவனத்துடனும் IRDAI-யுடனும் தொடர்பில்லை. |
 
 ## Error messages
 

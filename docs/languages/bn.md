@@ -119,9 +119,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add what the agent said. | এজেন্ট কী বলেছে তা দিন। |
 | Everything in one PDF | সবকিছু একটাই PDF-এ |
 | What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | কখন কী বলা হয়েছে, পলিসির শর্ত, আপনার চিঠি, আর দাগ দেওয়া পলিসির পাতা, সব এতে আছে। এটা কোম্পানিকে পাঠান। |
-| Be the agent | আপনিই এজেন্ট হয়ে দেখুন |
-| Promise something. A sample policy answers in seconds. | একটা প্রতিশ্রুতি দিন। নমুনা পলিসি কয়েক সেকেন্ডেই উত্তর দেবে। |
-| Or make your own promise | অথবা নিজের মতো করে প্রতিশ্রুতি দিন |
+| Did your agent say one of these? | আপনার এজেন্ট কি এর কোনোটা বলেছিলেন? |
+| Tap a promise. A made-up policy answers in seconds. | একটা প্রতিশ্রুতিতে ট্যাপ করুন। একটা বানানো পলিসি কয়েক সেকেন্ডেই উত্তর দেবে। |
+| Or type a promise you heard | অথবা আপনি যে প্রতিশ্রুতি শুনেছেন, সেটা লিখুন |
 | Check it | যাচাই করুন |
 | Looking in the policy… | পলিসিতে দেখা হচ্ছে… |
 | Check your own policy | আপনার নিজের পলিসি যাচাই করুন |
@@ -130,8 +130,29 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | only 5 is guaranteed | গ্যারান্টি শুধু 5 |
 | not in the policy | পলিসিতে নেই |
 | This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | এই পলিসিতে 5 দিন লেখা আছে, কিন্তু 2024 সালের নিয়ম অনুযায়ী নতুন লাইফ পলিসিতে 30 দিন পাওয়া যায়। আপনার ক্ষেত্রে কোনটা খাটে, কোম্পানিকে জিজ্ঞেস করুন। |
-| Matches, and what we are not sure about | যেগুলো মিলেছে, আর যেগুলো নিয়ে আমরা নিশ্চিত নই |
 | The whole call | পুরো কল |
+| MP3, M4A, WAV, AMR, OGG and other common types. Up to 20 minutes and 50 MB. | MP3, M4A, WAV, AMR, OGG ধরনের ফাইল। সর্বোচ্চ 20 মিনিট আর 50 MB। |
+| Up to 100 pages and 50 MB. | সর্বোচ্চ 100 পৃষ্ঠা আর 50 MB। |
+| What happens to your files | আপনার ফাইলের কী হয়? |
+| Sarvam’s privacy policy | Sarvam-এর প্রাইভেসি পলিসি |
+| This app does not save your files. It keeps the result in memory for an hour at most, then deletes it. | এই অ্যাপ আপনার ফাইল সেভ করে না। ফলাফল সর্বোচ্চ এক ঘণ্টা মেমোরিতে থাকে, তারপর মুছে যায়। |
+| Sarvam AI’s models read your files. Sarvam may keep copies for a time and may use them to improve its models. We cannot delete those copies from here. | Sarvam AI-এর মডেল আপনার ফাইল পড়ে। Sarvam কিছুদিন কপি রাখতে পারে, আর নিজের মডেল উন্নত করতে ব্যবহার করতে পারে। সেই কপি আমরা এখান থেকে মুছতে পারি না। |
+| The check does not need your name, phone number or policy number. You can cover them in the photos. | যাচাই করতে আপনার নাম, ফোন নম্বর বা পলিসি নম্বর লাগে না। ফোটোতে সেগুলো ঢেকে দিতে পারেন। |
+| How we worked this out | এটা কীভাবে হিসাব করলাম |
+| You received the policy on [1]. Page [3] gives you [2] days from then. | পলিসি আপনি [1] তারিখে পেয়েছেন। পৃষ্ঠা [3] অনুযায়ী সেদিন থেকে [2] দিন সময় আছে। |
+| Think of a savings account where you pay in the same amounts on the same dates. This is the yearly interest it would need to reach [1] after [2] years. That amount is on page [3]. Our own code does this sum, not the AI. | ধরুন, একই টাকা একই তারিখে একটা সেভিংস অ্যাকাউন্টে রাখছেন। [2] বছর পরে [1] পেতে হলে সেই অ্যাকাউন্টকে বছরে এতটা সুদ দিতে হবে। এই টাকার অঙ্ক পৃষ্ঠা [3]-এ আছে। এই হিসাব করে আমাদের কোড, AI নয়। |
+| Promises that match | যেসব প্রতিশ্রুতি মেলে |
+| What we are not sure about | যেগুলো নিয়ে আমরা নিশ্চিত নই |
+| Our code compared the number of years in both. | দুই জায়গার বছরের সংখ্যা আমাদের কোড মিলিয়ে দেখেছে। |
+| Two separate AI checks pointed to this clause. | আলাদাভাবে করা দুটো AI যাচাই এই শর্তটাই দেখিয়েছে। |
+| We searched the whole policy three times and did not find it. | আমরা পুরো পলিসি তিনবার খুঁজেছি। এটা পাইনি। |
+| The policy does not settle this clearly. Ask the company in writing before you rely on it. | পলিসি থেকে এটা পরিষ্কার হয় না। এর ওপর ভরসা করার আগে কোম্পানিকে লিখে জিজ্ঞেস করুন। |
+| Opening the page… | পৃষ্ঠা খুলছে… |
+| Need help? | সাহায্য লাগবে? |
+| For a problem with your policy, write to the insurance company first. If that does not help, complain to the regulator, IRDAI. Call 155255 or 1800 4254 732 (free), or use its website: | পলিসি নিয়ে সমস্যা হলে আগে বিমা কোম্পানিকে লিখুন। কাজ না হলে বিমা নিয়ন্ত্রক IRDAI-এর কাছে অভিযোগ করুন। 155255 বা 1800 4254 732 নম্বরে বিনামূল্যে ফোন করুন, অথবা ওয়েবসাইট দেখুন: |
+| Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | এই অ্যাপে ভুল পেয়েছেন? GitHub-এ জানান। সেখানকার লেখা যে কেউ পড়তে পারে, তাই ব্যক্তিগত তথ্য লিখবেন না: |
+| Write to us | আমাদের লিখুন |
+| This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | এটা একটা স্বাধীন হ্যাকাথন প্রজেক্ট। কোনো বিমা কোম্পানি বা IRDAI-এর সঙ্গে এর সম্পর্ক নেই। |
 
 ## Error messages
 

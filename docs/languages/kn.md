@@ -120,9 +120,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Add what the agent said. | ಏಜೆಂಟ್ ಹೇಳಿದ್ದನ್ನು ಕೊಡಿ. |
 | Everything in one PDF | ಎಲ್ಲವೂ ಒಂದೇ PDF ನಲ್ಲಿ |
 | What was said and when, the clauses, your letter, and the policy pages with the clauses marked. Send it to the company. | ಯಾವಾಗ ಏನು ಹೇಳಿದರು, ಪಾಲಿಸಿಯ ಷರತ್ತುಗಳು, ನಿಮ್ಮ ಪತ್ರ, ಗುರುತು ಹಾಕಿದ ಪಾಲಿಸಿ ಪುಟಗಳು ಎಲ್ಲವೂ ಇದರಲ್ಲಿ ಇರುತ್ತವೆ. ಇದನ್ನು ಕಂಪನಿಗೆ ಕಳುಹಿಸಿ. |
-| Be the agent | ನೀವೇ ಏಜೆಂಟ್ ಆಗಿ |
-| Promise something. A sample policy answers in seconds. | ಏನಾದರೂ ಭರವಸೆ ಕೊಡಿ. ಮಾದರಿ ಪಾಲಿಸಿ ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಉತ್ತರ ಕೊಡುತ್ತದೆ. |
-| Or make your own promise | ಅಥವಾ ನಿಮ್ಮದೇ ಭರವಸೆ ಕೊಡಿ |
+| Did your agent say one of these? | ನಿಮ್ಮ ಏಜೆಂಟ್ ಇವುಗಳಲ್ಲಿ ಏನಾದರೂ ಹೇಳಿದ್ದರಾ? |
+| Tap a promise. A made-up policy answers in seconds. | ಒಂದು ಭರವಸೆಯನ್ನು ಒತ್ತಿ. ಒಂದು ಕಾಲ್ಪನಿಕ ಪಾಲಿಸಿ ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಉತ್ತರ ಕೊಡುತ್ತದೆ. |
+| Or type a promise you heard | ಅಥವಾ ನೀವು ಕೇಳಿದ ಭರವಸೆಯನ್ನು ಬರೆಯಿರಿ |
 | Check it | ಪರಿಶೀಲಿಸಿ |
 | Looking in the policy… | ಪಾಲಿಸಿಯಲ್ಲಿ ನೋಡುತ್ತಿದ್ದೇವೆ… |
 | Check your own policy | ನಿಮ್ಮ ಪಾಲಿಸಿ ಪರಿಶೀಲಿಸಿ |
@@ -131,8 +131,29 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | only 5 is guaranteed | ಗ್ಯಾರಂಟಿ 5 ಮಾತ್ರ |
 | not in the policy | ಪಾಲಿಸಿಯಲ್ಲಿ ಇಲ್ಲ |
 | This policy says 5 days, but by rules from 2024 a new life policy gives 30 days. Ask the company which applies to you. | ಈ ಪಾಲಿಸಿಯಲ್ಲಿ 5 ದಿನ ಎಂದು ಇದೆ. ಆದರೆ 2024ರ ನಿಯಮಗಳ ಪ್ರಕಾರ ಹೊಸ ಲೈಫ್ ಪಾಲಿಸಿಗೆ 30 ದಿನ ಸಿಗುತ್ತದೆ. ನಿಮಗೆ ಯಾವುದು ಅನ್ವಯಿಸುತ್ತದೆ ಎಂದು ಕಂಪನಿಯನ್ನು ಕೇಳಿ. |
-| Matches, and what we are not sure about | ಹೊಂದಿಕೆಯಾದವು, ನಮಗೆ ಖಚಿತವಿಲ್ಲದವು |
 | The whole call | ಪೂರ್ತಿ ಕಾಲ್ |
+| MP3, M4A, WAV, AMR, OGG and other common types. Up to 20 minutes and 50 MB. | MP3, M4A, WAV, AMR, OGG ತರಹದ ಫೈಲ್‌ಗಳು. ಹೆಚ್ಚೆಂದರೆ 20 ನಿಮಿಷ, 50 MB. |
+| Up to 100 pages and 50 MB. | ಹೆಚ್ಚೆಂದರೆ 100 ಪುಟಗಳು, 50 MB. |
+| What happens to your files | ನಿಮ್ಮ ಫೈಲ್‌ಗಳಿಗೆ ಏನಾಗುತ್ತದೆ? |
+| Sarvam’s privacy policy | Sarvam ಗೌಪ್ಯತಾ ನೀತಿ |
+| This app does not save your files. It keeps the result in memory for an hour at most, then deletes it. | ಈ ಆ್ಯಪ್ ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಉಳಿಸುವುದಿಲ್ಲ. ಫಲಿತಾಂಶ ಹೆಚ್ಚೆಂದರೆ ಒಂದು ಗಂಟೆ ಮೆಮರಿಯಲ್ಲಿ ಇರುತ್ತದೆ, ನಂತರ ಅಳಿಸಿಹೋಗುತ್ತದೆ. |
+| Sarvam AI’s models read your files. Sarvam may keep copies for a time and may use them to improve its models. We cannot delete those copies from here. | Sarvam AI ಮಾದರಿಗಳು ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಓದುತ್ತವೆ. Sarvam ಸ್ವಲ್ಪ ಕಾಲ ಪ್ರತಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಬಹುದು ಮತ್ತು ತನ್ನ ಮಾದರಿಗಳನ್ನು ಸುಧಾರಿಸಲು ಬಳಸಬಹುದು. ಆ ಪ್ರತಿಗಳನ್ನು ನಾವು ಇಲ್ಲಿಂದ ಅಳಿಸಲು ಆಗುವುದಿಲ್ಲ. |
+| The check does not need your name, phone number or policy number. You can cover them in the photos. | ಪರಿಶೀಲನೆಗೆ ನಿಮ್ಮ ಹೆಸರು, ಫೋನ್ ನಂಬರ್, ಪಾಲಿಸಿ ನಂಬರ್ ಬೇಕಿಲ್ಲ. ಫೋಟೋದಲ್ಲಿ ಅವನ್ನು ಮುಚ್ಚಬಹುದು. |
+| How we worked this out | ಇದನ್ನು ಹೇಗೆ ಲೆಕ್ಕ ಹಾಕಿದೆವು |
+| You received the policy on [1]. Page [3] gives you [2] days from then. | ಪಾಲಿಸಿ ನಿಮಗೆ [1] ರಂದು ಸಿಕ್ಕಿತು. ಪುಟ [3] ಪ್ರಕಾರ ಅಂದಿನಿಂದ [2] ದಿನ ಸಿಗುತ್ತದೆ. |
+| Think of a savings account where you pay in the same amounts on the same dates. This is the yearly interest it would need to reach [1] after [2] years. That amount is on page [3]. Our own code does this sum, not the AI. | ಇದೇ ಮೊತ್ತವನ್ನು ಇದೇ ದಿನಾಂಕಗಳಲ್ಲಿ ಒಂದು ಉಳಿತಾಯ ಖಾತೆಗೆ ಹಾಕುತ್ತೀರಿ ಎಂದುಕೊಳ್ಳಿ. [2] ವರ್ಷಗಳ ನಂತರ [1] ಸಿಗಬೇಕಾದರೆ ಆ ಖಾತೆ ವರ್ಷಕ್ಕೆ ಇಷ್ಟು ಬಡ್ಡಿ ಕೊಡಬೇಕು. ಆ ಮೊತ್ತ ಪುಟ [3] ರಲ್ಲಿದೆ. ಈ ಲೆಕ್ಕ ಮಾಡುವುದು ನಮ್ಮ ಕೋಡ್, AI ಅಲ್ಲ. |
+| Promises that match | ಹೊಂದುವ ಭರವಸೆಗಳು |
+| What we are not sure about | ನಮಗೆ ಖಚಿತವಿಲ್ಲದವು |
+| Our code compared the number of years in both. | ಎರಡರಲ್ಲೂ ಇರುವ ವರ್ಷಗಳನ್ನು ನಮ್ಮ ಕೋಡ್ ಹೋಲಿಸಿದೆ. |
+| Two separate AI checks pointed to this clause. | ಬೇರೆ ಬೇರೆಯಾಗಿ ಮಾಡಿದ ಎರಡು AI ಪರಿಶೀಲನೆಗಳು ಇದೇ ಷರತ್ತನ್ನು ತೋರಿಸಿದವು. |
+| We searched the whole policy three times and did not find it. | ಇಡೀ ಪಾಲಿಸಿಯನ್ನು ಮೂರು ಬಾರಿ ಹುಡುಕಿದೆವು. ಇದು ಸಿಗಲಿಲ್ಲ. |
+| The policy does not settle this clearly. Ask the company in writing before you rely on it. | ಪಾಲಿಸಿಯಲ್ಲಿ ಇದಕ್ಕೆ ಸ್ಪಷ್ಟ ಉತ್ತರ ಇಲ್ಲ. ಇದನ್ನು ನಂಬುವ ಮೊದಲು ಕಂಪನಿಯನ್ನು ಬರವಣಿಗೆಯಲ್ಲಿ ಕೇಳಿ. |
+| Opening the page… | ಪುಟ ತೆರೆಯುತ್ತಿದೆ… |
+| Need help? | ಸಹಾಯ ಬೇಕೇ? |
+| For a problem with your policy, write to the insurance company first. If that does not help, complain to the regulator, IRDAI. Call 155255 or 1800 4254 732 (free), or use its website: | ಪಾಲಿಸಿಯಲ್ಲಿ ಸಮಸ್ಯೆ ಇದ್ದರೆ ಮೊದಲು ವಿಮಾ ಕಂಪನಿಗೆ ಬರೆಯಿರಿ. ಪರಿಹಾರ ಸಿಗದಿದ್ದರೆ ನಿಯಂತ್ರಕ ಸಂಸ್ಥೆ IRDAI ಗೆ ದೂರು ಕೊಡಿ. 155255 ಅಥವಾ 1800 4254 732 ಗೆ ಉಚಿತವಾಗಿ ಕರೆ ಮಾಡಿ, ಅಥವಾ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ: |
+| Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ತಪ್ಪು ಕಂಡಿತೇ? GitHub ನಲ್ಲಿ ತಿಳಿಸಿ. ಅಲ್ಲಿ ಬರೆದದ್ದನ್ನು ಯಾರು ಬೇಕಾದರೂ ಓದಬಹುದು, ಆದ್ದರಿಂದ ವೈಯಕ್ತಿಕ ವಿವರ ಬರೆಯಬೇಡಿ: |
+| Write to us | ನಮಗೆ ಬರೆಯಿರಿ |
+| This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ಇದು ಸ್ವತಂತ್ರ ಹ್ಯಾಕಥಾನ್ ಯೋಜನೆ. ಯಾವುದೇ ವಿಮಾ ಕಂಪನಿಗಾಗಲಿ IRDAI ಗಾಗಲಿ ಸಂಬಂಧವಿಲ್ಲ. |
 
 ## Error messages
 

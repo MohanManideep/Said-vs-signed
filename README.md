@@ -4,9 +4,9 @@
 
 **[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 77-second demo](docs/media/demo.mp4)**
 
-**Try it in ten seconds:** be the agent. Tap a promise, or type or say your own, and a sample policy answers. No files needed. The language menu and the English button are at the top.
+**Try it in ten seconds:** tap a promise that agents often make, or type or say your own, and a sample policy answers. No files needed. The language menu and the English button are at the top.
 
-[![Three phone screens: tap a promise to be the agent; pay once against pay for 10 years, ₹10,00,000 in all; and the same result in Hindi](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
+[![Three phone screens: a list of common promises to tap; pay once against pay for 10 years, ₹10,00,000 in all; and the same result in Hindi](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
 
 ## Why
 
@@ -49,6 +49,7 @@ On one real document, a blank 17-page LIC Jeevan Labh policy, seven typed Telugu
 |---|---|
 | Promises judged right by Sarvam 105B and Prism (32 made-up sales talks in ten languages, three policies) | 125 of 129 |
 | Shown as "not sure" | 4 |
+| Added later the same day: one bad and one honest sale in English, one run | 8 of 8 |
 | Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
 | Three of those pages as tilted, blurred photos (simulated) | every word right |
@@ -73,6 +74,11 @@ These cases were used to tune the prompts, so expect lower scores on new materia
 7. **Bulbul v4 Flash** reads the summary aloud.
 
 The buyer sees quotes, translations of quotes, and fixed sentences. Free text from a model is never shown.
+
+## Privacy
+
+- The app saves no files. A result stays in memory for an hour at most, and there are no accounts and no database.
+- Sarvam's models read the files. Under [Sarvam's privacy policy](https://www.sarvam.ai/privacy-policy) it may keep copies for a time and may use them to improve its models, unless the owner of the account opts out. The app says so beside the upload.
 
 ## Run it
 

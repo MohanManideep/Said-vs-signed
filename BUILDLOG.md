@@ -77,4 +77,7 @@ Written with Claude Code.
 - GitHub ran our "keep the app awake" job only three times in 13 hours, and the sleeping server refused all three visits. We removed the job. On Render the app now visits itself every 10 minutes.
 - Sarvam Prism is now the second reader. We compared it with the slow Sarvam 105B reader on 98 pairs of promise and clause. They agreed on 92, and Prism was unsure about the other 6. So Prism decides when it is sure, and 105B decides the rest. On 24 new pairs written to be tricky, both were right every time. Prism took about 0.4 seconds, 105B about 2.5.
 - Full run with Prism, without saved replies: 125 of 129 right, 4 not sure, none wrong. The day before it was 119 and 10. Answers vary from run to run, so not all of that comes from Prism.
+- A written review of the live app led to these changes. "Be the agent" is now "Did your agent say one of these?". "Check your own policy" is at the top. A note beside the upload says what happens to the files. File types and size limits are shown. Each result says how it was checked. The days left and the yearly return explain themselves. Matches and doubts are listed apart. A policy page shows that it is opening. There is a help section with the regulator's free number.
+- Calls in English work too. We tested one made-up call read by two Bulbul voices and one honest agent: 8 of 8 right.
+- Results are now deleted after an hour by a timer. Before, they stayed until the next visitor came.
 - Security scans again: Wren found nothing in the browser code, and bandit found nothing in the Python code.

@@ -461,6 +461,16 @@ def test_be_the_agent(monkeypatch, answers):
     assert client.post("/api/try", files={"audio": ("a.webm", b"x")}).status_code == 400
 
 
+def test_english_call(monkeypatch, answers):
+    monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
+    monkeypatch.setattr(main, "_used", {})
+    monkeypatch.setattr(sarvam_api, "ask", replies(answers))
+    client = TestClient(main.app)
+    body = {"lines": samples.conversation(), "pages": samples.pages(), "source": "recording", "spoken": "en", "sample": True}
+    done = finish(client, client.post("/api/check", json=body))["result"]
+    assert done["prepared"] is False and done["spoken"] == "en" and {f["by"] for f in done["findings"]} <= {"years", "readers"}
+
+
 def test_evidence_file(monkeypatch):
     from pypdf import PdfReader
 

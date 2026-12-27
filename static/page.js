@@ -15,6 +15,8 @@ export async function shrinkPhoto(file) {
   const small = await new Promise(done => canvas.toBlob(done, "image/jpeg", 0.88));
   return new File([small], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
 }
+/** Loads the PDF reader in advance. */
+export const getReady = () => import("./pdfjs/pdf.min.mjs").catch(() => {});
 // Draws one page of the policy from the files the visitor chose: one PDF, or one photo for each page.
 export async function drawPage(canvas, number, width, files) {
   if (files?.[0].type.startsWith("image/")) return fit(canvas, await createImageBitmap(files[number - 1]), LARGEST);
