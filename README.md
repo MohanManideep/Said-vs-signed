@@ -35,6 +35,7 @@ Built for the Sarvam Year-End Hackathon, Save More Money track.
 | Saaras v4 | Turns the call into text, with speakers and times |
 | Document AI Parse | Reads the policy and says where each passage stands on the page |
 | Sarvam 105B | Finds the promises, compares each with the policy, translates, and checks the translations |
+| Sarvam Prism | Second reader: says in under a second whether the clause keeps or breaks the promise, and how sure it is. When it is unsure, Sarvam 105B thinks it over |
 | Sarvam Translate | Translates a clause when the first translation fails our check |
 | Bulbul v4 Flash | Reads the result aloud |
 
@@ -44,10 +45,10 @@ The app works from start to finish on real Sarvam models: a recorded call and a 
 
 On one real document, a blank 17-page LIC Jeevan Labh policy, seven typed Telugu promises gave 6 right, 1 "not sure" and 0 wrong in 67 seconds.
 
-| Last full run, 26 December 2026 | Result |
+| Last full run, 27 December 2026 | Result |
 |---|---|
-| Promises judged right by Sarvam 105B (32 made-up sales talks in ten languages, three policies) | 119 of 129 |
-| Shown as "not sure" | 10 |
+| Promises judged right by Sarvam 105B and Prism (32 made-up sales talks in ten languages, three policies) | 125 of 129 |
+| Shown as "not sure" | 4 |
 | Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
 | Three of those pages as tilted, blurred photos (simulated) | every word right |
@@ -64,7 +65,7 @@ These cases were used to tune the prompts, so expect lower scores on new materia
    - The model never writes a quote. We number the lines and policy passages, it answers with numbers, and we show the original words.
    - A figure is used only if the number is in its passage and two readings agree.
    - Payment years are compared as numbers, whatever the model said.
-   - Any other match or mismatch needs a second reader who does not see the first verdict.
+   - Any other match or mismatch needs a second reader who does not see the first verdict. **Sarvam Prism** answers if it is at least 0.5 sure on its own scale from 0 to 1. Otherwise Sarvam 105B takes its time.
    - "Not in the policy" needs three searches, and every page read.
    - "It may be more" is a hope, so it never counts against the agent.
    - Anything else is shown as "not sure".

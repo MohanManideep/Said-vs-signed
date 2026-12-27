@@ -14,8 +14,11 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
+from . import prompts
+
 PAGES_PER_JOB = 20  # Document AI Parse limit
 IST = timezone(timedelta(hours=5, minutes=30))
+PRISM_IS_SURE = 0.5  # In our tests Prism and the slow reader never disagreed above this
 DONE = {"completed", "partially_completed", "failed", "rejected"}
 
 
@@ -26,7 +29,8 @@ class SarvamError(RuntimeError):
 class Budget:
     """Count what Sarvam costs and stop for the day at SVS_DAILY_RUPEES, so that a public site cannot use up the credit."""
 
-    PRICES = {"input": 10 / 1e6, "output": 25 / 1e6, "page": 0.5, "second": 0.59 / 60, "letter": 2 / 1000, "translated": 20 / 10_000}
+    PRICES = {"input": 10 / 1e6, "output": 25 / 1e6, "page": 0.5, "second": 0.59 / 60, "letter": 2 / 1000, "translated": 20 / 10_000,
+              "decided": 4 / 1e6}
 
     def __init__(self):
         self.day, self.spent, self.lock = None, 0.0, threading.Lock()
@@ -288,12 +292,43 @@ def parse_reply(content: str) -> dict:
     return json.loads(content)
 
 
+def _prism(question: str) -> dict | None:
+    """The second look by Sarvam Prism, in under a second. None if it is not sure or not there: then Sarvam 105B thinks it over."""
+    import httpx
+    from sarvamai.core.api_error import ApiError
+
+    shown = re.findall(r"^\[(\d+)\]", question.partition("\nPassages:\n")[2], re.MULTILINE)
+    questions = {"relation": {"type": "choice", "instructions": "How do the policy passages relate to the seller's promise?",
+                              "criteria": prompts.RELATION}}
+    if len(shown) > 1:
+        questions["passage"] = {"type": "choice", "instructions": "Which passage shows it most directly?", "criteria": dict.fromkeys(shown)}
+
+    def call():
+        budget.check()
+        try:
+            reply = _client().decisions.create(model="sarvam-prism", state=question, questions=questions,
+                                               request_options={"max_retries": 0})
+        except (ApiError, httpx.HTTPError):
+            return None
+        budget.pay(decided=reply.usage.input_tokens or 0)
+        return json.loads(reply.json())["answers"]
+
+    answers = _cached("prism", json.dumps([question, questions], ensure_ascii=False).encode(), call) if shown else None
+    if not answers or answers["relation"]["confidence"] < PRISM_IS_SURE:
+        return None
+    relation = answers["relation"]["choice"]
+    passage = answers["passage"]["choice"] if len(shown) > 1 else shown[0]
+    return {"relation": relation, "passage": None if relation == "neither" else int(passage)}
+
+
 def ask(name: str, system: str, user: str, schema: dict, think: bool = False) -> dict | None:
     """One question to Sarvam 105B. None means that the reply could not be used, even after a second try.
 
     With a response format the model answers at once. Without one it reasons first, which is slower but more careful.
     It sometimes reasons past the length limit, so the second try is always a quick one.
     """
+    if name.startswith("second_look:") and (sure := _prism(user)):
+        return sure
     shape = {"name": name.split(":")[0], "strict": True, "schema": schema}
     quick = {"response_format": {"type": "json_schema", "json_schema": shape}}
     slow_note = "\n\nThink briefly. Then reply with only one JSON object that follows this schema:\n" + json.dumps(schema)

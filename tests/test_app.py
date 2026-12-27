@@ -529,6 +529,12 @@ def test_sarvam_calls_match_the_sdk(monkeypatch):
             message = {"role": "assistant", "content": '```json\n{"matches": []}\n```'}
             return httpx.Response(200, json={"id": "1", "object": "chat.completion", "created": 1, "model": "sarvam-105b",
                                              "choices": [{"index": 0, "finish_reason": "stop", "message": message}]})
+        if path.endswith("systemone"):
+            def pick(choice, options):
+                rest = (1 - sure) / (len(options) - 1)
+                return {"type": "choice", "choice": choice, "confidence": sure, "probabilities": {o: sure if o == choice else rest for o in options}}
+            answers = {"relation": pick("contradicts", ["contradicts", "supports", "neither"]), "passage": pick("7", ["4", "7"])}
+            return httpx.Response(status, json={"model": "sarvam-prism", "answers": answers, "usage": {"input_tokens": 9, "output_tokens": 0}})
         if path.endswith("speech-to-text"):
             return httpx.Response(200, json={"request_id": "1", "transcript": "pay once", "language_code": "en-IN"})
         if "text-to-speech" in path:
@@ -549,6 +555,11 @@ def test_sarvam_calls_match_the_sdk(monkeypatch):
     monkeypatch.delenv("SVS_CACHE_DIR", raising=False)
     assert sarvam_api.ask("matches", "s", "u", {"type": "object"}) == {"matches": []}
     assert b'"json_schema"' in seen[-1][2] and seen[-1][1] == "k"
+    # The second look goes to Prism. If Prism is unsure or fails, Sarvam 105B answers.
+    pair, sure, status = "Promise:\nx\n\nPassages:\n[4] a\n[7] b", 0.9, 200
+    assert sarvam_api.ask("second_look:1:1", "s", pair, {}, think=True) == {"relation": "contradicts", "passage": 7}
+    for sure, status in ((0.3, 200), (0.9, 503)):
+        assert sarvam_api.ask("second_look:1:1", "s", pair, {}, think=True) == {"matches": []}
     assert sarvam_api.speak("నమస్తే") == b"mp3"
     monkeypatch.setattr(sarvam_api, "audio_seconds", lambda sound: 5)
     assert sarvam_api.hear(b"x", ".webm", None) == "pay once" and b"unknown" in seen[-1][2]
