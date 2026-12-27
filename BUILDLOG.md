@@ -66,3 +66,13 @@ Later the same day, more languages and a faster start:
 - We had given Saaras v4 a list of insurance words to listen for. It then heard them in a greeting that never said them. The list is gone.
 - One PDF to send to the company, with the clauses marked on copies of the policy pages.
 - Drafts for posts, the video and the submission are no longer kept in this repository.
+
+## 27 December 2026, less waiting
+
+Written with Claude Code.
+
+- The app now reads the call and the policy at the same time. Before, the policy waited for the call.
+- While you wait, the page shows how many policy pages are read and how many promises are checked, in all eleven languages of the screens.
+- A shared link now shows a picture: what the agent said beside what the policy says.
+- GitHub ran our "keep the app awake" job only three times in 13 hours, and the sleeping server refused all three visits. We removed the job. On Render the app now visits itself every 10 minutes.
+- Security scans again: Wren found nothing in the browser code, and bandit found nothing in the Python code.

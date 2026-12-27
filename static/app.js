@@ -69,12 +69,26 @@ async function call(url, options) {
   if (!response.ok) throw new Error(typeof body.detail === "string" ? local(body.detail) : t().offline);
   return body;
 }
+function showProgress(progress) {
+  // Each step is [done, total]. A step that has not begun is not listed.
+  const steps = Object.keys(t().steps).filter(step => progress?.[step]?.[1]);
+  if (!steps.length) return;
+  let list = statusBox.querySelector("ul");
+  if (!list) statusBox.append(list = h("ul", { className: "steps" }));
+  list.replaceChildren(...steps.map(step => {
+    const [done, total] = progress[step];
+    return h("li", { className: done === total ? "done" : "" },
+      h("span", {}, t().steps[step], total > 1 ? ` ${done}/${total}` : ""),
+      total > 1 && h("progress", { max: total, value: done, "aria-hidden": "true" }));
+  }));
+}
 async function finish(job, mine) {
   for (let wait = 300; ; wait = Math.min(wait * 1.5, 4000)) {
     const state = await call(`api/jobs/${job}`);
     if (mine !== run) return null;
     if (state.status === "done") return state.result;
     if (state.status === "failed") throw new Error(local(state.error));
+    if (statusBox.textContent) showProgress(state.progress);
     await new Promise(r => setTimeout(r, wait));
   }
 }

@@ -59,6 +59,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | તમારી ફાઇલો તપાસવાની સુવિધા હજી ચાલુ નથી. તમે નમૂનો જોઈ શકો છો. |
 | Reading your files. This often takes under a minute, and longer for a long policy. | તમારી ફાઇલો વાંચી રહ્યા છીએ. મોટે ભાગે એક મિનિટથી ઓછો સમય લાગે છે. લાંબી પોલિસીમાં વધુ સમય લાગે છે. |
 | Comparing every promise with the policy. | દરેક વચનને પોલિસી સાથે સરખાવી રહ્યા છીએ. |
+| Writing down the call | કૉલ લખી રહ્યા છીએ |
+| Policy pages read | પોલિસીનાં વાંચેલાં પાનાં |
+| Promises checked | તપાસેલાં વચનો |
 | Did we hear this right? | અમે બરાબર સાંભળ્યું? |
 | Fix any wrong words before we compare them with the policy. | પોલિસી સાથે સરખાવતાં પહેલાં ખોટા શબ્દો સુધારી લો. |
 | Compare with the policy | પોલિસી સાથે સરખાવો |

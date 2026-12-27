@@ -1,7 +1,10 @@
 import logging
+import os
 import threading
 import time
+import urllib.request
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Literal
@@ -32,16 +35,36 @@ _jobs: dict[str, dict] = {}
 _lock = threading.Lock()
 
 
+def _stay_awake(address: str):
+    """Render's free server sleeps after 15 minutes without a visit, and then the next visitor waits a minute."""
+    while True:
+        time.sleep(600)
+        try:
+            urllib.request.urlopen(f"{address}/api/status", timeout=60).close()  # nosec B310: the address comes from Render
+        except OSError:
+            log.warning("could not visit ourselves")
+
+
+if os.environ.get("RENDER_EXTERNAL_URL", "").startswith("https://"):
+    threading.Thread(target=_stay_awake, args=(os.environ["RENDER_EXTERNAL_URL"],), daemon=True).start()
+
+
 def _start(work) -> dict:
+    """work(report) runs in the background. It may call report(step=[done, total]) for the page to show."""
     job_id = uuid.uuid4().hex
     with _lock:
         for old in [k for k, v in _jobs.items() if time.time() - v["created"] > KEEP_SECONDS]:
             del _jobs[old]
-        _jobs[job_id] = {"status": "running", "created": time.time()}
+        _jobs[job_id] = {"status": "running", "created": time.time(), "progress": {}}
+
+    def report(**steps):
+        with _lock:
+            if job_id in _jobs:
+                _jobs[job_id]["progress"] = _jobs[job_id]["progress"] | steps
 
     def run():
         try:
-            update = {"status": "done", "result": work()}
+            update = {"status": "done", "result": work(report)}
         except (sarvam_api.SarvamError, checks.CannotCheck) as error:
             update = {"status": "failed", "error": str(error)}
         except Exception:
@@ -156,7 +179,7 @@ async def try_promise(
     if promise is not None:
         result = samples.result(language)
         findings = [f for f in result["findings"] if f["promise"]["id"] == promise]
-        return _start(lambda: _dress(result | {"findings": findings}, language, prepared=True))
+        return _start(lambda report: _dress(result | {"findings": findings}, language, prepared=True))
     _need_key()
     sound, suffix = None, ""
     if audio and audio.filename:
@@ -172,7 +195,7 @@ async def try_promise(
         raise HTTPException(400, "Add a recording, or tell us what the agent promised.")
     _spend("try", request)
 
-    def work():
+    def work(report):
         text = sarvam_api.hear(sound, suffix, None if spoken == "en" else spoken) if sound else " ".join(typed.split())
         found = checks.try_one(sarvam_api.ask, samples.answers(), text, samples.pages(), language)
         return _dress(found, language, prepared=False) | {"heard": text}
@@ -223,13 +246,24 @@ async def read(
         raise HTTPException(400, "Add a recording, or tell us what the agent promised.")
     _spend("read", request)
 
-    def work():
+    def listen(report):
+        report(call=[0, 1])
+        lines = sarvam_api.transcribe(sound, suffix, 2 if source == "recording" else 1, spoken)
+        report(call=[1, 1])
+        return lines
+
+    def work(report):
+        report(pages=[0, count])
         if sound:
-            lines = sarvam_api.transcribe(sound, suffix, 2 if source == "recording" else 1, spoken)
+            with ThreadPoolExecutor(1) as other:  # the call and the policy at the same time
+                heard = other.submit(listen, report)
+                pages = sarvam_api.read_policy(pdf, lambda done: report(pages=[done, count]))
+                lines = heard.result()
         else:
+            pages = sarvam_api.read_policy(pdf, lambda done: report(pages=[done, count]))
             texts = [t.strip() for t in typed.splitlines() if t.strip()]
             lines = [{"id": f"L{i}", "speaker": "", "start": None, "end": None, "text": t} for i, t in enumerate(texts, 1)]
-        return {"lines": lines, "pages": sarvam_api.read_policy(pdf), "source": source if sound else "retelling", "spoken": spoken}
+        return {"lines": lines, "pages": pages, "source": source if sound else "retelling", "spoken": spoken}
 
     return _start(work)
 
@@ -278,8 +312,8 @@ def check(request: CheckRequest, visit: Request):
         _spend("check", visit)
         lines, pages, ask = data["lines"], data["pages"], sarvam_api.ask
 
-    def work():
-        result = checks.run(ask, lines, pages, request.source, request.received, today, request.spoken)
+    def work(report):
+        result = checks.run(ask, lines, pages, request.source, request.received, today, request.spoken, report)
         return _dress(result, request.spoken, prepared, request.received)
 
     return _start(work)
@@ -290,7 +324,7 @@ def job(job_id: str):
     found = _jobs.get(job_id)
     if not found:
         raise HTTPException(404, "This check has expired. Please start again.")
-    return {k: v for k, v in found.items() if k in ("status", "result", "error")}
+    return {k: v for k, v in found.items() if k in ("status", "progress", "result", "error")}
 
 
 def _result(job_id: str) -> dict:

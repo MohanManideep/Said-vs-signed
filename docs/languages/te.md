@@ -59,6 +59,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | మీ సొంత ఫైళ్ల పరిశీలన ఇంకా మొదలవలేదు. నమూనా చూడవచ్చు. |
 | Reading your files. This often takes under a minute, and longer for a long policy. | మీ ఫైళ్లు చదువుతున్నాం. తరచుగా ఒక నిమిషం లోపు అవుతుంది. పాలసీ పెద్దదైతే ఎక్కువ సమయం పడుతుంది. |
 | Comparing every promise with the policy. | ప్రతి హామీని పాలసీతో పోలుస్తున్నాం. |
+| Writing down the call | కాల్‌ను రాసుకుంటున్నాం |
+| Policy pages read | చదివిన పాలసీ పేజీలు |
+| Promises checked | పరిశీలించిన హామీలు |
 | Did we hear this right? | మేము సరిగ్గా విన్నామా? |
 | Fix any wrong words before we compare them with the policy. | పాలసీతో పోల్చే ముందు తప్పు పదాలు ఉంటే సరిచేయండి. |
 | Compare with the policy | పాలసీతో పోల్చండి |

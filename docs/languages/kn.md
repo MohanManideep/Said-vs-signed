@@ -60,6 +60,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸುವ ಸೌಲಭ್ಯ ಇನ್ನೂ ಶುರುವಾಗಿಲ್ಲ. ಮಾದರಿಯನ್ನು ನೋಡಬಹುದು. |
 | Reading your files. This often takes under a minute, and longer for a long policy. | ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಓದುತ್ತಿದ್ದೇವೆ. ಹೆಚ್ಚಾಗಿ ಒಂದು ನಿಮಿಷದೊಳಗೆ ಆಗುತ್ತದೆ. ಪಾಲಿಸಿ ದೊಡ್ಡದಾದರೆ ಹೆಚ್ಚು ಸಮಯ ಬೇಕು. |
 | Comparing every promise with the policy. | ಪ್ರತಿ ಭರವಸೆಯನ್ನು ಪಾಲಿಸಿಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತಿದ್ದೇವೆ. |
+| Writing down the call | ಕರೆಯನ್ನು ಬರೆದುಕೊಳ್ಳುತ್ತಿದ್ದೇವೆ |
+| Policy pages read | ಓದಿದ ಪಾಲಿಸಿ ಪುಟಗಳು |
+| Promises checked | ಪರಿಶೀಲಿಸಿದ ಭರವಸೆಗಳು |
 | Did we hear this right? | ನಾವು ಸರಿಯಾಗಿ ಕೇಳಿಸಿಕೊಂಡೆವಾ? |
 | Fix any wrong words before we compare them with the policy. | ಪಾಲಿಸಿಯೊಂದಿಗೆ ಹೋಲಿಸುವ ಮೊದಲು ತಪ್ಪು ಪದಗಳಿದ್ದರೆ ಸರಿಪಡಿಸಿ. |
 | Compare with the policy | ಪಾಲಿಸಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ |

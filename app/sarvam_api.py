@@ -246,7 +246,7 @@ def pages_from_results(results: list[dict], first: int, count: int) -> list[dict
     return [{"page": first + i, **found.get(i + 1, missing)} for i in range(count)]
 
 
-def read_policy(pdf: bytes) -> list[dict]:
+def read_policy(pdf: bytes, report=lambda pages_done: None) -> list[dict]:
     pages = []
     for first, count, part in split_pdf(pdf):
 
@@ -277,6 +277,7 @@ def read_policy(pdf: bytes) -> list[dict]:
                     return documents
 
         pages += pages_from_results(_cached("policy", part, call), first, count)
+        report(len(pages))
     if not any(p["ok"] for p in pages):
         raise SarvamError("Sarvam could not read this policy.")
     return pages

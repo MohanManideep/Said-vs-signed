@@ -60,6 +60,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | உங்கள் ஃபைல்களைச் சரிபார்க்கும் வசதி இன்னும் தொடங்கவில்லை. மாதிரியைப் பார்க்கலாம். |
 | Reading your files. This often takes under a minute, and longer for a long policy. | உங்கள் கோப்புகளைப் படிக்கிறோம். பெரும்பாலும் ஒரு நிமிடத்துக்குள் முடியும். நீளமான பாலிசிக்கு அதிக நேரம் ஆகும். |
 | Comparing every promise with the policy. | ஒவ்வொரு வாக்குறுதியையும் பாலிசியுடன் ஒப்பிடுகிறோம். |
+| Writing down the call | அழைப்பை எழுத்தாக மாற்றுகிறோம் |
+| Policy pages read | படித்த பாலிசி பக்கங்கள் |
+| Promises checked | சரிபார்த்த வாக்குறுதிகள் |
 | Did we hear this right? | நாங்கள் சரியாகக் கேட்டோமா? |
 | Fix any wrong words before we compare them with the policy. | பாலிசியுடன் ஒப்பிடும் முன், தவறான வார்த்தைகள் இருந்தால் திருத்துங்கள். |
 | Compare with the policy | பாலிசியுடன் ஒப்பிடுங்கள் |

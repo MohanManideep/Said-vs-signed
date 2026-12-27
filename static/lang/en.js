@@ -9,6 +9,7 @@ export const text = {
   check: "Check my policy", sample: "Hear a sample call", sampleHint: "No policy with you? Listen to a made-up sales call and see what the policy really says.",
   noKey: "Checking your own files is not switched on yet. You can try the sample.",
   reading: "Reading your files. This often takes under a minute, and longer for a long policy.", comparing: "Comparing every promise with the policy.",
+  steps: { call: "Writing down the call", pages: "Policy pages read", promises: "Promises checked" },
   review: "Did we hear this right?", reviewIntro: "Fix any wrong words before we compare them with the policy.",
   compare: "Compare with the policy", back: "Start again", agent: "Agent", buyer: "You", speaker: "Speaker",
   problems: n => n === 1 ? "1 promise does not match" : `${n} promises do not match`,

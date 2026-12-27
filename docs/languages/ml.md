@@ -59,6 +59,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | നിങ്ങളുടെ ഫയലുകൾ പരിശോധിക്കാനുള്ള സൗകര്യം ഇപ്പോൾ ഇല്ല. സാമ്പിൾ നോക്കാം. |
 | Reading your files. This often takes under a minute, and longer for a long policy. | നിങ്ങളുടെ ഫയലുകൾ വായിക്കുന്നു. മിക്കപ്പോഴും ഒരു മിനിറ്റിൽ താഴെ മതി. വലിയ പോളിസിക്ക് കൂടുതൽ സമയം വേണം. |
 | Comparing every promise with the policy. | ഓരോ വാഗ്ദാനവും പോളിസിയുമായി ഒത്തുനോക്കുന്നു. |
+| Writing down the call | കോൾ എഴുതിയെടുക്കുന്നു |
+| Policy pages read | വായിച്ച പോളിസി പേജുകൾ |
+| Promises checked | പരിശോധിച്ച വാഗ്ദാനങ്ങൾ |
 | Did we hear this right? | ഞങ്ങൾ കേട്ടത് ശരിയാണോ? |
 | Fix any wrong words before we compare them with the policy. | പോളിസിയുമായി ഒത്തുനോക്കുന്നതിന് മുമ്പ് തെറ്റായ വാക്കുകൾ തിരുത്തൂ. |
 | Compare with the policy | പോളിസിയുമായി ഒത്തുനോക്കൂ |

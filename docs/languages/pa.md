@@ -60,6 +60,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਜਾਂਚਣ ਦੀ ਸਹੂਲਤ ਅਜੇ ਚਾਲੂ ਨਹੀਂ ਹੈ। ਤੁਸੀਂ ਨਮੂਨਾ ਦੇਖ ਸਕਦੇ ਹੋ। |
 | Reading your files. This often takes under a minute, and longer for a long policy. | ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਪੜ੍ਹ ਰਹੇ ਹਾਂ। ਅਕਸਰ ਇੱਕ ਮਿੰਟ ਤੋਂ ਘੱਟ ਲੱਗਦਾ ਹੈ। ਲੰਬੀ ਪਾਲਿਸੀ ਵਿੱਚ ਵੱਧ ਸਮਾਂ ਲੱਗਦਾ ਹੈ। |
 | Comparing every promise with the policy. | ਹਰ ਵਾਅਦਾ ਪਾਲਿਸੀ ਨਾਲ ਮਿਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ। |
+| Writing down the call | ਕਾਲ ਲਿਖੀ ਜਾ ਰਹੀ ਹੈ |
+| Policy pages read | ਪਾਲਿਸੀ ਦੇ ਪੜ੍ਹੇ ਪੰਨੇ |
+| Promises checked | ਜਾਂਚੇ ਗਏ ਵਾਅਦੇ |
 | Did we hear this right? | ਕੀ ਅਸੀਂ ਸਹੀ ਸੁਣਿਆ? |
 | Fix any wrong words before we compare them with the policy. | ਪਾਲਿਸੀ ਨਾਲ ਮਿਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਗ਼ਲਤ ਸ਼ਬਦ ਠੀਕ ਕਰ ਦਿਓ। |
 | Compare with the policy | ਪਾਲਿਸੀ ਨਾਲ ਮਿਲਾਓ |

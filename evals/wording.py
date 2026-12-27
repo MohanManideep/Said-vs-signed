@@ -15,7 +15,7 @@ const show = (name, x) => typeof x !== "function" ? x : x(...(x.length === 1 && 
 const found = {};
 for (const code of process.argv.slice(1)) {
   const { text, errors = {} } = await import(`./static/lang/${code}.js`);
-  const lines = Object.entries(text).flatMap(([k, v]) => Array.isArray(v) ? v.map((x, i) => [`${k}${i}`, x]) : [[k, show(k, v)]]);
+  const lines = Object.entries(text).flatMap(([k, v]) => typeof v === "object" ? Object.entries(v).map(([i, x]) => [`${k}${i}`, x]) : [[k, show(k, v)]]);
   found[code] = { text: Object.fromEntries(lines), errors };
 }
 console.log(JSON.stringify(found));

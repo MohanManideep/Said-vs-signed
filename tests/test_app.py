@@ -491,12 +491,16 @@ def test_web_upload_flow_with_sarvam_replaced(monkeypatch, answers):
     monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
     monkeypatch.setattr(main, "_used", {})
     monkeypatch.setattr(sarvam_api, "transcribe", lambda sound, suffix, speakers, spoken: samples.conversation())
-    monkeypatch.setattr(sarvam_api, "read_policy", lambda pdf: samples.pages())
+    monkeypatch.setattr(sarvam_api, "read_policy", lambda pdf, report: report(2) or samples.pages())
     monkeypatch.setattr(sarvam_api, "ask", replies(answers))
     client = TestClient(main.app)
     pdf = (samples.FOLDER / "policy.pdf").read_bytes()
-    read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice("te"))}))["result"]
-    done = finish(client, client.post("/api/check", json=read | {"received": None}))["result"]
+    read = finish(client, client.post("/api/read", files={"policy": ("p.pdf", pdf), "audio": ("a.mp3", samples.voice("te"))}))
+    assert read["progress"]["call"] == [1, 1] and read["progress"]["pages"][0] == 2
+    read = read["result"]
+    done = finish(client, client.post("/api/check", json=read | {"received": None}))
+    assert done["progress"]["promises"] == [5, 5]
+    done = done["result"]
     assert done["prepared"] is False and "days_left" not in done["deadline"]
     photos = [("policy", ("1.jpg", photo())), ("policy", ("2.jpg", photo()))]
     assert finish(client, client.post("/api/read", files=photos, data={"typed": "x"}))["status"] == "done"

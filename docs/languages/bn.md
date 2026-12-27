@@ -59,6 +59,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | আপনার নিজের ফাইল যাচাইয়ের সুবিধা এখনও চালু হয়নি। নমুনাটা দেখতে পারেন। |
 | Reading your files. This often takes under a minute, and longer for a long policy. | আপনার ফাইলগুলো পড়া হচ্ছে। বেশিরভাগ সময় এক মিনিটও লাগে না। বড় পলিসিতে বেশি সময় লাগে। |
 | Comparing every promise with the policy. | প্রতিটা কথা পলিসির সঙ্গে মিলিয়ে দেখা হচ্ছে। |
+| Writing down the call | কলের কথাগুলো লেখা হচ্ছে |
+| Policy pages read | পলিসির পড়া পৃষ্ঠা |
+| Promises checked | যাচাই করা প্রতিশ্রুতি |
 | Did we hear this right? | আমরা কি ঠিক শুনেছি? |
 | Fix any wrong words before we compare them with the policy. | পলিসির সঙ্গে মেলানোর আগে ভুল শব্দ থাকলে ঠিক করে দিন। |
 | Compare with the policy | পলিসির সঙ্গে মেলান |

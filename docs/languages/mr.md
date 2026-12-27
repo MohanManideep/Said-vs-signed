@@ -60,6 +60,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Checking your own files is not switched on yet. You can try the sample. | तुमच्या फाइल तपासण्याची सोय अजून सुरू नाही. तुम्ही नमुना पाहू शकता. |
 | Reading your files. This often takes under a minute, and longer for a long policy. | तुमच्या फाइल्स वाचत आहोत. बहुतेक वेळा एका मिनिटात होतं. मोठ्या पॉलिसीला जास्त वेळ लागतो. |
 | Comparing every promise with the policy. | प्रत्येक आश्वासन पॉलिसीशी तपासत आहोत. |
+| Writing down the call | कॉल लिहून घेत आहोत |
+| Policy pages read | वाचलेली पॉलिसीची पानं |
+| Promises checked | तपासलेली आश्वासनं |
 | Did we hear this right? | आम्ही बरोबर ऐकलं का? |
 | Fix any wrong words before we compare them with the policy. | पॉलिसीशी तपासण्याआधी चुकीचे शब्द दुरुस्त करा. |
 | Compare with the policy | पॉलिसीशी तपासा |

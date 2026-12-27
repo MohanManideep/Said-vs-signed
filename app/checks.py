@@ -245,7 +245,7 @@ def _worked_out(facts: dict, returned: dict | None) -> str:
     return "\n\nWorked out from the policy:\n" + " ".join(notes) if notes else ""
 
 
-def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
+def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[dict]:
     policy = _numbered({i: x["quote"] for i, x in clauses.items()})
 
     def chosen_from(found):
@@ -319,7 +319,15 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read) -> list[dict]:
             verdict = "not_sure"
         return finding | {"verdict": verdict, "clause": clause}
 
-    return [finding for finding in _each(judge, promises) if finding["verdict"]]
+    checked = iter(range(1, len(promises) + 1))
+
+    def judge_and_report(promise):
+        finding = judge(promise)
+        report(promises=[next(checked), len(promises)])
+        return finding
+
+    report(promises=[0, len(promises)])
+    return [finding for finding in _each(judge_and_report, promises) if finding["verdict"]]
 
 
 def translations(ask, machine, findings: list[dict], spoken: str, language: str) -> dict:
@@ -375,8 +383,12 @@ def _rank(finding):
     return VERDICT_ORDER[finding["verdict"]], ORDER.index(kind)
 
 
-def run(ask, lines: list[dict], pages: list[dict], source: str, received: date | None, today: date, spoken: str = "te") -> dict:
-    """ask(name, system, user, schema, think=False) is the only way to reach a model. It gives None if the reply is unusable."""
+def run(ask, lines: list[dict], pages: list[dict], source: str, received: date | None, today: date, spoken: str = "te",
+        report=lambda **steps: None) -> dict:
+    """ask(name, system, user, schema, think=False) is the only way to reach a model. It gives None if the reply is unusable.
+
+    report(promises=[checked, found]) is called as the work moves on.
+    """
     good_pages = [p for p in pages if p["ok"]]
     if not good_pages:
         raise CannotCheck("Sarvam could not read this policy.")
@@ -385,7 +397,7 @@ def run(ask, lines: list[dict], pages: list[dict], source: str, received: date |
     facts, pays_early = _read_facts(ask, clauses)
     returned = returns(facts, pays_early)
     promises = _find_promises(ask, lines, source, spoken)
-    findings = _judge(ask, promises, clauses, facts, _worked_out(facts, returned), all_pages_read) if promises else []
+    findings = _judge(ask, promises, clauses, facts, _worked_out(facts, returned), all_pages_read, report) if promises else []
     findings.sort(key=_rank)
 
     free_look = facts.get("free_look_days")
