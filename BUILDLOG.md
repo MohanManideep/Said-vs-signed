@@ -90,3 +90,4 @@ Written with Claude Code, after a second written review of the live app.
 - "Start again" clears your text, files and date. Before, they stayed on the screen.
 - On the English screen the result is now read aloud in English. Before, it was in Telugu.
 - We found a mistake of our own from the day before: the English screen offered "English" as the spoken language, but sent "Telugu" unless you chose it again. Fixed.
+- New demo video with the current screens. It shows Sarvam Prism, and the start page as it is now.

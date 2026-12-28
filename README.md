@@ -2,7 +2,7 @@
 
 **The agent said one thing. The policy you signed says another. Hear both, side by side, in ten Indian languages.**
 
-**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 77-second demo](docs/media/demo.mp4)**
+**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 79-second demo](docs/media/demo.mp4)**
 
 **Try it in ten seconds:** tap a promise that agents often make, or type or say your own, and a sample policy answers. No files needed. The language menu and the English button are at the top.
 
