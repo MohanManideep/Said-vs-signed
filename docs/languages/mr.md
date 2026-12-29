@@ -36,6 +36,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Marathi |
 | --- | --- |
+| do not match | जुळत नाहीत |
+| not in the policy | पॉलिसीत नाहीत |
+| not sure | खात्री नाही |
+| match | जुळतात |
+| Compared with a made-up sample policy, not yours. | ही तुलना एका काल्पनिक नमुना पॉलिसीशी आहे, तुमच्या पॉलिसीशी नाही. |
+| The sample policy | नमुना पॉलिसी |
+| Making your PDF… | तुमची PDF तयार होत आहे… |
+| Try again | पुन्हा प्रयत्न करा |
 | Did the agent’s promise make it into your policy? | एजंटने जे सांगितलं, ते तुमच्या पॉलिसीत आहे का? |
 | Add what the agent told you and the policy you got. We show where the two differ. | एजंटने काय सांगितलं ते द्या आणि तुमची पॉलिसी द्या. दोन्हींत फरक कुठे आहे ते आम्ही दाखवू. |
 | What the agent said | एजंटने जे सांगितलं |

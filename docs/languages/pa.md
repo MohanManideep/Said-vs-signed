@@ -36,6 +36,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Punjabi |
 | --- | --- |
+| do not match | ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ |
+| not in the policy | ਪਾਲਿਸੀ ਵਿੱਚ ਨਹੀਂ |
+| not sure | ਪੱਕਾ ਨਹੀਂ |
+| match | ਮੇਲ ਖਾਂਦੇ ਹਨ |
+| Compared with a made-up sample policy, not yours. | ਇਹ ਤੁਲਨਾ ਇੱਕ ਬਣਾਉਟੀ ਨਮੂਨਾ ਪਾਲਿਸੀ ਨਾਲ ਹੈ, ਤੁਹਾਡੀ ਪਾਲਿਸੀ ਨਾਲ ਨਹੀਂ। |
+| The sample policy | ਨਮੂਨਾ ਪਾਲਿਸੀ |
+| Making your PDF… | ਤੁਹਾਡੀ PDF ਬਣ ਰਹੀ ਹੈ… |
+| Try again | ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ |
 | Did the agent’s promise make it into your policy? | ਏਜੰਟ ਨੇ ਜੋ ਕਿਹਾ, ਕੀ ਉਹ ਤੁਹਾਡੀ ਪਾਲਿਸੀ ਵਿੱਚ ਹੈ? |
 | Add what the agent told you and the policy you got. We show where the two differ. | ਏਜੰਟ ਨੇ ਕੀ ਕਿਹਾ, ਇਹ ਦੱਸੋ ਅਤੇ ਆਪਣੀ ਪਾਲਿਸੀ ਦਿਓ। ਦੋਹਾਂ ਵਿੱਚ ਫ਼ਰਕ ਕਿੱਥੇ ਹੈ, ਅਸੀਂ ਦਿਖਾਵਾਂਗੇ। |
 | What the agent said | ਏਜੰਟ ਨੇ ਜੋ ਕਿਹਾ |

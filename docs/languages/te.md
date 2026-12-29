@@ -35,6 +35,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Telugu |
 | --- | --- |
+| do not match | సరిపోలనివి |
+| not in the policy | పాలసీలో లేనివి |
+| not sure | కచ్చితంగా తెలియనివి |
+| match | సరిపోయినవి |
+| Compared with a made-up sample policy, not yours. | ఇది కల్పిత నమూనా పాలసీతో పోల్చినది, మీ పాలసీతో కాదు. |
+| The sample policy | నమూనా పాలసీ |
+| Making your PDF… | మీ PDF తయారవుతోంది… |
+| Try again | మళ్ళీ ప్రయత్నించండి |
 | Did the agent’s promise make it into your policy? | ఏజెంట్ చెప్పిన మాట మీ పాలసీలో ఉందా? |
 | Add what the agent told you and the policy you got. We show where the two differ. | ఏజెంట్ చెప్పింది, మీకు వచ్చిన పాలసీ ఇవ్వండి. రెండింటికీ తేడా ఎక్కడుందో చూపిస్తాం. |
 | What the agent said | ఏజెంట్ చెప్పింది |

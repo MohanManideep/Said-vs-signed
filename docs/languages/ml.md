@@ -35,6 +35,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Malayalam |
 | --- | --- |
+| do not match | ഒത്തുപോകാത്തവ |
+| not in the policy | പോളിസിയിൽ ഇല്ലാത്തവ |
+| not sure | ഉറപ്പില്ലാത്തവ |
+| match | ഒത്തുപോകുന്നവ |
+| Compared with a made-up sample policy, not yours. | ഇത് ഒരു സാങ്കൽപ്പിക മാതൃകാ പോളിസിയുമായുള്ള താരതമ്യമാണ്, നിങ്ങളുടെ പോളിസിയുമായല്ല. |
+| The sample policy | മാതൃകാ പോളിസി |
+| Making your PDF… | നിങ്ങളുടെ PDF തയ്യാറാകുന്നു… |
+| Try again | വീണ്ടും ശ്രമിക്കൂ |
 | Did the agent’s promise make it into your policy? | ഏജന്റ് പറഞ്ഞത് നിങ്ങളുടെ പോളിസിയിൽ ഉണ്ടോ? |
 | Add what the agent told you and the policy you got. We show where the two differ. | ഏജന്റ് പറഞ്ഞതും നിങ്ങൾക്ക് കിട്ടിയ പോളിസിയും തരൂ. രണ്ടും തമ്മിൽ എവിടെയാണ് വ്യത്യാസം എന്ന് ഞങ്ങൾ കാണിക്കാം. |
 | What the agent said | ഏജന്റ് പറഞ്ഞത് |

@@ -4,6 +4,7 @@ It is made when the visitor asks for it, from the policy in the request, and it 
 """
 import io
 import re
+import threading
 from datetime import date
 from pathlib import Path
 
@@ -21,7 +22,7 @@ INK, SOFT, RED, GREEN = (26, 28, 32), (85, 90, 99), (176, 42, 42), (44, 98, 72)
 class _Paper(FPDF):
     def __init__(self, notice=""):
         super().__init__(format="A4")
-        self.notice = notice
+        self.notice, self.trial, self.widths, self.wrapped = notice, False, {}, {}
         self.set_margins(20, 18)
         self.c_margin = 0
         self.set_auto_page_break(True, 20)
@@ -38,11 +39,19 @@ class _Paper(FPDF):
 
     def together(self, write):
         """Start a new page only if this part does not fit on the rest of this one."""
-        with self.offset_rendering() as trial:
-            write(trial)
-        if trial.page_break_triggered:
+        before, self.trial = self.y, True
+        write(self)
+        end, self.y, self.trial = self.y, before, False
+        if end > self.page_break_trigger:
             self.add_page()
         write(self)
+
+    def rule(self):
+        """A thin line across the page."""
+        if not self.trial:
+            self.set_draw_color(205, 208, 213)
+            self.line(20, self.y, 190, self.y)
+        self.ln(3)
 
     def footer(self):
         self.set_y(-14)
@@ -50,44 +59,63 @@ class _Paper(FPDF):
         self.set_text_color(*SOFT)
         self.cell(0, 6, f"Made with Said vs Signed · page {self.page_no()}", align="C")
 
-    def write_line(self, text, size=10.5, bold=False, color=INK, gap=1.5):
-        """Wraps and draws the text ourselves. With its fallback fonts, fpdf2 sometimes forgot the font at the start of a new line."""
+    def _wide(self, font, size, part):
+        key = font, size, part
+        if key not in self.widths:
+            self.set_font(*font, size)
+            self.widths[key] = self.get_string_width(part)
+        return self.widths[key]
+
+    def _wrapped(self, text, size, bold):
+        """The lines of the text. Each is a list of [font, letters, width]: the script in its own font, the rest in the other."""
         script = written_in(text)
         own = script if script and script != "Telugu" else None  # the Latin font also holds Telugu
         if own and own.lower() not in self.fonts:
             self.add_font(own, "", FONTS / f"{own.lower()}.ttf")
         plain = ("latin", "B" if bold and not script else "")
-        self.set_text_color(*color)
-        height, right = size * 0.52, self.w - self.r_margin
-
-        def runs(word):
-            """Letters of the script in its own font, and figures, Latin letters and signs in the other."""
+        lines, used, space = [[]], 0, self._wide(plain, size, " ")
+        for word in text.split():
+            pieces = []
             for part in re.findall(r"[\u0900-\u0d7f\u200c\u200d]+|[^\u0900-\u0d7f\u200c\u200d]+", word):
                 font = (own, "") if own and re.match(r"[\u0900-\u0d7f\u200c\u200d]", part) else plain
-                self.set_font(*font, size)
-                yield font, part, self.get_string_width(part)
+                pieces.append([font, part, self._wide(font, size, part)])
+            wide = sum(x[2] for x in pieces)
+            if used and used + space + wide > self.epw:
+                lines.append([])
+                used = 0
+            if used:
+                pieces.insert(0, [plain, " ", space])
+                used += space
+            used += wide
+            for font, part, width in pieces:
+                if lines[-1] and lines[-1][-1][0] == font:  # fewer, longer pieces are much faster to draw
+                    lines[-1][-1][1] += part
+                    lines[-1][-1][2] += width
+                else:
+                    lines[-1].append([font, part, width])
+        return lines
 
-        for word in re.findall(r"\S+\s*", text):
-            pieces = list(runs(word.rstrip()))
-            if self.get_x() > self.l_margin and self.get_x() + sum(w for *_, w in pieces) > right:
-                self.ln(height)
-            if self.get_y() + height > self.page_break_trigger:
-                self.add_page()
+    def write_line(self, text, size=10.5, bold=False, color=INK, gap=1.5):
+        """Wraps and draws the text ourselves. With its fallback fonts, fpdf2 sometimes forgot the font at the start of a new line."""
+        key = text, size, bold
+        if key not in self.wrapped:
+            self.wrapped[key] = self._wrapped(text, size, bold)
+        height = size * 0.52
+        for line in self.wrapped[key]:
+            if not self.trial:
+                if self.y + height > self.page_break_trigger:
+                    self.add_page()
                 self.set_text_color(*color)
-            for font, part, wide in pieces:
-                self.set_font(*font, size)
-                self.set_x(self.get_x())
-                self.cell(wide, height, part)
-            self.set_font(*plain, size)
-            self.cell(self.get_string_width(" "), height, "")
-        self.ln(height + gap)
+                for font, part, width in line:
+                    self.set_font(*font, size)
+                    self.cell(width, height, part)
+            self.ln(height)
+        self.ln(gap)
 
 
 def _write_finding(paper, number, finding, recording, color):
     promise, clause = finding["promise"], finding["clause"]
-    paper.set_draw_color(205, 208, 213)
-    paper.line(20, paper.get_y(), 190, paper.get_y())
-    paper.ln(3)
+    paper.rule()
     paper.write_line(f"{number}. {finding['headline']['en']}", 12.5, bold=True, color=color)
     at = f", at {clock(promise['start'])} in the recording" if recording and promise.get("start") is not None else ""
     paper.write_line(f"Said{at}", 9, color=SOFT, gap=0.5)
@@ -133,9 +161,7 @@ def _own_pages(paper, result, language, translated):
         color = {"agrees": GREEN, "not_sure": INK}.get(finding["verdict"], RED)
 
         def write(on, number=number, finding=finding, promise=promise, clause=clause, color=color):
-            on.set_draw_color(205, 208, 213)
-            on.line(20, on.get_y(), 190, on.get_y())
-            on.ln(3)
+            on.rule()
             on.write_line(f"{number}. {title_of(finding, language)}", 12.5, bold=True, color=color)
             at = f" ({clock(promise['start'])})" if recording and promise.get("start") is not None else ""
             on.write_line(f"{say['said']}{at}", 9, color=SOFT, gap=0.5)
@@ -200,9 +226,17 @@ def _marks(size: tuple[float, float], found: list[tuple[int, list[float], tuple]
     return bytes(sheet.output())
 
 
+_one_at_a_time = threading.Lock()  # on a small server, several at once would all be slow
+
+
 def make(result: dict, policy: bytes, letter: str, today: date, language: str = "en", translated: dict | None = None) -> bytes:
+    with _one_at_a_time:
+        return _make(result, policy, letter, today, language, translated or {})
+
+
+def _make(result, policy, letter, today, language, translated):
     book = PdfWriter()
-    book.append(io.BytesIO(_pages(result, letter, today, language, translated or {})))
+    book.append(io.BytesIO(_pages(result, letter, today, language, translated)))
     marked = {}
     for number, finding in _numbered(result):
         if finding["clause"] and finding["clause"]["box"]:

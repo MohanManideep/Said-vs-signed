@@ -596,11 +596,11 @@ def test_a_maturity_clause_cannot_break_a_promise_about_taking_money_out():
 
         line = {"id": "L1", "speaker": "", "start": None, "end": None, "text": "Withdraw all your money at any time."}
         finding, = checks.run(ask, [line], pages, "retelling", None, date.today(), "en")["findings"]
-        return finding["verdict"], finding["clause"]["quote"]
+        return finding["verdict"], finding["clause"] and finding["clause"]["quote"]
 
-    assert verdict(maturity, cited=1)[0] == "not_sure"
+    assert verdict(maturity, cited=1) == ("not_sure", None)  # and it is not shown as if it were about this promise
     assert verdict(maturity, leaving, cited=1) == ("differs", leaving)
-    assert verdict(maturity, leaving, cited=1, alone="neither")[0] == "not_sure"
+    assert verdict(maturity, leaving, cited=1, alone="neither") == ("not_sure", None)
     assert verdict(general, leaving, cited=1) == ("differs", leaving)  # the clause with a figure says more
     assert verdict(general, leaving, cited=1, alone="neither") == ("differs", general)
     assert not checks._on_leaving("If the life assured dies before the end of the policy term, we pay the sum assured.")
@@ -743,3 +743,26 @@ def test_a_page_header_is_never_the_evidence():
 
     assert (found := judged([1, 1, 6]))["verdict"] == "differs" and "surrender" in found["clause"]["quote"]
     assert (found := judged([1, 1, 1]))["verdict"] == "not_sure" and found["clause"] is None
+
+
+def test_pay_once_is_shown_with_the_clause_that_has_the_years():
+    texts = ("Premium instalment (without tax) Rs. 1,00,000", "The premium of Rs. 1,00,000 is payable yearly, for the full premium payment term of 10 years.", "The policy term is 20 years.")
+    pages = [{"page": 1, "ok": True, "blocks": [{"text": x, "box": None} for x in texts]}]
+    promise = {"id": 1, "quote": "Pay once", "english": "Pay 1,00,000 once.", "check": "payment_years", "firm": "yes", "said_paying_years": None}
+
+    def ask(name, *_, **__):
+        return {"verdict": "differs", "best": 1, "passages": [1]} if name.startswith("match") else {"relation": "contradicts", "passage": 1}
+    found, = checks._judge(ask, [promise], checks._clauses(pages), {}, "", True, lambda **_: None)
+    assert found["verdict"] == "differs" and "10 years" in found["clause"]["quote"]
+
+
+def test_a_clause_beside_a_doubt_is_tied_to_the_promise():
+    pages = [{"page": 1, "ok": True, "blocks": [{"text": x, "box": None} for x in ("The policy term is 20 years.", "Nomination: You may name a person.")]}]
+    promise = {"id": 1, "quote": "Free car", "english": "You get a free car.", "check": "other", "firm": "yes", "said_paying_years": None}
+
+    def judged(relation):
+        def ask(name, *_, **__):
+            return {"verdict": "differs", "best": 1, "passages": [1]} if name.startswith("match") else {"relation": relation, "passage": 1 if relation != "neither" else None}
+        return checks._judge(ask, [promise], checks._clauses(pages), {}, "", True, lambda **_: None)[0]
+    assert (found := judged("neither"))["verdict"] == "not_sure" and found["clause"] is None
+    assert (found := judged("supports"))["verdict"] == "not_sure" and "20 years" in found["clause"]["quote"]

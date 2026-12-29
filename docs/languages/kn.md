@@ -36,6 +36,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Kannada |
 | --- | --- |
+| do not match | ಹೊಂದದವು |
+| not in the policy | ಪಾಲಿಸಿಯಲ್ಲಿ ಇಲ್ಲದವು |
+| not sure | ಖಚಿತವಿಲ್ಲದವು |
+| match | ಹೊಂದುವವು |
+| Compared with a made-up sample policy, not yours. | ಇದು ಕಾಲ್ಪನಿಕ ಮಾದರಿ ಪಾಲಿಸಿಯೊಂದಿಗಿನ ಹೋಲಿಕೆ, ನಿಮ್ಮ ಪಾಲಿಸಿಯೊಂದಿಗೆ ಅಲ್ಲ. |
+| The sample policy | ಮಾದರಿ ಪಾಲಿಸಿ |
+| Making your PDF… | ನಿಮ್ಮ PDF ತಯಾರಾಗುತ್ತಿದೆ… |
+| Try again | ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ |
 | Did the agent’s promise make it into your policy? | ಏಜೆಂಟ್ ಹೇಳಿದ ಮಾತು ನಿಮ್ಮ ಪಾಲಿಸಿಯಲ್ಲಿ ಇದೆಯಾ? |
 | Add what the agent told you and the policy you got. We show where the two differ. | ಏಜೆಂಟ್ ಹೇಳಿದ್ದನ್ನು ಮತ್ತು ನಿಮಗೆ ಬಂದ ಪಾಲಿಸಿಯನ್ನು ಕೊಡಿ. ಎರಡರಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಎಲ್ಲಿದೆ ಎಂದು ತೋರಿಸುತ್ತೇವೆ. |
 | What the agent said | ಏಜೆಂಟ್ ಹೇಳಿದ್ದು |

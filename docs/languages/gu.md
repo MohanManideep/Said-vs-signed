@@ -35,6 +35,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Gujarati |
 | --- | --- |
+| do not match | મેળ ખાતાં નથી |
+| not in the policy | પોલિસીમાં નથી |
+| not sure | ખાતરી નથી |
+| match | મેળ ખાય છે |
+| Compared with a made-up sample policy, not yours. | આ સરખામણી એક કાલ્પનિક નમૂના પોલિસી સાથે છે, તમારી પોલિસી સાથે નહીં. |
+| The sample policy | નમૂના પોલિસી |
+| Making your PDF… | તમારી PDF બની રહી છે… |
+| Try again | ફરી પ્રયાસ કરો |
 | Did the agent’s promise make it into your policy? | એજન્ટે જે કહ્યું, તે તમારી પોલિસીમાં છે? |
 | Add what the agent told you and the policy you got. We show where the two differ. | એજન્ટે શું કહ્યું તે આપો અને તમારી પોલિસી આપો. બંનેમાં ફરક ક્યાં છે તે અમે બતાવીશું. |
 | What the agent said | એજન્ટે જે કહ્યું |

@@ -302,6 +302,11 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
         question = f"Policy:\n{policy}{sums}\n\nPromise:\n{_brief(promise)}"
         doubtful, unread, disputed, seen = False, False, False, None
         early = (promise["check"] in ("lock_in", "exit_loss") or _WANTS_OUT.search(promise["english"])) and not _OTHER_MONEY.search(promise["english"])
+
+        def about(clause):
+            """Beside a doubt we show a clause only if a second reader tied it to the promise. A clause on maturity says nothing about leaving early."""
+            return clause if clause and times[clause["quote"]] < 3 and (not early or _on_leaving(clause["quote"])) else None
+
         for reading in (1, 2, 3):
             if reading == 3 and (doubtful or not unread):
                 break  # a third reading is only for a promise that the first two left open without doubting it
@@ -315,8 +320,6 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             if not chosen:
                 unread = True  # a verdict without evidence says nothing
                 continue
-            if not seen or (early and not _on_leaving(seen["quote"])):
-                seen = clauses[next((i for i in chosen if early and _on_leaving(clauses[i]["quote"])), chosen[0])]
             if found["verdict"] == "unclear":
                 doubtful = True
                 continue
@@ -327,6 +330,8 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             if not second:
                 unread = True  # no opinion; the next reading may settle it
                 continue
+            if not seen and second.get("relation") in ("supports", "contradicts") and second.get("passage") in chosen:
+                seen = about(clauses[second["passage"]])
             wanted = {"agrees": "supports", "differs": "contradicts"}[found["verdict"]]
             if second.get("relation") == wanted and second.get("passage") in chosen:
                 if found["verdict"] == "differs" and doubtful:
@@ -349,7 +354,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             return None, None
         if again.get("found") == "no" and not disputed:
             return "missing", None
-        return "not_sure", clauses.get(again.get("passage")) or seen
+        return "not_sure", (about(clauses.get(again.get("passage"))) if again.get("found") == "yes" else None) or seen
 
     def fullest(years):
         """A clause that gives the payment years and the amount together says more than a line in a table."""
@@ -371,6 +376,11 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             if verdict == "differs" and said and years and said != years["value"] and years["value"] in numbers(clause["quote"]):
                 # The model filed it under another heading, but the dispute is about the payment years.
                 finding |= {"check": "payment_years", "policy_years": int(years["value"])}
+            elif verdict == "differs" and (promise["check"] == "payment_years" or said == 1):
+                # The right verdict, but perhaps on the amount alone. The clause with the years shows it best.
+                term = [c for c in clauses.values() if re.search(r"premium pay(ment|ing) term\D{0,20}\b([2-9]|\d\d) years", c["quote"], re.I)]
+                if years or (term and clause not in term):
+                    clause = fullest(years) if years else max(term, key=lambda c: len(numbers(c["quote"])))
         # "It may be more" is a hope. Nobody can be held to it.
         if promise["firm"] == "no" and verdict in ("differs", "missing"):
             verdict = "not_sure"

@@ -35,6 +35,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Bengali |
 | --- | --- |
+| do not match | মিলছে না |
+| not in the policy | পলিসিতে নেই |
+| not sure | নিশ্চিত নয় |
+| match | মিলছে |
+| Compared with a made-up sample policy, not yours. | এটা একটা বানানো নমুনা পলিসির সঙ্গে তুলনা, আপনার পলিসির সঙ্গে নয়। |
+| The sample policy | নমুনা পলিসি |
+| Making your PDF… | আপনার PDF তৈরি হচ্ছে… |
+| Try again | আবার চেষ্টা করুন |
 | Did the agent’s promise make it into your policy? | এজেন্ট যা বলেছে, তা কি আপনার পলিসিতে আছে? |
 | Add what the agent told you and the policy you got. We show where the two differ. | এজেন্ট কী বলেছে তা দিন, আর আপনার পলিসিটা দিন। দুটোর মধ্যে কোথায় ফারাক, আমরা দেখিয়ে দেব। |
 | What the agent said | এজেন্ট যা বলেছে |

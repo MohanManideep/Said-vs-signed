@@ -1,4 +1,5 @@
 export const text = {
+  tally: { differs: "do not match", missing: "not in the policy", not_sure: "not sure", agrees: "match" }, notYours: "Compared with a made-up sample policy, not yours.", samplePolicy: "The sample policy", making: "Making your PDF…", retry: "Try again",
   title: "Did the agent’s promise make it into your policy?",
   intro: "Add what the agent told you and the policy you got. We show where the two differ.",
   said: "What the agent said", signed: "What you signed",

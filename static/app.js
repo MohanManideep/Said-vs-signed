@@ -35,6 +35,7 @@ function h(tag, props = {}, ...children) {
   return node;
 }
 function show(next, focus = true) {
+  stopTry();
   screen = next;
   document.documentElement.lang = lang;
   $("#lang").value = lang; $("#english").hidden = lang === "en";
@@ -143,7 +144,7 @@ function showAnswer() {
   result = tried; sample = true;
   const field = view.querySelector(".own input");
   if (field && own) field.value = own;
-  answer.replaceChildren(...tried.findings.length ? tried.findings.map(finding) : [h("p", { className: "waiting" }, t().noPromises)]);
+  answer.replaceChildren(h("p", { className: "notice yours" }, h("strong", {}, t().notYours)), ...tried.findings.length ? tried.findings.map(finding) : [h("p", { className: "waiting" }, t().noPromises)]);
   answer.scrollIntoView({ block: "start", behavior: motion() });
 }
 function tryBox() {
@@ -166,6 +167,10 @@ function tryBox() {
   if (tried) setTimeout(() => { if (answer.isConnected) { showAnswer(); translate(); } });
   return h("section", { className: "try" }, h("h2", {}, t().tryTitle), h("p", {}, t().tryHint), list, live && form, live && h("p", { className: "goes" }, t().goesTo), answer);
 }
+// The microphone never stays on after the visitor has left the place where they pressed the button.
+let stopTry = () => {};
+addEventListener("pagehide", () => { stopTry(); stopRecorder(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { stopTry(); if (media?.state === "recording") media.stop(); } });
 /** A button that records until it is pressed again, or for at most so many seconds. */
 function recordButton(done, longest) {
   let recorder = null;
@@ -173,14 +178,16 @@ function recordButton(done, longest) {
     if (recorder) return recorder.stop();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!button.isConnected) return stream.getTracks().forEach(x => x.stop()); // they left while the browser asked
       const parts = [];
       recorder = new MediaRecorder(stream);
+      stopTry = () => { if (recorder) { recorder.onstop = null; recorder.stop(); recorder = null; } clearTimeout(timer); stream.getTracks().forEach(x => x.stop()); button.textContent = t().record; button.classList.remove("on"); stopTry = () => {}; };
       const timer = setTimeout(() => recorder?.stop(), longest * 1000);
       recorder.ondataavailable = e => parts.push(e.data);
       recorder.onstop = () => {
         clearTimeout(timer); stream.getTracks().forEach(x => x.stop());
         const type = recorder.mimeType, kind = ["mp4", "ogg"].find(x => type.includes(x)) || "webm";
-        recorder = null; button.textContent = t().record; button.classList.remove("on");
+        recorder = null; stopTry = () => {}; button.textContent = t().record; button.classList.remove("on");
         if (button.isConnected) done(new File(parts, `promise.${kind}`, { type }));
       };
       recorder.start(); button.textContent = t().stop; button.classList.add("on");
@@ -190,7 +197,8 @@ function recordButton(done, longest) {
 }
 
 /** On the first screen: a promise, corrected with the red pen. */
-const scene = () => h("div", { className: "scene", "aria-hidden": "true" }, h("span", { id: "scene" }, "…"), h("div", { className: "stamp" }, t().bigYears(10)));
+const scene = () => h("div", { className: "scene", "aria-hidden": "true" }, h("small", {}, t().said), h("span", { id: "scene" }, "…"), h("small", {}, t().signed), h("div", { className: "stamp" }, t().bigYears(10)),
+  h("p", { className: "clause", lang: "en" }, "The premium of Rs. 1,00,000 is payable ", h("mark", {}, "yearly"), ", at the start of each policy year, for the full premium payment term of ", h("mark", {}, "10 years"), "."));
 function fillScene() {
   const place = $("#scene"), first = chips[lang]?.[0]?.quote;
   if (place && first) place.textContent = `“${first.split(/(?<=[.।])\s/)[0]}”`;
@@ -313,6 +321,7 @@ function recorder() {
       if (media?.state === "recording") return media.stop();
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (screen !== steps || step !== 1 || mode !== "speak") return stream.getTracks().forEach(x => x.stop());
         const parts = [];
         media = new MediaRecorder(stream);
         media.ondataavailable = e => parts.push(e.data);
@@ -370,7 +379,7 @@ function review() {
 // "Start again" clears everything. After the sample, the visitor can also go back to what they had filled in.
 let ownSound = null;
 const again = () => {
-  const leave = () => { run++; say(""); read = received = policyFile = null; show(start); };
+  const leave = () => { run++; say(""); tried = null; own = ""; read = received = policyFile = null; show(start); };
   const filled = sample && (ownSound || draft.typed.trim() || draft.sheets.length || draft.received);
   return [filled && h("button", { type: "button", onclick() { setSound(ownSound); leave(); show(steps); } }, t().toDraft),
     h("button", { type: "button", onclick() {
@@ -467,7 +476,7 @@ function finding(f) {
       h("div", { className: "bubble" },
         h("div", { className: "where" }, result.source === "recording" || quick ? t().said : t().recalled, playButton(p, url) || (p.start !== null && h("span", {}, clock(p.start)))),
         h("blockquote", { className: p.quote.length < 110 ? "" : "long" }, p.quote), lang === "en" ? result.spoken !== "en" && p.english !== p.quote && h("p", { className: "english" }, p.english) : translated(p.quote)),
-      h("div", { className: "sheet-paper" }, h("div", { className: "where" }, t().signed, f.clause && h("span", {}, t().page(f.clause.page))),
+      h("div", { className: "sheet-paper" }, h("div", { className: "where" }, quick ? t().samplePolicy : t().signed, f.clause && h("span", {}, t().page(f.clause.page))),
         short && h("div", { className: "stamp" }, h("span", {}, short[0], short[1] && h("small", {}, short[1]))),
         f.clause ? [h("blockquote", { className: "clause", lang: "en" }, marked(f)), translated(f.clause.quote),
           h("button", { type: "button", className: "see", onclick: () => showPage(f.clause) }, t().seePage)]
@@ -486,18 +495,24 @@ function save(blob, name) {
 }
 /** One PDF with the promises, the clauses, the letter and the marked pages. A phone offers its share menu, a computer saves it. */
 async function sendEvidence(event) {
-  await busy(event.currentTarget, "", async () => {
+  view.querySelector(".error")?.remove();
+  const button = event.currentTarget, stop = new AbortController(), timer = setTimeout(() => stop.abort(), 90000);
+  button.textContent = t().making; button.setAttribute("aria-busy", "true");
+  let made = false;
+  await busy(button, "", async () => {
     const body = new FormData();
     body.set("letter", letterText); body.set("language", lang);
     if (!sample) policyFile.forEach(file => body.append("policy", file, file.name));
-    const response = await fetch(`api/jobs/${resultJob}/evidence`, { method: "POST", body }).catch(() => { throw new Error(t().offline); });
+    const response = await fetch(`api/jobs/${resultJob}/evidence`, { method: "POST", body, signal: stop.signal }).catch(() => { throw new Error(t().offline); });
     if (!response.ok) throw new Error(local((await response.json().catch(() => ({}))).detail) || t().offline);
-    const file = new File([await response.blob()], "said-vs-signed.pdf", { type: "application/pdf" });
+    const file = new File([await response.blob().catch(() => { throw new Error(t().offline); })], "said-vs-signed.pdf", { type: "application/pdf" });
+    made = true;
     if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
       try { return await navigator.share({ files: [file] }); } catch (error) { if (error.name === "AbortError") return; }
     }
     save(file, file.name);
   });
+  clearTimeout(timer); button.removeAttribute("aria-busy"); button.textContent = made ? "PDF ↓" : t().retry;
 }
 function returnsBlock() {
   const r = result.returns;
@@ -557,9 +572,10 @@ function results() {
   const partly = result.pages_read < result.pages_total; // never an all-clear when some pages are unread
   const title = bad ? t().problems(bad) : partly && result.findings.length ? t().incomplete : unsure ? t().unsureTitle(unsure) : result.findings.length ? t().noProblems : t().noPromises;
   return [
-    h("section", { className: "top" },
+    h("section", { className: "top" }, h("div", {},
       partly && h("p", { className: "notice unread", role: "status" }, title !== t().incomplete && h("strong", {}, `${t().incomplete}: `), t().pages(result.pages_read, result.pages_total)),
-      h("h1", {}, title), deadline(),
+      h("h1", {}, title), result.findings.length > 0 && h("ul", { className: "tally" }, Object.entries(t().tally).map(([verdict, name]) =>
+        h("li", { className: `${verdict}${count(verdict) ? "" : " none"}` }, h("b", {}, count(verdict)), " ", name))), deadline()), h("div", {},
         (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
           const button = e.currentTarget;
           busy(button, "", async () => {
@@ -573,7 +589,7 @@ function results() {
         } }, t().listen), h("button", { type: "button", onclick: share }, t().share)),
         sample && soundUrl && h("div", { className: "whole" }, h("span", {}, t().wholeCall), h("audio", { controls: true, preload: "metadata", src: soundUrl })),
       result.prepared && h("p", { className: "notice" }, t().prepared),
-      result.deadline?.window_days < 30 && h("p", { className: "notice" }, t().newRule(result.deadline.window_days))),
+      result.deadline?.window_days < 30 && h("p", { className: "notice" }, t().newRule(result.deadline.window_days)))),
     result.findings.length > 0 && deck(),
     returnsBlock(),
     h("section", { className: "band todo" }, h("h2", {}, t().todo),
