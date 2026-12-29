@@ -3,13 +3,15 @@
   "Premium payment term 10 years": "প্রিমিয়াম পরিশোধের মেয়াদ 10 বছর",
   "Maturity benefit: If the life assured is alive at the end of the policy term and all premiums have been paid, we will pay the guaranteed maturity benefit of Rs. 12,00,000 plus any bonuses declared.": "ম্যাচিউরিটি বেনিফিট: যদি পলিসি মেয়াদের শেষে জীবন বীমাকৃত ব্যক্তি জীবিত থাকেন এবং সমস্ত প্রিমিয়াম পরিশোধ করা হয়ে থাকে, তবে আমরা গ্যারান্টিযুক্ত ম্যাচিউরিটি বেনিফিট হিসেবে 12,00,000 টাকা এবং ঘোষিত যেকোনো বোনাস প্রদান করব।",
   "No benefit is payable to a living policyholder before the end of the policy term, except the surrender value.": "জীবিত পলিসিধারীর জন্য পলিসি মেয়াদের শেষ হওয়ার আগে কোনো সুবিধা প্রদেয় নয়, সারেন্ডার ভ্যালু ছাড়া।",
-  "Sum assured on death Rs. 10,00,000": "মৃত্যুর পর বীমা-পরিশোধের পরিমাণ হবে 10,00,000 টাকা।"
+  "Sum assured on death Rs. 10,00,000": "মৃত্যুর পর বীমা-পরিশোধের পরিমাণ হবে 10,00,000 টাকা।",
+  "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "পলিসির প্রিমিয়াম 1,00,000 টাকা প্রতি বছর পলিসি বছরের শুরুতে দিতে হবে, এবং এটি 10 বছরের পূর্ণ প্রিমিয়াম পেমেন্ট মেয়াদের জন্য প্রযোজ্য।"
  },
  "gu": {
   "Premium payment term 10 years": "પ્રીમિયમ ભરવાની મુદત 10 વર્ષ છે.",
   "Maturity benefit: If the life assured is alive at the end of the policy term and all premiums have been paid, we will pay the guaranteed maturity benefit of Rs. 12,00,000 plus any bonuses declared.": "મેચ્યોરિટી બેનિફિટ: જો પોલિસીની મુદતના અંતે જીવન વીમો ધરાવનાર જીવિત હોય અને તમામ પ્રીમિયમ ચૂકવવામાં આવ્યા હોય, તો અમે રૂ. 12,00,000 ની ગેરંટી મેચ્યોરિટી બેનિફિટ વત્તા જાહેર કરાયેલ કોઈપણ બોનસ ચૂકવીશું.",
   "If you surrender the policy after paying two full years of premiums, the surrender value is 30% of the total premiums paid.": "જો તમે 2 પૂરા વર્ષના પ્રીમિયમ ચૂકવ્યા પછી પોલિસી સરેન્ડર કરો છો, તો સરેન્ડર વેલ્યુ કુલ ચૂકવેલા પ્રીમિયમના 30% છે.",
-  "Sum assured on death Rs. 10,00,000": "મૃત્યુ પર વીમાની રકમ રૂ. 10,00,000"
+  "Sum assured on death Rs. 10,00,000": "મૃત્યુ પર વીમાની રકમ રૂ. 10,00,000",
+  "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "પોલિસીના દરેક વર્ષની શરૂઆતમાં, 10 વર્ષની સંપૂર્ણ પ્રીમિયમ ચુકવણી મુદત માટે, 1,00,000 રૂપિયાનું પ્રીમિયમ વાર્ષિક ચૂકવવાપાત્ર છે."
  },
  "hi": {
   "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "पॉलिसी की प्रीमियम 1,00,000 रुपये प्रति वर्ष देय है, जो हर पॉलिसी वर्ष की शुरुआत में, 10 वर्षों की पूर्ण प्रीमियम भुगतान अवधि के लिए देय है।",
@@ -39,13 +41,15 @@
   "Premium payment term 10 years": "പ്രീമിയം അടയ്ക്കേണ്ട കാലാവധി 10 വർഷമാണ്.",
   "Maturity benefit: If the life assured is alive at the end of the policy term and all premiums have been paid, we will pay the guaranteed maturity benefit of Rs. 12,00,000 plus any bonuses declared.": "മെച്യൂരിറ്റി ആനുകൂല്യം: പോളിസി കാലാവധി അവസാനിക്കുമ്പോൾ ലൈഫ് അഷ്വർഡ് ജീവിച്ചിരിക്കുകയും എല്ലാ പ്രീമിയങ്ങളും അടയ്ക്കുകയും ചെയ്താൽ, ഉറപ്പായ മെച്യൂരിറ്റി ആനുകൂല്യമായ 12,00,000 രൂപയും പ്രഖ്യാപിച്ച ബോണസും ഞങ്ങൾ നൽകും.",
   "If you surrender the policy after paying two full years of premiums, the surrender value is 30% of the total premiums paid.": "നിങ്ങൾ രണ്ട് മുഴുവൻ വർഷത്തെ പ്രീമിയം അടച്ചതിന് ശേഷം പോളിസി സറണ്ടർ ചെയ്താൽ, അടച്ച മൊത്തം പ്രീമിയത്തിന്റെ 30% ആണ് സറണ്ടർ മൂല്യം.",
-  "Sum assured on death Rs. 10,00,000": "മരണത്തിന് ലഭിക്കുന്ന തുക 10,00,000 രൂപയാണ്"
+  "Sum assured on death Rs. 10,00,000": "മരണത്തിന് ലഭിക്കുന്ന തുക 10,00,000 രൂപയാണ്",
+  "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "1,00,000 രൂപയുടെ പ്രീമിയം ഓരോ പോളിസി വർഷത്തിൻ്റെയും തുടക്കത്തിൽ, 10 വർഷത്തെ പൂർണ്ണ പ്രീമിയം പേയ്‌മെൻ്റ് കാലാവധിക്കായി വർഷം തോറും അടയ്‌ക്കേണ്ടതാണ്."
  },
  "mr": {
   "Premium payment term 10 years": "प्रीमियम भरण्याची मुदत 10 वर्षे आहे.",
   "If you surrender the policy after paying two full years of premiums, the surrender value is 30% of the total premiums paid.": "जर तुम्ही 2 पूर्ण वर्षे प्रीमियम भरल्यानंतर पॉलिसी सरेंडर केली, तर सरेंडर मूल्य एकूण भरलेल्या प्रीमियमच्या 30% असेल.",
   "Maturity benefit: If the life assured is alive at the end of the policy term and all premiums have been paid, we will pay the guaranteed maturity benefit of Rs. 12,00,000 plus any bonuses declared.": "परिपक्वता लाभ: जर विमाधारक पॉलिसी मुदतीच्या शेवटी जिवंत असेल आणि सर्व प्रीमियम भरले गेले असतील, तर आम्ही रु. 12,00,000 चा हमीशीर परिपक्वता लाभ आणि घोषित केलेले कोणतेही बोनस देऊ.",
-  "Sum assured on death Rs. 10,00,000": "मृत्यूवरची विमा रक्कम 10,00,000 रुपये आहे"
+  "Sum assured on death Rs. 10,00,000": "मृत्यूवरची विमा रक्कम 10,00,000 रुपये आहे",
+  "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "पॉलिसीच्या प्रत्येक वर्षाच्या सुरुवातीला, 10 वर्षांच्या पूर्ण प्रीमियम भरण्याच्या कालावधीसाठी, दरवर्षी 1,00,000 रुपये प्रीमियम भरणे आवश्यक आहे."
  },
  "or": {
   "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "ପଲିସି ବର୍ଷର ଆରମ୍ଭରେ, 10 ବର୍ଷର ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରିମିୟମ୍ ଦେୟ ଅବଧି ପାଇଁ, ପ୍ରତି ବର୍ଷ 1,00,000 ଟଙ୍କାର ପ୍ରିମିୟମ୍ ଦେୟ ହେବ।",
@@ -57,7 +61,8 @@
   "Premium payment term 10 years": "ਪ੍ਰੀਮੀਅਮ ਭੁਗਤਾਨ ਦੀ ਮਿਆਦ 10 ਸਾਲ ਹੈ।",
   "Maturity benefit: If the life assured is alive at the end of the policy term and all premiums have been paid, we will pay the guaranteed maturity benefit of Rs. 12,00,000 plus any bonuses declared.": "ਮੈਚਿਓਰਿਟੀ ਲਾਭ: ਜੇਕਰ ਬੀਮਾਧਾਰਕ ਪਾਲਿਸੀ ਦੀ ਮਿਆਦ ਦੇ ਅੰਤ 'ਤੇ ਜਿਉਂਦਾ ਹੈ ਅਤੇ ਸਾਰੇ ਪ੍ਰੀਮੀਅਮ ਅਦਾ ਕੀਤੇ ਗਏ ਹਨ, ਤਾਂ ਅਸੀਂ ਗਾਰੰਟੀ ਮੈਚਿਓਰਿਟੀ ਲਾਭ Rs. 12,00,000 ਦੇ ਨਾਲ ਐਲਾਨੇ ਗਏ ਕਿਸੇ ਵੀ ਬੋਨਸ ਦਾ ਭੁਗਤਾਨ ਕਰਾਂਗੇ।",
   "If you surrender the policy after paying two full years of premiums, the surrender value is 30% of the total premiums paid.": "ਜੇ ਤੁਸੀਂ ਦੋ ਪੂਰੇ ਸਾਲ ਦੇ ਪ੍ਰੀਮੀਅਮ ਭਰਨ ਤੋਂ ਬਾਅਦ ਪਾਲਿਸੀ ਸਰੈਂਡਰ ਕਰਦੇ ਹੋ, ਤਾਂ ਸਰੈਂਡਰ ਵੈਲਿਊ ਕੁੱਲ ਪ੍ਰੀਮੀਅਮ ਦੇ 30% ਹੋਵੇਗੀ।",
-  "Sum assured on death Rs. 10,00,000": "ਮੌਤ 'ਤੇ ਬੀਮਾ ਰਾਸ਼ੀ 10,00,000"
+  "Sum assured on death Rs. 10,00,000": "ਮੌਤ 'ਤੇ ਬੀਮਾ ਰਾਸ਼ੀ 10,00,000",
+  "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "ਪਾਲਿਸੀ ਦੇ ਹਰ ਸਾਲ ਦੀ ਸ਼ੁਰੂਆਤ ਵਿੱਚ, 10 ਸਾਲਾਂ ਦੀ ਪੂਰੀ ਪ੍ਰੀਮੀਅਮ ਭੁਗਤਾਨ ਮਿਆਦ ਲਈ, 1,00,000 ਰੁਪਏ ਦਾ ਪ੍ਰੀਮੀਅਮ ਹਰ ਸਾਲ ਅਦਾ ਕਰਨਾ ਯੋਗ ਹੈ।"
  },
  "ta": {
   "The premium of Rs. 1,00,000 is payable yearly, at the start of each policy year, for the full premium payment term of 10 years.": "ரூ. 1,00,000 பிரீமியம் ஒவ்வொரு பாலிசி வருடத்தின் தொடக்கத்திலும், 10 வருட முழு பிரீமியம் செலுத்தும் காலத்திற்கும் வருடாந்திரம் செலுத்த வேண்டும்.",

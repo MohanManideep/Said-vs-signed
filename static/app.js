@@ -150,7 +150,7 @@ function tryBox() {
     if (own.trim()) ask(e.submitter || form.querySelector("[type=submit]"), { typed: own }); else text.focus();
   } }, text, h("button", { type: "submit" }, t().tryGo), mic);
   if (tried) setTimeout(() => { if (answer.isConnected) { showAnswer(); translate(); } });
-  return h("section", { className: "try" }, h("h2", {}, t().tryTitle), h("p", {}, t().tryHint), list, live && form, answer);
+  return h("section", { className: "try" }, h("h2", {}, t().tryTitle), h("p", {}, t().tryHint), list, live && form, live && h("p", { className: "soft goes" }, t().goesTo), answer);
 }
 /** A button that records until it is pressed again, or for at most so many seconds. */
 function recordButton(done, longest) {
@@ -180,7 +180,7 @@ function start() {
   const file = h("label", { hidden: mode !== "file" }, h("span", {}, t().recording),
     h("input", { type: "file", accept: "audio/*,.m4a,.amr,.opus,.mp4", onchange: e => setSound(e.target.files[0] || null) }),
     h("small", { className: "soft" }, t().audioLimit), mode === "file" && sound && h("span", { className: "soft" }, sound.name));
-  const speak = h("div", { hidden: mode !== "speak" }, h("p", {}, t().speakHint), recorder());
+  const speak = h("div", { hidden: mode !== "speak" }, h("p", {}, t().speakHint), h("p", { className: "soft" }, t().goesTo), recorder());
   const spoken = h("label", { hidden: mode === "type" }, h("span", {}, t().spoken),
     h("select", { onchange: e => { draft.spoken = e.target.value; } },
       Object.entries({ ...NAMES, en: "English" }).map(([code, name]) => h("option", { value: code, lang: code, selected: code === (draft.spoken || lang) }, name))));
@@ -264,6 +264,7 @@ async function trySample(event) {
   await busy(event.target, "", async mine => {
     const [data, heard] = await Promise.all([call(`api/sample?language=${voice()}`), fetch(`api/sample/call/${voice()}`).then(r => r.ok ? r.blob() : null).catch(() => null)]);
     if (mine !== run) return;
+    stopRecorder(); ownSound = sound;
     setSound(heard); read = data; received = data.received; sample = true;
     await check(mine);
   });
@@ -280,14 +281,17 @@ function review() {
       h("textarea", { rows: 1, value: line.text, maxLength: 5000, "aria-label": `${who(line)} ${line.start ?? ""}`, oninput: e => { line.text = e.target.value; } })))),
     h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: compare }, t().compare), again())];
 }
-const again = () => h("button", { type: "button", onclick() {
-  run++; say(""); setSound(null);
-  if (!sample) {
-    Object.assign(draft, { typed: "", policy: [], received: "", spoken: null });
-    mode = "file"; read = received = policyFile = null;
-  }
-  show(start);
-} }, t().back);
+// "Start again" clears everything. After the sample, the visitor can also go back to what they had filled in.
+let ownSound = null;
+const again = () => {
+  const leave = () => { run++; say(""); read = received = policyFile = null; show(start); };
+  const filled = sample && (ownSound || draft.typed.trim() || draft.policy.length || draft.received);
+  return [filled && h("button", { type: "button", onclick() { setSound(ownSound); leave(); } }, t().toDraft),
+    h("button", { type: "button", onclick() {
+      Object.assign(draft, { typed: "", policy: [], received: "", spoken: null });
+      mode = "file"; ownSound = null; setSound(null); leave();
+    } }, t().back)];
+};
 
 let result = null, resultJob = null, letterText = "";
 async function compare(event) {
@@ -421,17 +425,22 @@ function results() {
     return found.length > 0 && h("details", { open: !bad || verdict === "not_sure" }, h("summary", {}, `${title} (${found.length})`), found.map(finding));
   };
   const unsure = result.findings.filter(f => f.verdict === "not_sure").length;
-  const title = bad ? t().problems(bad) : unsure ? t().unsureTitle(unsure) : result.findings.length ? t().noProblems : t().noPromises;
+  const partly = result.pages_read < result.pages_total; // never an all-clear when some pages are unread
+  const title = bad ? t().problems(bad) : partly && result.findings.length ? t().incomplete : unsure ? t().unsureTitle(unsure) : result.findings.length ? t().noProblems : t().noPromises;
   const area = h("textarea", { className: "letter", lang: "en", value: letterText, "aria-label": t().letter, oninput: e => { letterText = e.target.value; } });
   return [
+    partly && h("p", { className: "notice unread", role: "status" }, title !== t().incomplete && h("strong", {}, `${t().incomplete}: `), t().pages(result.pages_read, result.pages_total)),
     h("section", { className: "top" }, h("h1", {}, title), deadline()),
     result.prepared && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().prepared),
-    result.pages_read < result.pages_total && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().pages(result.pages_read, result.pages_total)),
     (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
-      busy(e.currentTarget, "", async () => {
+      const button = e.currentTarget;
+      busy(button, "", async () => {
         const response = await fetch(`api/jobs/${resultJob}/voice/${lang}`);
         if (!response.ok) throw new Error(t().offline);
-        stopAt = null; player.src = URL.createObjectURL(await response.blob()); await player.play();
+        player.pause();
+        const spoken = h("audio", { controls: true, "aria-label": t().listen, src: URL.createObjectURL(await response.blob()) });
+        button.replaceWith(spoken); // the browser's own player can pause, go back and change the speed
+        spoken.focus(); await spoken.play().catch(() => {});
       });
     } }, t().listen),
       h("button", { type: "button", onclick: share }, t().share)),

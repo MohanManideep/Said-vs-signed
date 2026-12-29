@@ -14,6 +14,7 @@ export const text = {
   compare: "Compare with the policy", back: "Start again", agent: "Agent", buyer: "You", speaker: "Speaker",
   problems: n => n === 1 ? "1 promise does not match" : `${n} promises do not match`,
   unsureTitle: n => n === 1 ? "We are not sure about 1 promise" : `We are not sure about ${n} promises`,
+  incomplete: "This check is not complete", toDraft: "Back to my own details", goesTo: "What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers.",
   noProblems: "We found no mismatch", noPromises: "We found no clear promises",
   left: n => n === 1 ? "day left to cancel" : "days left to cancel", until: d => `Last day: ${d}. Check this date with the insurer.`,
   late: "The cancel period is over", lateHint: "You can still complain to the insurer in writing.",

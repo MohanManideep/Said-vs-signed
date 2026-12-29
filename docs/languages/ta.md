@@ -23,6 +23,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | {n} promises do not match your policy. | {n} வாக்குறுதிகள் உங்கள் பாலிசியுடன் பொருந்தவில்லை. |
 | We could not find one of them in the policy at all. | அவற்றில் ஒன்று பாலிசியில் எங்கேயும் இல்லை. |
 | We could not find {n} of them in the policy at all. | அவற்றில் {n} பாலிசியில் எங்கேயும் இல்லை. |
+| We could not read every page of the policy, so this check is not complete. | பாலிசியின் எல்லாப் பக்கங்களையும் படிக்க முடியவில்லை. அதனால் இந்தச் சரிபார்ப்பு முழுமையாகவில்லை. |
 | Every promise we checked matches your policy. | நாங்கள் பார்த்த எல்லா வாக்குறுதிகளும் உங்கள் பாலிசியுடன் பொருந்துகின்றன. |
 | We are not sure about 1. | ஒரு விஷயத்தைப் பற்றி எங்களால் உறுதியாகச் சொல்ல முடியவில்லை. |
 | We are not sure about {n}. | {n} விஷயங்களைப் பற்றி எங்களால் உறுதியாகச் சொல்ல முடியவில்லை. |
@@ -72,6 +73,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | நபர் |
 | 5 promises do not match | 5 வாக்குறுதிகள் பொருந்தவில்லை |
 | We are not sure about 5 promises | 5 வாக்குறுதிகள் பற்றி எங்களுக்கு உறுதியாகத் தெரியவில்லை |
+| This check is not complete | இந்தச் சரிபார்ப்பு முழுமையாகவில்லை |
+| Back to my own details | என் விவரங்களுக்குத் திரும்புங்கள் |
+| What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | நீங்கள் சொல்வதும் டைப் செய்வதும் Sarvam AI-க்குச் செல்லும். அது சில காலம் நகல்களை வைத்திருக்கலாம், தன் மாடல்களை மேம்படுத்தப் பயன்படுத்தலாம். பெயர், போன் எண், பாலிசி எண் சொல்ல வேண்டாம். |
 | We found no mismatch | எந்த வேறுபாடும் தெரியவில்லை |
 | We found no clear promises | தெளிவான வாக்குறுதிகள் எதுவும் கிடைக்கவில்லை |
 | days left to cancel | நாட்களுக்குள் ரத்து செய்யலாம் |

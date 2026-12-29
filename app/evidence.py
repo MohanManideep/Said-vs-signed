@@ -13,17 +13,25 @@ from .text import written_in
 from .wording import clock, rupees
 
 FONTS = Path(__file__).parent / "fonts"
-INK, SOFT, RED = (20, 48, 43), (75, 99, 93), (168, 31, 40)
+INK, SOFT, RED, GREEN = (20, 48, 43), (75, 99, 93), (168, 31, 40), (22, 105, 72)
 
 
 class _Paper(FPDF):
-    def __init__(self):
+    def __init__(self, notice=""):
         super().__init__(format="A4")
+        self.notice = notice
         self.set_margins(20, 18)
         self.set_auto_page_break(True, 20)
         self.add_font("latin", "", FONTS / "telugu.ttf")  # Anek Telugu also holds the Latin letters
         self.add_font("latin", "B", FONTS / "bold.ttf")
         self.set_text_shaping(True)
+
+    def header(self):
+        if self.notice:
+            self.set_font("latin", "B", 10)
+            self.set_text_color(*RED)
+            self.cell(0, 6, self.notice, align="C", new_x="LMARGIN", new_y="NEXT")
+            self.ln(3)
 
     def footer(self):
         self.set_y(-14)
@@ -45,42 +53,78 @@ class _Paper(FPDF):
         self.ln(gap)
 
 
+def _write_finding(paper, number, finding, recording, color):
+    promise, clause = finding["promise"], finding["clause"]
+    paper.set_draw_color(195, 208, 203)
+    paper.line(20, paper.get_y(), 190, paper.get_y())
+    paper.ln(3)
+    paper.write_line(f"{number}. {finding['headline']['en']}", 12.5, bold=True, color=color)
+    at = f", at {clock(promise['start'])} in the recording" if recording and promise.get("start") is not None else ""
+    paper.write_line(f"Said{at}", 9, color=SOFT, gap=0.5)
+    paper.write_line(promise["quote"], 12)
+    if promise["english"] != promise["quote"]:
+        paper.write_line(f"In English: {promise['english']}", 10, color=SOFT)
+    if clause:
+        # A clause under a doubt is only the nearest one, so it does not count as what was signed about this.
+        place = "The nearest clause" if finding["verdict"] == "not_sure" else "Signed"
+        paper.write_line(f"{place}, page {clause['page']} of the policy", 9, color=SOFT, gap=0.5)
+        paper.write_line(clause["quote"], 11, gap=4)
+    else:
+        paper.write_line("Signed", 9, color=SOFT, gap=0.5)
+        paper.write_line("We could not find a clear clause for this." if finding["verdict"] == "not_sure"
+                         else "We searched every page of the policy and could not find this.", 11, gap=4)
+
+
+def _write_money(paper, returned):
+    paper.write_line("The money", 14, bold=True)
+    years = returned["term_years"]
+    paper.write_line(f"Premiums in all: {rupees(returned['total_paid'])}.", gap=0.5)
+    for kind, words in (("guaranteed", "Guaranteed"), ("projected", "Not guaranteed, only if bonuses are paid:")):
+        if kind in returned:
+            x = returned[kind]
+            paper.write_line(f"{words} {rupees(x['amount'])} after {years} years (page {x['page']}). That is about {x['yearly_return']}% a year.", gap=0.5)
+    paper.write_line("Before tax, and without a value for the life cover.", 9, color=SOFT)
+
+
+def _numbered(result: dict) -> list[tuple[int, dict]]:
+    """What does not match comes first, then doubts, then what matches. The same numbers stand beside the marks on the policy pages."""
+    order = {"differs": 0, "missing": 0, "not_sure": 1, "agrees": 2}
+    return list(enumerate(sorted(result["findings"], key=lambda f: order[f["verdict"]]), 1))
+
+
 def _pages(result: dict, letter: str, today: date) -> bytes:
-    paper = _Paper()
+    paper = _Paper("DEMONSTRATION ONLY. The sale and the policy are made up." if result.get("prepared") else "")
     paper.set_title("What was said and what was signed")
     paper.add_page()
+
+    def together(write, *values):
+        """Start a new page only if this part does not fit on the rest of this one."""
+        with paper.offset_rendering() as trial:
+            write(trial, *values)
+        if trial.page_break_triggered:
+            paper.add_page()
+        write(paper, *values)
+
     paper.write_line("What was said and what was signed", 19, bold=True, gap=2)
     recording = result["source"] == "recording"
     source = "a recording of the sale. Times are minutes and seconds from its start" if recording else "what the buyer remembers"
     paper.write_line(f"{today:%d %B %Y}. The promises come from {source}. The clauses are quoted from the policy, and the pages are attached "
-                     "with each clause marked. English translations were made by AI. Please check them before you send this.", 9.5, color=SOFT, gap=5)
-    problems = [f for f in result["findings"] if f["verdict"] in ("differs", "missing")]
-    for number, finding in enumerate(problems, 1):
-        promise, clause = finding["promise"], finding["clause"]
-        if paper.will_page_break(55):
-            paper.add_page()
-        paper.set_draw_color(195, 208, 203)
-        paper.line(20, paper.get_y(), 190, paper.get_y())
-        paper.ln(3)
-        paper.write_line(f"{number}. {finding['headline']['en']}", 12.5, bold=True, color=RED)
-        at = f", at {clock(promise['start'])} in the recording" if recording and promise.get("start") is not None else ""
-        paper.write_line(f"Said{at}", 9, color=SOFT, gap=0.5)
-        paper.write_line(promise["quote"], 12)
-        if promise["english"] != promise["quote"]:
-            paper.write_line(f"In English: {promise['english']}", 10, color=SOFT)
-        if clause:
-            paper.write_line(f"Signed, page {clause['page']} of the policy", 9, color=SOFT, gap=0.5)
-            paper.write_line(clause["quote"], 11, gap=5)
-        else:
-            paper.write_line("Signed", 9, color=SOFT, gap=0.5)
-            paper.write_line(f"We could not find this in the policy. All {result['pages_total']} pages were searched.", 11, gap=5)
-    returned = (result["returns"] or {}).get("guaranteed")
-    if returned:
-        if paper.will_page_break(25):
-            paper.add_page()
-        paper.write_line("The money", 12.5, bold=True)
-        paper.write_line(f"Premiums in all: {rupees(result['returns']['total_paid'])}. Guaranteed after {result['returns']['term_years']} years: "
-                         f"{rupees(returned['amount'])}. That is about {returned['yearly_return']}% a year, before tax and without a value for the life cover.")
+                     "with each clause marked. English translations were made by AI. Please check them before you send this.", 9.5, color=SOFT, gap=4)
+    if result["pages_read"] < result["pages_total"]:
+        paper.write_line(f"This check is not complete. Only {result['pages_read']} of {result['pages_total']} pages of the policy could be read.",
+                         11, bold=True, color=RED, gap=4)
+    findings = _numbered(result)
+    for title, verdicts, color in (("Promises that do not match", ("differs", "missing"), RED), ("Not clear from the policy", ("not_sure",), INK),
+                                   ("Promises that match", ("agrees",), GREEN)):
+        part = [(number, f) for number, f in findings if f["verdict"] in verdicts]
+        for place, (number, finding) in enumerate(part):
+            def write(on, title=title if place == 0 else "", number=number, finding=finding, color=color):
+                if title:
+                    on.write_line(title, 14, bold=True, gap=2)
+                _write_finding(on, number, finding, recording, color)
+            together(write)
+    if result["returns"]:
+        together(_write_money, result["returns"])
     if letter.strip():
         paper.add_page()
         for paragraph in letter.strip().split("\n"):
@@ -88,19 +132,21 @@ def _pages(result: dict, letter: str, today: date) -> bytes:
     return bytes(paper.output())
 
 
-def _marks(size: tuple[float, float], found: list[tuple[int, list[float]]]) -> bytes:
+def _marks(size: tuple[float, float], found: list[tuple[int, list[float], tuple]]) -> bytes:
     """A clear page of the same size, with a box and a number for each clause."""
     width, height = size
     sheet = FPDF(unit="pt", format=(width, height))
     sheet.set_auto_page_break(False)
     sheet.add_page()
-    sheet.set_draw_color(*RED)
-    sheet.set_text_color(*RED)
     sheet.set_line_width(1.5)
     sheet.set_font("helvetica", "B", 12)
-    for number, (x1, y1, x2, y2) in found:
+    used = {}
+    for number, (x1, y1, x2, y2), color in found:
+        sheet.set_draw_color(*color)
+        sheet.set_text_color(*color)
+        beside = used[x1, y1] = used.get((x1, y1), -1) + 1  # two promises can meet the same clause
         sheet.rect(x1 * width - 3, y1 * height - 3, (x2 - x1) * width + 6, (y2 - y1) * height + 6)
-        sheet.text(max(4, x1 * width - 18), y1 * height + 10, str(number))
+        sheet.text(max(4, x1 * width - 18), y1 * height + 10 + 14 * beside, str(number))
     return bytes(sheet.output())
 
 
@@ -108,10 +154,10 @@ def make(result: dict, policy: bytes, letter: str, today: date) -> bytes:
     book = PdfWriter()
     book.append(io.BytesIO(_pages(result, letter, today)))
     marked = {}
-    problems = [f for f in result["findings"] if f["verdict"] in ("differs", "missing")]
-    for number, finding in enumerate(problems, 1):
+    for number, finding in _numbered(result):
         if finding["clause"] and finding["clause"]["box"]:
-            marked.setdefault(finding["clause"]["page"], []).append((number, finding["clause"]["box"]))
+            color = {"agrees": GREEN, "not_sure": SOFT}.get(finding["verdict"], RED)
+            marked.setdefault(finding["clause"]["page"], []).append((number, finding["clause"]["box"], color))
     pages = PdfReader(io.BytesIO(policy)).pages
     for number, found in sorted(marked.items()):
         if number > len(pages):

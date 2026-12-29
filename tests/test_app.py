@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 from fastapi.testclient import TestClient
 
-from app import checks, main, money, samples, sarvam_api, wording, words
+from app import checks, evidence, main, money, samples, sarvam_api, wording, words
 from app.prompts import LANGUAGE_NAMES
 from app.text import SCRIPTS, numbers, passages, pieces, written_in
 
@@ -572,6 +572,58 @@ def wait_until(ready):
             return
         time.sleep(0.02)
     raise AssertionError("still waiting")
+
+
+def test_a_maturity_clause_cannot_break_a_promise_about_taking_money_out():
+    maturity = "Maturity benefit: If the policy has not lapsed or been surrendered, we pay Rs. 5,00,000 at the end of the term."
+    leaving = "On surrender after two years we pay 30% of the premiums."
+    general = "Nothing is payable to a living policyholder before the end of the policy term."
+
+    def verdict(*texts, cited, alone="contradicts"):
+        pages = [{"page": 1, "ok": True, "blocks": [{"text": t, "box": None} for t in texts]}]
+
+        def ask(name, system, user, schema, think=False):
+            if name.startswith("promises"):
+                return {"lines": [{"line": 1, "english": "Withdraw all your money at any time.", "who": "seller", "kind": "claim", "firm": "yes",
+                                   "said_paying_years": None, "check": "lock_in"}]}
+            if name.startswith("match"):
+                return {"passages": list(range(1, len(texts) + 1)), "comparison": "", "best": cited, "verdict": "differs"}
+            if name.endswith("alone"):
+                return {"relation": alone, "passage": None}
+            return {"relation": "contradicts", "passage": cited} if name.startswith("second_look") else {}
+
+        line = {"id": "L1", "speaker": "", "start": None, "end": None, "text": "Withdraw all your money at any time."}
+        finding, = checks.run(ask, [line], pages, "retelling", None, date.today(), "en")["findings"]
+        return finding["verdict"], finding["clause"]["quote"]
+
+    assert verdict(maturity, cited=1)[0] == "not_sure"
+    assert verdict(maturity, leaving, cited=1) == ("differs", leaving)
+    assert verdict(maturity, leaving, cited=1, alone="neither")[0] == "not_sure"
+    assert verdict(general, leaving, cited=1) == ("differs", leaving)  # the clause with a figure says more
+    assert verdict(general, leaving, cited=1, alone="neither") == ("differs", general)
+    assert not checks._on_leaving("If the life assured dies before the end of the policy term, we pay the sum assured.")
+
+
+def test_unread_pages_are_never_an_all_clear():
+    result = samples.result("te")
+    good = [f for f in result["findings"] if f["verdict"] == "agrees"]
+    whole = wording.summary(result | {"findings": good})["en"]
+    partly = wording.summary(result | {"findings": good, "pages_read": 5})["en"]
+    assert "matches your policy" in whole
+    assert partly.startswith("We could not read every page") and "matches your policy" not in partly
+
+
+def test_evidence_shows_everything_and_labels_the_demonstration():
+    from pypdf import PdfReader
+
+    policy = (samples.FOLDER / "policy.pdf").read_bytes()
+    for prepared in (True, False):
+        result = main._dress(samples.result("te"), "te", prepared, date(2026, 12, 20))
+        assert ("DEMONSTRATION ONLY" in result["letter"]) is prepared
+        text = [page.extract_text() for page in PdfReader(io.BytesIO(evidence.make(result, policy, result["letter"], date.today()))).pages]
+        assert "Promises that match" in "".join(text) and "4.5% a year" in "".join(text) and "1.2% a year" in "".join(text)
+        ours = [page for page in text if "Made with Said vs Signed" in page]
+        assert len(ours) == 3 and all(("DEMONSTRATION ONLY" in page) is prepared for page in ours)
 
 
 def test_sarvam_calls_match_the_sdk(monkeypatch):

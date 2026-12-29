@@ -23,6 +23,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | {n} promises do not match your policy. | {n} ਵਾਅਦੇ ਤੁਹਾਡੀ ਪਾਲਿਸੀ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ। |
 | We could not find one of them in the policy at all. | ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਪਾਲਿਸੀ ਵਿੱਚ ਕਿਤੇ ਨਹੀਂ ਮਿਲਿਆ। |
 | We could not find {n} of them in the policy at all. | ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ {n} ਪਾਲਿਸੀ ਵਿੱਚ ਕਿਤੇ ਨਹੀਂ ਮਿਲੇ। |
+| We could not read every page of the policy, so this check is not complete. | ਅਸੀਂ ਪਾਲਿਸੀ ਦੇ ਸਾਰੇ ਪੰਨੇ ਨਹੀਂ ਪੜ੍ਹ ਸਕੇ, ਇਸ ਲਈ ਇਹ ਜਾਂਚ ਅਧੂਰੀ ਹੈ। |
 | Every promise we checked matches your policy. | ਅਸੀਂ ਜੋ ਵਾਅਦੇ ਜਾਂਚੇ, ਉਹ ਸਾਰੇ ਤੁਹਾਡੀ ਪਾਲਿਸੀ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਹਨ। |
 | We are not sure about 1. | ਇੱਕ ਗੱਲ ਬਾਰੇ ਅਸੀਂ ਪੱਕਾ ਨਹੀਂ ਕਹਿ ਸਕਦੇ। |
 | We are not sure about {n}. | {n} ਗੱਲਾਂ ਬਾਰੇ ਅਸੀਂ ਪੱਕਾ ਨਹੀਂ ਕਹਿ ਸਕਦੇ। |
@@ -72,6 +73,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | ਵਿਅਕਤੀ |
 | 5 promises do not match | 5 ਵਾਅਦੇ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ |
 | We are not sure about 5 promises | 5 ਵਾਅਦਿਆਂ ਬਾਰੇ ਅਸੀਂ ਪੱਕੇ ਨਹੀਂ |
+| This check is not complete | ਇਹ ਜਾਂਚ ਅਧੂਰੀ ਹੈ |
+| Back to my own details | ਮੇਰੀ ਜਾਣਕਾਰੀ ’ਤੇ ਵਾਪਸ ਜਾਓ |
+| What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | ਤੁਸੀਂ ਜੋ ਬੋਲਦੇ ਜਾਂ ਟਾਈਪ ਕਰਦੇ ਹੋ, ਉਹ Sarvam AI ਕੋਲ ਜਾਂਦਾ ਹੈ। ਉਹ ਕੁਝ ਸਮਾਂ ਕਾਪੀਆਂ ਰੱਖ ਸਕਦਾ ਹੈ ਅਤੇ ਆਪਣੇ ਮਾਡਲ ਸੁਧਾਰਨ ਲਈ ਵਰਤ ਸਕਦਾ ਹੈ। ਨਾਂ, ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਪਾਲਿਸੀ ਨੰਬਰ ਨਾ ਦੱਸੋ। |
 | We found no mismatch | ਸਾਨੂੰ ਕੋਈ ਫ਼ਰਕ ਨਹੀਂ ਮਿਲਿਆ |
 | We found no clear promises | ਸਾਨੂੰ ਕੋਈ ਸਾਫ਼ ਵਾਅਦਾ ਨਹੀਂ ਮਿਲਿਆ |
 | days left to cancel | ਦਿਨ ਬਚੇ ਹਨ ਰੱਦ ਕਰਨ ਲਈ |

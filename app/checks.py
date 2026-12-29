@@ -28,6 +28,21 @@ _FREQUENCY_WORDS = {
 }
 # The prompt forbids it, but now and then a translation begins like this.
 _NARRATED = re.compile(r"^the (seller|agent|speaker) (says|said|states)( that)?[ :,]+", re.I)
+# A promise about taking money out early is broken only by a clause about that. What is paid at maturity does not settle it.
+_WANTS_OUT = re.compile(r"withdraw|surrender|take (it |the |your |all |full |whole |entire |money |amount )*(out|back)", re.I)
+# Cancelling in the first weeks and a regular income have their own clauses.
+_OTHER_MONEY = re.compile(r"cancel|free[- ]?look|return (the|this|your|my) policy|\bdays\b|income|pension|(every|each|per) (year|month)", re.I)
+_ON_LEAVING = re.compile(r"surrender|withdraw|encash|lock[- ]?in|paid[- ]up|laps|stop(s|ped)? paying|discontinu|early terminat|"
+                         r"survival benefit|money[- ]?back|income (benefit|period)|guaranteed income|before (the )?(end|maturity|completion|expiry)", re.I)
+_CONDITION = re.compile(r"\b(if|when|where|while|provided|unless|as long as)\b[^.]{0,80}\bnot\b[^.]{0,60}\b(surrender|laps|discontinu)\w*", re.I)
+
+
+def _on_leaving(quote: str) -> bool:
+    quote = _CONDITION.sub("", quote)  # "if the policy has not lapsed" is a condition, not a rule about leaving
+    found = {m.group(0).lower() for m in _ON_LEAVING.finditer(quote)}
+    if re.search(r"\b(die|dies|death)\b", quote, re.I):
+        found = {x for x in found if not x.startswith("before")}
+    return bool(found)
 
 
 class CannotCheck(ValueError):
@@ -201,6 +216,7 @@ def _find_promises(ask, lines: list[dict], source: str, spoken: str = "te") -> l
                 kept["readings"] += 1
                 if not _same_figures(parts[item["line"]][1], kept["english"]):
                     kept["english"] = item["english"]
+                kept.setdefault("checks", []).append(item["check"])
                 if item["check"] == "payment_years":
                     kept["check"] = "payment_years"
                 if item["firm"] == "yes":
@@ -208,6 +224,9 @@ def _find_promises(ask, lines: list[dict], source: str, spoken: str = "te") -> l
                 if kept["said_paying_years"] != item["said_paying_years"]:
                     kept["said_paying_years"] = None
         for item in found.values():
+            votes = item.pop("checks")
+            if item["check"] == "other" and votes[1:] and votes[-1] != "other" and votes.count(votes[-1]) > 1:
+                item["check"] = votes[-1]  # one reading had no name for it, but two others agree on one
             if item["readings"] < 2:
                 item["firm"] = "no"  # most readings saw no promise here, so never accuse on it
         return found
@@ -258,6 +277,18 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
         reply = ask(f"is_promise:{promise['id']}", prompts.IS_PROMISE, _brief(promise), prompts.IS_PROMISE_SCHEMA, think=True)
         return bool(reply) and reply["promise"] == "yes"
 
+    def clause_on_leaving(promise, reading, passage, chosen):
+        """The best clause on taking money out, preferably one with a figure. None if the passages say nothing about it."""
+        fitting = [i for i in dict.fromkeys([passage, *chosen]) if _on_leaving(clauses[i]["quote"])]
+        fitting.sort(key=lambda i: not numbers(clauses[i]["quote"]))
+        if not fitting or fitting[0] == passage:
+            return passage if fitting else None
+        pair = f"Promise:\n{_brief(promise)}\n\nPassages:\n{_numbered({fitting[0]: clauses[fitting[0]]['quote']})}"
+        alone = ask(f"second_look:{promise['id']}:{reading}:alone", prompts.SECOND_LOOK, pair, prompts.SECOND_LOOK_SCHEMA, think=True) or {}
+        if alone.get("relation") == "contradicts":
+            return fitting[0]
+        return passage if passage in fitting else None
+
     def compare(promise):
         """The model reads the policy once or twice. We return a verdict and clause that a second reader confirmed."""
         # The policy comes first so that Sarvam can reuse it between questions.
@@ -289,7 +320,14 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             if second.get("relation") == wanted and second.get("passage") in chosen:
                 if found["verdict"] == "differs" and doubtful:
                     break  # an earlier reading saw it another way
-                return found["verdict"], clauses[second["passage"]]
+                passage = second["passage"]
+                early = promise["check"] in ("lock_in", "exit_loss") or _WANTS_OUT.search(promise["english"])
+                if found["verdict"] == "differs" and early and not _OTHER_MONEY.search(promise["english"]):
+                    passage = clause_on_leaving(promise, reading, passage, chosen)
+                    if passage is None:
+                        unread = True  # for example only a clause on maturity; the next reading may find the right one
+                        continue
+                return found["verdict"], clauses[passage]
             disputed = True  # it found the subject, so the promise cannot be missing
             if found["verdict"] == "agrees" or second.get("relation") != "neither":
                 doubtful = True
@@ -303,12 +341,20 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             return "missing", None
         return "not_sure", clauses.get(again.get("passage")) or seen
 
+    def fullest(years):
+        """A clause that gives the payment years and the amount together says more than a line in a table."""
+        amount = facts.get("instalment", {}).get("value")
+        for clause in clauses.values():
+            if {years["value"], amount} <= numbers(clause["quote"]) and re.search(r"premium pay(ment|ing) term", clause["quote"], re.I):
+                return clause
+        return years["clause"]
+
     def judge(promise):
         years, said = facts.get("paying_years"), promise["said_paying_years"]
         finding = {"promise": promise, "check": promise["check"], "by": "readers"}
         if promise["check"] == "payment_years" and said is not None and years:
             # Two verified numbers: compare them in code, without the model.
-            verdict, clause = "agrees" if said == years["value"] else "differs", years["clause"]
+            verdict, clause = "agrees" if said == years["value"] else "differs", fullest(years)
             finding |= {"policy_years": int(years["value"]), "by": "years"}
         else:
             verdict, clause = compare(promise)

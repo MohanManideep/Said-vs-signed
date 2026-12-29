@@ -147,3 +147,6 @@ footer { padding: 3rem 0 2rem; color: var(--soft); font-size: .9375rem; }
   .lines li { grid-template-columns: 1fr; gap: .25rem; }
   .lines .soft { padding: 0; }
 }
+.unread { border-left: 5px solid var(--bad); margin: 0 0 1.5rem; }
+.goes { margin-top: .6rem; max-width: 48rem; }
+.actions audio { flex: 1 1 16rem; max-width: 26rem; }
