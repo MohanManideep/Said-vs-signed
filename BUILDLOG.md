@@ -141,3 +141,4 @@ A fifth review (9 of 10) named three last points:
 - The shared summary of the sample begins by saying that it is made up.
 - The waiting screen says that the comparison usually takes one to two minutes.
 - On a computer the page you black out was too small to read. It now fills the box.
+- A full recheck of every screen in eleven languages found two small faults, both fixed: changing the language while waiting hid the waiting screen, and an emptied transcript gave the wrong message. A replay of the 140 test promises on the final code, mostly from saved answers, gave 133 right, 7 not sure and none wrong.
