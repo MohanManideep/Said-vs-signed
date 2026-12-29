@@ -35,6 +35,7 @@ _WANTS_OUT = re.compile(r"withdraw|surrender|take (it |the |your |all |full |who
 _OTHER_MONEY = re.compile(r"cancel|free[- ]?look|return (the|this|your|my) policy|\bdays\b|income|pension|(every|each|per) (year|month)", re.I)
 _ON_LEAVING = re.compile(r"surrender|withdraw|encash|lock[- ]?in|paid[- ]up|laps|stop(s|ped)? paying|discontinu|early terminat|"
                          r"survival benefit|money[- ]?back|income (benefit|period)|guaranteed income|before (the )?(end|maturity|completion|expiry)", re.I)
+_PAY_ONCE = re.compile(r"\bpay\w*\b.{0,60}\bonce\b|\b(one[- ]time|single) (payment|premium)|\bonce\b.{0,60}\bpay again", re.I)
 _CONDITION = re.compile(r"\b(if|when|where|while|provided|unless|as long as)\b[^.]{0,80}\bnot\b[^.]{0,60}\b(surrender|laps|discontinu)\w*", re.I)
 
 
@@ -280,9 +281,9 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
         chosen = list(dict.fromkeys(_under(clauses, i) for i in [found["best"], *listed] if i in clauses))
         return [i for i in chosen if times[clauses[i]["quote"]] < 3]
 
-    def is_promise(promise):
+    def is_promise(promise) -> str | None:
         reply = ask(f"is_promise:{promise['id']}", prompts.IS_PROMISE, _brief(promise), prompts.IS_PROMISE_SCHEMA, think=True)
-        return bool(reply) and reply["promise"] == "yes"
+        return (reply or {}).get("promise")
 
     def clause_on_leaving(promise, reading, passage, chosen):
         """The best clause on taking money out, preferably one with a figure. None if the passages say nothing about it."""
@@ -350,7 +351,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             return "not_sure", seen
         # Both readings found nothing on the subject. A slower reader must say the same before we call it missing.
         again = ask(f"recheck:{promise['id']}", prompts.RECHECK_MISSING, question, prompts.RECHECK_SCHEMA, think=True) or {}
-        if again.get("found") == "no" and not is_promise(promise):
+        if again.get("found") == "no" and is_promise(promise) != "yes":
             return None, None
         if again.get("found") == "no" and not disputed:
             return "missing", None
@@ -376,7 +377,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             if verdict == "differs" and said and years and said != years["value"] and years["value"] in numbers(clause["quote"]):
                 # The model filed it under another heading, but the dispute is about the payment years.
                 finding |= {"check": "payment_years", "policy_years": int(years["value"])}
-            elif verdict == "differs" and (promise["check"] == "payment_years" or said == 1):
+            elif verdict == "differs" and (promise["check"] == "payment_years" or said == 1 or _PAY_ONCE.search(promise["english"])):
                 # The right verdict, but perhaps on the amount alone. The clause with the years shows it best.
                 term = [c for c in clauses.values() if re.search(r"premium pay(ment|ing) term\D{0,20}\b([2-9]|\d\d) years", c["quote"], re.I)]
                 if years or (term and clause not in term):
@@ -384,6 +385,8 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
         # "It may be more" is a hope. Nobody can be held to it.
         if promise["firm"] == "no" and verdict in ("differs", "missing"):
             verdict = "not_sure"
+        if verdict == "not_sure" and promise["check"] == "other" and is_promise(promise) == "no":
+            verdict = None  # a greeting, for example
         return finding | {"verdict": verdict, "clause": clause}
 
     checked = iter(range(1, len(promises) + 1))

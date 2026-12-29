@@ -766,3 +766,29 @@ def test_a_clause_beside_a_doubt_is_tied_to_the_promise():
         return checks._judge(ask, [promise], checks._clauses(pages), {}, "", True, lambda **_: None)[0]
     assert (found := judged("neither"))["verdict"] == "not_sure" and found["clause"] is None
     assert (found := judged("supports"))["verdict"] == "not_sure" and "20 years" in found["clause"]["quote"]
+
+
+def test_pay_once_filed_under_another_heading_still_gets_the_clause_with_the_years():
+    texts = ("Premium instalment (without tax) Rs. 1,00,000", "The premium of Rs. 1,00,000 is payable yearly, for the full premium payment term of 10 years.")
+    pages = [{"page": 1, "ok": True, "blocks": [{"text": x, "box": None} for x in texts]}]
+
+    def ask(name, *_, **__):
+        return {"verdict": "differs", "best": 1, "passages": [1]} if name.startswith("match") else {"relation": "contradicts", "passage": 1}
+    for english in ("Just pay Rs. 1,00,000 once. It is like a bank FD.", "1,00,000 once is enough, you need not pay again."):
+        promise = {"id": 1, "quote": "x", "english": english, "check": "other", "firm": "yes", "said_paying_years": None}
+        found, = checks._judge(ask, [promise], checks._clauses(pages), {}, "", True, lambda **_: None)
+        assert "10 years" in found["clause"]["quote"]
+
+
+def test_a_greeting_is_not_shown_as_a_doubtful_promise():
+    pages = [{"page": 1, "ok": True, "blocks": [{"text": "The policy term is 20 years.", "box": None}]}]
+    promise = {"id": 1, "quote": "Hello", "english": "Hello, I have a good plan for you.", "check": "other", "firm": "no", "said_paying_years": None}
+
+    def judged(answer):
+        def ask(name, *_, **__):
+            if name.startswith("is_promise"):
+                return answer
+            return {"verdict": "differs", "best": 1, "passages": [1]} if name.startswith("match") else {"relation": "contradicts", "passage": 1}
+        return [f["verdict"] for f in checks._judge(ask, [promise], checks._clauses(pages), {}, "", True, lambda **_: None)]
+    assert judged({"promise": "no"}) == []
+    assert judged({"promise": "yes"}) == judged(None) == ["not_sure"]

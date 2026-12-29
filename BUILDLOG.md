@@ -133,3 +133,4 @@ A fourth written review, and the owner's look at the website on a computer:
 - The result begins with four counts: do not match, not in the policy, not sure, match.
 - The microphone stops as soon as the visitor leaves the place where they pressed the button.
 - The demo video was recorded just before these changes.
+- One more upload on the live site showed two leftovers. "Pay once" was right, but stood beside the amount instead of the 10 years, and a greeting was listed as a "not sure" promise. Both are fixed.
