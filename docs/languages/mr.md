@@ -138,6 +138,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | तुम्हाला जे आठवतं |
 | We could not find this in the policy. | ही गोष्ट आम्हाला पॉलिसीत सापडली नाही. |
 | We could not find a clear clause for this. | याबद्दल स्पष्ट अट सापडली नाही. |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | हे फक्त उदाहरण आहे. हा कॉल आणि पॉलिसी काल्पनिक आहेत. ही कोणाचीही खरी पॉलिसी नाही. |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | साधारण एक ते दोन मिनिटं लागतात. मोठ्या पॉलिसीला जास्त वेळ लागतो. हे पेज उघडं ठेवा. |
+| We could not work out a yearly return, because we did not find a clear figure for: | वर्षाची कमाई काढता आली नाही, कारण पॉलिसीत या गोष्टी स्पष्ट सापडल्या नाहीत: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | ही पॉलिसी संपण्याआधीही तुम्हाला पैसे देऊ शकते, म्हणून आम्ही वर्षाच्या कमाईचा एकच आकडा देत नाही. |
+| The figures in this policy do not give a clear yearly return. | या पॉलिसीतल्या आकड्यांवरून वर्षाची कमाई स्पष्ट काढता येत नाही. |
+| Look for these in your policy, or ask the company. | हे तुमच्या पॉलिसीत पाहा, किंवा कंपनीला विचारा. |
+| The premium | प्रीमियमची रक्कम |
+| How often you pay | किती काळाने एकदा भरायचे |
+| How many years you pay | किती वर्षं भरायचे |
+| How many years the policy runs | पॉलिसी किती वर्षांची आहे |
+| The amount you get at the end | शेवटी मिळणारी रक्कम |
 | What your money earns | तुमच्या पैशावर मिळणारी कमाई |
 | guaranteed, per year | दर वर्षी, गॅरंटीसह |
 | a year if bonuses are paid, which is not guaranteed | दर वर्षी, बोनस मिळाला तर. याची गॅरंटी नाही |

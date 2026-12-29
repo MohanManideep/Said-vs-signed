@@ -138,6 +138,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | உங்களுக்கு நினைவிருப்பது |
 | We could not find this in the policy. | இது பாலிசியில் எங்களுக்குக் கிடைக்கவில்லை. |
 | We could not find a clear clause for this. | இதைப் பற்றித் தெளிவான விதி எதுவும் கிடைக்கவில்லை. |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | இது ஒரு உதாரணம் மட்டுமே. இந்த அழைப்பும் பாலிசியும் கற்பனையானவை. இது யாருடைய உண்மையான பாலிசியும் அல்ல. |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | பொதுவாக ஒன்று முதல் இரண்டு நிமிடங்கள் ஆகும். நீளமான பாலிசிக்கு இன்னும் அதிகம். இந்தப் பக்கத்தைத் திறந்தே வையுங்கள். |
+| We could not work out a yearly return, because we did not find a clear figure for: | ஆண்டு வருமானத்தைக் கணக்கிட முடியவில்லை. பாலிசியில் இவை தெளிவாகக் கிடைக்கவில்லை: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | இந்த பாலிசி முடிவதற்கு முன்பே உங்களுக்குப் பணம் தரலாம். அதனால் ஆண்டு வருமானத்தை ஒரே எண்ணாகச் சொல்லவில்லை. |
+| The figures in this policy do not give a clear yearly return. | இந்த பாலிசியில் உள்ள எண்களை வைத்து ஆண்டு வருமானத்தைத் தெளிவாகக் கணக்கிட முடியவில்லை. |
+| Look for these in your policy, or ask the company. | இவற்றை உங்கள் பாலிசியில் பாருங்கள், அல்லது நிறுவனத்திடம் கேளுங்கள். |
+| The premium | பிரீமியம் தொகை |
+| How often you pay | எவ்வளவு காலத்துக்கு ஒரு முறை கட்ட வேண்டும் |
+| How many years you pay | எத்தனை ஆண்டுகள் கட்ட வேண்டும் |
+| How many years the policy runs | பாலிசி எத்தனை ஆண்டுகள் |
+| The amount you get at the end | முடிவில் கிடைக்கும் தொகை |
 | What your money earns | உங்கள் பணத்துக்குக் கிடைக்கும் வருமானம் |
 | guaranteed, per year | ஆண்டுக்கு, உத்தரவாதமாக |
 | a year if bonuses are paid, which is not guaranteed | ஆண்டுக்கு, போனஸ் கிடைத்தால். இதற்கு உத்தரவாதம் இல்லை |

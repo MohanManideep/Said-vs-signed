@@ -137,6 +137,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | మీకు గుర్తున్నది |
 | We could not find this in the policy. | ఈ మాట పాలసీలో మాకు కనిపించలేదు. |
 | We could not find a clear clause for this. | దీని గురించి స్పష్టమైన నిబంధన కనిపించలేదు. |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | ఇది ఉదాహరణ మాత్రమే. ఈ కాల్, పాలసీ కల్పితం. ఇది ఎవరి నిజమైన పాలసీ కాదు. |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | సాధారణంగా ఒకటి రెండు నిమిషాలు పడుతుంది. పాలసీ పెద్దదైతే ఇంకా ఎక్కువ. ఈ పేజీని తెరిచే ఉంచండి. |
+| We could not work out a yearly return, because we did not find a clear figure for: | ఏడాదికి ఎంత రాబడి వస్తుందో లెక్కించలేకపోయాం. పాలసీలో ఇవి స్పష్టంగా దొరకలేదు: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | ఈ పాలసీ ముగిసేలోపే మీకు కొంత డబ్బు ఇవ్వవచ్చు. అందుకే ఏడాది రాబడిని ఒకే అంకెగా చెప్పడం లేదు. |
+| The figures in this policy do not give a clear yearly return. | ఈ పాలసీలోని అంకెలతో ఏడాది రాబడిని స్పష్టంగా లెక్కించలేం. |
+| Look for these in your policy, or ask the company. | వీటిని మీ పాలసీలో చూడండి, లేదా కంపెనీని అడగండి. |
+| The premium | ప్రీమియం మొత్తం |
+| How often you pay | ఎంత కాలానికి ఒకసారి కట్టాలి |
+| How many years you pay | ఎన్ని సంవత్సరాలు కట్టాలి |
+| How many years the policy runs | పాలసీ ఎన్ని సంవత్సరాలు ఉంటుంది |
+| The amount you get at the end | చివర్లో వచ్చే మొత్తం |
 | What your money earns | మీ డబ్బుకు వచ్చే రాబడి |
 | guaranteed, per year | సంవత్సరానికి, గ్యారంటీగా |
 | a year if bonuses are paid, which is not guaranteed | సంవత్సరానికి, బోనస్‌లు వస్తే. ఇది గ్యారంటీ కాదు |

@@ -137,6 +137,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | আপনার যা মনে আছে |
 | We could not find this in the policy. | এটা আমরা পলিসিতে পাইনি। |
 | We could not find a clear clause for this. | এ বিষয়ে স্পষ্ট কোনো শর্ত পাইনি। |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | এটা শুধু একটা উদাহরণ। এই কল আর পলিসি কাল্পনিক। এটা কারও আসল পলিসি নয়। |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | সাধারণত এক থেকে দুই মিনিট লাগে, বড় পলিসিতে আরও বেশি। এই পেজটা খোলা রাখুন। |
+| We could not work out a yearly return, because we did not find a clear figure for: | বছরে কত আয় হয় তা হিসাব করা গেল না, কারণ পলিসিতে এগুলো স্পষ্ট পাওয়া যায়নি: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | এই পলিসি শেষ হওয়ার আগেও আপনাকে টাকা দিতে পারে, তাই আমরা বছরের আয়ের একটা সংখ্যা দিচ্ছি না। |
+| The figures in this policy do not give a clear yearly return. | এই পলিসির সংখ্যাগুলো থেকে বছরের আয় স্পষ্ট হিসাব করা যায় না। |
+| Look for these in your policy, or ask the company. | এগুলো আপনার পলিসিতে দেখুন, বা কোম্পানিকে জিজ্ঞেস করুন। |
+| The premium | প্রিমিয়ামের টাকা |
+| How often you pay | কত দিন পর পর দিতে হবে |
+| How many years you pay | কত বছর দিতে হবে |
+| How many years the policy runs | পলিসি কত বছরের |
+| The amount you get at the end | শেষে যত টাকা পাবেন |
 | What your money earns | আপনার টাকায় কত আয় হয় |
 | guaranteed, per year | বছরে, গ্যারান্টি সহ |
 | a year if bonuses are paid, which is not guaranteed | বছরে, যদি বোনাস মেলে। এর গ্যারান্টি নেই |

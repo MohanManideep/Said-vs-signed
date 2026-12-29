@@ -137,6 +137,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | आपको जो याद है |
 | We could not find this in the policy. | यह बात हमें पॉलिसी में नहीं मिली। |
 | We could not find a clear clause for this. | इसके बारे में हमें कोई साफ़ शर्त नहीं मिली। |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | यह सिर्फ़ एक उदाहरण है। यह कॉल और पॉलिसी काल्पनिक हैं। यह किसी की असली पॉलिसी नहीं है। |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | आम तौर पर एक से दो मिनट लगते हैं, लंबी पॉलिसी में ज़्यादा। यह पेज खुला रखें। |
+| We could not work out a yearly return, because we did not find a clear figure for: | हम सालाना कमाई नहीं निकाल सके, क्योंकि पॉलिसी में ये बातें साफ़ नहीं मिलीं: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | यह पॉलिसी पूरी होने से पहले भी आपको पैसे दे सकती है, इसलिए हम सालाना कमाई का एक आँकड़ा नहीं दे रहे। |
+| The figures in this policy do not give a clear yearly return. | इस पॉलिसी के आँकड़ों से सालाना कमाई साफ़ नहीं निकलती। |
+| Look for these in your policy, or ask the company. | इन्हें अपनी पॉलिसी में देखें, या कंपनी से पूछें। |
+| The premium | प्रीमियम की रकम |
+| How often you pay | कितने समय में एक बार भरना है |
+| How many years you pay | कितने साल भरना है |
+| How many years the policy runs | पॉलिसी कितने साल की है |
+| The amount you get at the end | आख़िर में मिलने वाली रकम |
 | What your money earns | आपके पैसे पर कमाई |
 | guaranteed, per year | हर साल, गारंटी के साथ |
 | a year if bonuses are paid, which is not guaranteed | हर साल, अगर बोनस मिले। इसकी गारंटी नहीं है |

@@ -138,6 +138,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | ਤੁਹਾਨੂੰ ਜੋ ਯਾਦ ਹੈ |
 | We could not find this in the policy. | ਇਹ ਗੱਲ ਸਾਨੂੰ ਪਾਲਿਸੀ ਵਿੱਚ ਨਹੀਂ ਮਿਲੀ। |
 | We could not find a clear clause for this. | ਇਸ ਬਾਰੇ ਸਾਨੂੰ ਕੋਈ ਸਾਫ਼ ਸ਼ਰਤ ਨਹੀਂ ਮਿਲੀ। |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | ਇਹ ਸਿਰਫ਼ ਇੱਕ ਉਦਾਹਰਨ ਹੈ। ਇਹ ਕਾਲ ਅਤੇ ਪਾਲਿਸੀ ਕਾਲਪਨਿਕ ਹਨ। ਇਹ ਕਿਸੇ ਦੀ ਅਸਲੀ ਪਾਲਿਸੀ ਨਹੀਂ ਹੈ। |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | ਆਮ ਤੌਰ 'ਤੇ ਇੱਕ ਤੋਂ ਦੋ ਮਿੰਟ ਲੱਗਦੇ ਹਨ, ਲੰਬੀ ਪਾਲਿਸੀ ਵਿੱਚ ਵੱਧ। ਇਹ ਪੇਜ ਖੁੱਲ੍ਹਾ ਰੱਖੋ। |
+| We could not work out a yearly return, because we did not find a clear figure for: | ਸਾਲ ਦੀ ਕਮਾਈ ਨਹੀਂ ਕੱਢੀ ਜਾ ਸਕੀ, ਕਿਉਂਕਿ ਪਾਲਿਸੀ ਵਿੱਚ ਇਹ ਗੱਲਾਂ ਸਾਫ਼ ਨਹੀਂ ਮਿਲੀਆਂ: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | ਇਹ ਪਾਲਿਸੀ ਖ਼ਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਤੁਹਾਨੂੰ ਪੈਸੇ ਦੇ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਅਸੀਂ ਸਾਲ ਦੀ ਕਮਾਈ ਦਾ ਇੱਕ ਅੰਕੜਾ ਨਹੀਂ ਦੇ ਰਹੇ। |
+| The figures in this policy do not give a clear yearly return. | ਇਸ ਪਾਲਿਸੀ ਦੇ ਅੰਕੜਿਆਂ ਤੋਂ ਸਾਲ ਦੀ ਕਮਾਈ ਸਾਫ਼ ਨਹੀਂ ਨਿਕਲਦੀ। |
+| Look for these in your policy, or ask the company. | ਇਹ ਆਪਣੀ ਪਾਲਿਸੀ ਵਿੱਚ ਦੇਖੋ, ਜਾਂ ਕੰਪਨੀ ਨੂੰ ਪੁੱਛੋ। |
+| The premium | ਪ੍ਰੀਮੀਅਮ ਦੀ ਰਕਮ |
+| How often you pay | ਕਿੰਨੇ ਸਮੇਂ ਬਾਅਦ ਭਰਨਾ ਹੈ |
+| How many years you pay | ਕਿੰਨੇ ਸਾਲ ਭਰਨਾ ਹੈ |
+| How many years the policy runs | ਪਾਲਿਸੀ ਕਿੰਨੇ ਸਾਲ ਦੀ ਹੈ |
+| The amount you get at the end | ਅਖ਼ੀਰ ਵਿੱਚ ਮਿਲਣ ਵਾਲੀ ਰਕਮ |
 | What your money earns | ਤੁਹਾਡੇ ਪੈਸੇ 'ਤੇ ਕਮਾਈ |
 | guaranteed, per year | ਹਰ ਸਾਲ, ਗਾਰੰਟੀ ਨਾਲ |
 | a year if bonuses are paid, which is not guaranteed | ਹਰ ਸਾਲ, ਜੇ ਬੋਨਸ ਮਿਲੇ। ਇਸਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ |

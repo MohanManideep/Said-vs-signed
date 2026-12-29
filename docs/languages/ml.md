@@ -137,6 +137,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | നിങ്ങൾ ഓർക്കുന്നത് |
 | We could not find this in the policy. | ഇത് പോളിസിയിൽ ഞങ്ങൾക്ക് കണ്ടെത്താനായില്ല. |
 | We could not find a clear clause for this. | ഇതിനെക്കുറിച്ച് വ്യക്തമായ വ്യവസ്ഥ കണ്ടില്ല. |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | ഇത് ഒരു ഉദാഹരണം മാത്രമാണ്. ഈ കോളും പോളിസിയും സാങ്കൽപ്പികമാണ്. ഇത് ആരുടെയും യഥാർത്ഥ പോളിസിയല്ല. |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | സാധാരണ ഒന്നോ രണ്ടോ മിനിറ്റ് എടുക്കും. വലിയ പോളിസിക്ക് കൂടുതൽ സമയം വേണം. ഈ പേജ് തുറന്നുതന്നെ വയ്ക്കൂ. |
+| We could not work out a yearly return, because we did not find a clear figure for: | വർഷത്തിൽ കിട്ടുന്ന വരുമാനം കണക്കാക്കാൻ കഴിഞ്ഞില്ല. പോളിസിയിൽ ഇവ വ്യക്തമായി കണ്ടില്ല: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | ഈ പോളിസി തീരുന്നതിന് മുമ്പേ നിങ്ങൾക്ക് പണം തന്നേക്കാം. അതുകൊണ്ട് വാർഷിക വരുമാനം ഒറ്റ സംഖ്യയായി പറയുന്നില്ല. |
+| The figures in this policy do not give a clear yearly return. | ഈ പോളിസിയിലെ സംഖ്യകൾ വച്ച് വാർഷിക വരുമാനം വ്യക്തമായി കണക്കാക്കാൻ കഴിയില്ല. |
+| Look for these in your policy, or ask the company. | ഇവ നിങ്ങളുടെ പോളിസിയിൽ നോക്കൂ, അല്ലെങ്കിൽ കമ്പനിയോട് ചോദിക്കൂ. |
+| The premium | പ്രീമിയം തുക |
+| How often you pay | എത്ര കാലത്തിലൊരിക്കൽ അടയ്ക്കണം |
+| How many years you pay | എത്ര വർഷം അടയ്ക്കണം |
+| How many years the policy runs | പോളിസി എത്ര വർഷത്തേക്കാണ് |
+| The amount you get at the end | അവസാനം കിട്ടുന്ന തുക |
 | What your money earns | നിങ്ങളുടെ പണത്തിന് കിട്ടുന്ന വരുമാനം |
 | guaranteed, per year | വർഷത്തിൽ, ഗ്യാരണ്ടിയോടെ |
 | a year if bonuses are paid, which is not guaranteed | വർഷത്തിൽ, ബോണസ് കിട്ടിയാൽ. ഇതിന് ഗ്യാരണ്ടിയില്ല |

@@ -138,6 +138,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | ನಿಮಗೆ ನೆನಪಿರುವುದು |
 | We could not find this in the policy. | ಈ ಮಾತು ಪಾಲಿಸಿಯಲ್ಲಿ ನಮಗೆ ಸಿಗಲಿಲ್ಲ. |
 | We could not find a clear clause for this. | ಇದರ ಬಗ್ಗೆ ಸ್ಪಷ್ಟವಾದ ನಿಯಮ ಸಿಗಲಿಲ್ಲ. |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | ಇದು ಉದಾಹರಣೆ ಮಾತ್ರ. ಈ ಕಾಲ್ ಮತ್ತು ಪಾಲಿಸಿ ಕಾಲ್ಪನಿಕ. ಇದು ಯಾರ ನಿಜವಾದ ಪಾಲಿಸಿಯೂ ಅಲ್ಲ. |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | ಸಾಮಾನ್ಯವಾಗಿ ಒಂದರಿಂದ ಎರಡು ನಿಮಿಷ ಬೇಕು. ಪಾಲಿಸಿ ದೊಡ್ಡದಾದರೆ ಇನ್ನೂ ಹೆಚ್ಚು. ಈ ಪೇಜ್ ತೆರೆದೇ ಇಡಿ. |
+| We could not work out a yearly return, because we did not find a clear figure for: | ವರ್ಷದ ಲಾಭವನ್ನು ಲೆಕ್ಕ ಹಾಕಲು ಆಗಲಿಲ್ಲ. ಪಾಲಿಸಿಯಲ್ಲಿ ಇವು ಸ್ಪಷ್ಟವಾಗಿ ಸಿಗಲಿಲ್ಲ: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | ಈ ಪಾಲಿಸಿ ಮುಗಿಯುವ ಮೊದಲೇ ನಿಮಗೆ ಹಣ ಕೊಡಬಹುದು. ಹಾಗಾಗಿ ವರ್ಷದ ಲಾಭವನ್ನು ಒಂದೇ ಸಂಖ್ಯೆಯಲ್ಲಿ ಹೇಳುತ್ತಿಲ್ಲ. |
+| The figures in this policy do not give a clear yearly return. | ಈ ಪಾಲಿಸಿಯ ಅಂಕಿಗಳಿಂದ ವರ್ಷದ ಲಾಭವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಲೆಕ್ಕ ಹಾಕಲು ಆಗುವುದಿಲ್ಲ. |
+| Look for these in your policy, or ask the company. | ಇವನ್ನು ನಿಮ್ಮ ಪಾಲಿಸಿಯಲ್ಲಿ ನೋಡಿ, ಅಥವಾ ಕಂಪನಿಯನ್ನು ಕೇಳಿ. |
+| The premium | ಪ್ರೀಮಿಯಂ ಮೊತ್ತ |
+| How often you pay | ಎಷ್ಟು ಸಮಯಕ್ಕೊಮ್ಮೆ ಕಟ್ಟಬೇಕು |
+| How many years you pay | ಎಷ್ಟು ವರ್ಷ ಕಟ್ಟಬೇಕು |
+| How many years the policy runs | ಪಾಲಿಸಿ ಎಷ್ಟು ವರ್ಷ ಇರುತ್ತದೆ |
+| The amount you get at the end | ಕೊನೆಯಲ್ಲಿ ಸಿಗುವ ಮೊತ್ತ |
 | What your money earns | ನಿಮ್ಮ ಹಣಕ್ಕೆ ಸಿಗುವ ಲಾಭ |
 | guaranteed, per year | ವರ್ಷಕ್ಕೆ, ಗ್ಯಾರಂಟಿಯಾಗಿ |
 | a year if bonuses are paid, which is not guaranteed | ವರ್ಷಕ್ಕೆ, ಬೋನಸ್ ಬಂದರೆ. ಇದಕ್ಕೆ ಗ್ಯಾರಂಟಿ ಇಲ್ಲ |

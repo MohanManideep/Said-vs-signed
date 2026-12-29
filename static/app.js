@@ -104,12 +104,15 @@ async function finish(job, mine) {
     await new Promise(r => setTimeout(r, wait));
   }
 }
+// message is a function, so that a visitor who changes the language while waiting still sees that we are working.
+let waiting = null;
 async function busy(button, message, work) {
   const mine = ++run;
-  button.disabled = true; say(message);
+  waiting = message;
+  button.disabled = true; say(message?.());
   if (message) scrollTo(0, 0);
-  try { await work(mine); if (mine === run) say(""); }
-  catch (error) { if (mine === run) { say(""); fail(error.message, button); } }
+  try { await work(mine); if (mine === run) say(waiting = ""); }
+  catch (error) { if (mine === run) { say(waiting = ""); fail(error.message, button); } }
   finally { button.disabled = false; }
 }
 function fail(message, button) {
@@ -125,7 +128,7 @@ let chips = {}, own = "", tried = null, answer = null;
 async function ask(button, fields) {
   view.querySelector(".error")?.remove();
   answer?.replaceChildren();
-  await busy(button, "", async mine => {
+  await busy(button, null, async mine => {
     const body = new FormData();
     body.set("spoken", lang);
     for (const [name, value] of Object.entries(fields)) body.set(name, value);
@@ -347,7 +350,7 @@ async function submit(event) {
   body.set("source", mode === "file" ? "recording" : "retelling");
   body.set("spoken", draft.spoken || lang);
   if (mode === "type") body.set("typed", draft.typed); else body.set("audio", sound);
-  await busy(event.submitter || view.querySelector("[type=submit]"), t().reading, async mine => {
+  await busy(event.submitter || view.querySelector("[type=submit]"), () => t().reading, async mine => {
     try { chosen = await filesToSend(draft.sheets); } catch { throw new Error(t().badPhoto); }
     chosen.forEach(file => body.append("policy", file, file.name));
     const { job } = await call("api/read", { method: "POST", body });
@@ -356,7 +359,7 @@ async function submit(event) {
   });
 }
 async function trySample(event) {
-  await busy(event.target, "", async mine => {
+  await busy(event.target, null, async mine => {
     const [data, heard] = await Promise.all([call(`api/sample?language=${lang}`), fetch(`api/sample/call/${lang}`).then(r => r.ok ? r.blob() : null).catch(() => null)]);
     if (mine !== run) return;
     stopRecorder(); ownSound = sound;
@@ -379,7 +382,7 @@ function review() {
 // "Start again" clears everything. After the sample, the visitor can also go back to what they had filled in.
 let ownSound = null;
 const again = () => {
-  const leave = () => { run++; say(""); tried = null; own = ""; read = received = policyFile = null; show(start); };
+  const leave = () => { run++; say(waiting = ""); tried = null; own = ""; read = received = policyFile = null; show(start); };
   const filled = sample && (ownSound || draft.typed.trim() || draft.sheets.length || draft.received);
   return [filled && h("button", { type: "button", onclick() { setSound(ownSound); leave(); show(steps); } }, t().toDraft),
     h("button", { type: "button", onclick() {
@@ -391,7 +394,8 @@ const again = () => {
 let result = null, resultJob = null, letterText = "";
 async function compare(event) {
   view.querySelector(".error")?.remove();
-  await busy(event.target, t().comparing, check);
+  if (!read.lines.some(line => line.text.trim())) return fail(t().needSaid);
+  await busy(event.target, () => `${t().comparing} ${t().waitNote}`, check);
 }
 async function check(mine) {
   const body = { ...read, lines: read.lines.filter(x => x.text.trim()), received, sample };
@@ -484,7 +488,7 @@ function finding(f) {
     h("p", { className: "why" }, t().why[f.verdict] || t().why[f.by]));
 }
 async function share() {
-  const text = `Said vs Signed\n\n${result.summary[lang]}\n\n${location.origin}`;
+  const text = `Said vs Signed\n\n${sample ? `${t().sampleShare}\n\n` : ""}${result.summary[lang]}\n\n${location.origin}`;
   if (navigator.share) return navigator.share({ text }).catch(() => {});
   open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 }
@@ -499,7 +503,7 @@ async function sendEvidence(event) {
   const button = event.currentTarget, stop = new AbortController(), timer = setTimeout(() => stop.abort(), 90000);
   button.textContent = t().making; button.setAttribute("aria-busy", "true");
   let made = false;
-  await busy(button, "", async () => {
+  await busy(button, null, async () => {
     const body = new FormData();
     body.set("letter", letterText); body.set("language", lang);
     if (!sample) policyFile.forEach(file => body.append("policy", file, file.name));
@@ -515,8 +519,13 @@ async function sendEvidence(event) {
   clearTimeout(timer); button.removeAttribute("aria-busy"); button.textContent = made ? "PDF ↓" : t().retry;
 }
 function returnsBlock() {
-  const r = result.returns;
-  if (!r) return null;
+  const r = result.returns, missing = result.returns_missing || [];
+  if (!r) {
+    const names = missing.map(name => t().moneyNames[name]).filter(Boolean);
+    return missing.length ? h("section", { className: "band" }, h("h2", {}, t().money), names.length
+      ? [h("p", { style: "margin-top:.6rem" }, t().moneyMissing), h("ul", { className: "plain" }, names.map(name => h("li", {}, name))), h("p", { className: "soft" }, t().moneyLook)]
+      : h("p", { style: "margin-top:.6rem" }, missing[0] === "early" ? t().moneyEarly : t().moneyUnclear)) : null;
+  }
   const best = r.guaranteed || r.projected, most = Math.max(r.total_paid, r.guaranteed?.amount || 0, r.projected?.amount || 0);
   const bar = (name, amount, kind, rate) => h("div", { className: kind }, h("span", {}, name, h("b", {}, rupees(amount))), h("i", { style: `width:${amount / most * 100}%` }), rate && h("small", {}, `${rate}% ${t().aYear}`));
   return h("section", { className: "band" }, h("h2", {}, t().money),
@@ -578,7 +587,7 @@ function results() {
         h("li", { className: `${verdict}${count(verdict) ? "" : " none"}` }, h("b", {}, count(verdict)), " ", name))), deadline()), h("div", {},
         (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
           const button = e.currentTarget;
-          busy(button, "", async () => {
+          busy(button, null, async () => {
             const response = await fetch(`api/jobs/${resultJob}/voice/${lang}`);
             if (!response.ok) throw new Error(t().offline);
             player.pause();
@@ -605,7 +614,7 @@ function results() {
 function speak(language) {
   lang = language;
   try { localStorage.setItem("lang", lang); } catch { /* storage is blocked */ }
-  say(""); show(screen, false);
+  say(waiting ? waiting() : ""); show(screen, false);
 }
 $("#lang").append(...Object.entries({ ...NAMES, en: "English" }).map(([code, name]) => h("option", { value: code, lang: code }, name)));
 $("#lang").addEventListener("change", e => speak(e.target.value));

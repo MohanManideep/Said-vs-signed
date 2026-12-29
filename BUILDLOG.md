@@ -133,3 +133,12 @@ A fourth written review, and the owner's look at the website on a computer:
 - The result begins with four counts: do not match, not in the policy, not sure, match.
 - The microphone stops as soon as the visitor leaves the place where they pressed the button.
 - The demo video was recorded just before these changes.
+- One more upload on the live site showed two leftovers. "Pay once" was right, but stood beside the amount instead of the 10 years, and a greeting was listed as a "not sure" promise. Both are fixed.
+
+A fifth review (9 of 10) named three last points:
+
+- The yearly return was sometimes left out although the policy had the figures. We could repeat it: the model often overlooked a plain "Premium: Rs. 25,000 per annum". Now it reads again with clearer instructions when a figure is missing. In a small test on the real model, six of six readings then worked. If a figure is still missing, the page says which one.
+- The shared summary of the sample begins by saying that it is made up.
+- The waiting screen says that the comparison usually takes one to two minutes.
+- On a computer the page you black out was too small to read. It now fills the box.
+- A full recheck of every screen in eleven languages found two small faults, both fixed: changing the language while waiting hid the waiting screen, and an emptied transcript gave the wrong message. A replay of the 140 test promises on the final code, mostly from saved answers, gave 133 right, 7 not sure and none wrong.
