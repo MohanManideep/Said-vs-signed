@@ -111,6 +111,14 @@ READ_FACTS = (
     "guaranteed. free_look_days is the number of days to cancel after receiving the policy."
 )
 
+# For the readings after the first two. A plain "Premium: Rs. 25,000 per annum" was often overlooked.
+READ_FACTS_AGAIN = (
+    READ_FACTS
+    + " An earlier reader overlooked a figure, so go through every passage. The policy may call the instalment simply premium, annual premium or "
+    "yearly premium. If it does not mention tax, the premium it states is the instalment. The passage that gives the premium often also gives the "
+    "frequency: per annum means yearly."
+)
+
 EARLY_PAYOUT = (
     "Read the numbered passages of a life insurance savings policy. Does it pay the living policyholder any money before "
     "maturity while the policy continues, such as money-back, income or survival benefits? The surrender value, the free-look "

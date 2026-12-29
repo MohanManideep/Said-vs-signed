@@ -137,6 +137,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | ଆପଣଙ୍କର ଯାହା ମନେ ଅଛି |
 | We could not find this in the policy. | ଏହା ଆମକୁ ପଲିସିରେ ମିଳିଲା ନାହିଁ। |
 | We could not find a clear clause for this. | ଏ ବିଷୟରେ ଆମକୁ କୌଣସି ସ୍ପଷ୍ଟ ସର୍ତ୍ତ ମିଳିଲା ନାହିଁ। |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | ଏହା କେବଳ ଏକ ଉଦାହରଣ। ଏହି କଲ୍ ଓ ପଲିସି କାଳ୍ପନିକ। ଏହା କାହାର ପ୍ରକୃତ ପଲିସି ନୁହେଁ। |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | ସାଧାରଣତଃ ଏକରୁ ଦୁଇ ମିନିଟ୍ ଲାଗେ, ଲମ୍ବା ପଲିସିରେ ଅଧିକ। ଏହି ପେଜ୍ ଖୋଲା ରଖନ୍ତୁ। |
+| We could not work out a yearly return, because we did not find a clear figure for: | ବର୍ଷକର ଲାଭ ହିସାବ କରିହେଲା ନାହିଁ, କାରଣ ପଲିସିରେ ଏଗୁଡ଼ିକ ସ୍ପଷ୍ଟ ମିଳିଲା ନାହିଁ: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | ଏହି ପଲିସି ଶେଷ ହେବା ପୂର୍ବରୁ ମଧ୍ୟ ଆପଣଙ୍କୁ ଟଙ୍କା ଦେଇପାରେ, ତେଣୁ ଆମେ ବର୍ଷକର ଲାଭର ଗୋଟିଏ ସଂଖ୍ୟା ଦେଉନାହୁଁ। |
+| The figures in this policy do not give a clear yearly return. | ଏହି ପଲିସିର ସଂଖ୍ୟାରୁ ବର୍ଷକର ଲାଭ ସ୍ପଷ୍ଟ ହିସାବ କରିହେବ ନାହିଁ। |
+| Look for these in your policy, or ask the company. | ଏଗୁଡ଼ିକ ଆପଣଙ୍କ ପଲିସିରେ ଦେଖନ୍ତୁ, କିମ୍ବା କମ୍ପାନୀକୁ ପଚାରନ୍ତୁ। |
+| The premium | ପ୍ରିମିୟମ୍ ଟଙ୍କା |
+| How often you pay | କେତେ ଦିନରେ ଥରେ ଦେବାକୁ ହେବ |
+| How many years you pay | କେତେ ବର୍ଷ ଦେବାକୁ ହେବ |
+| How many years the policy runs | ପଲିସି କେତେ ବର୍ଷର |
+| The amount you get at the end | ଶେଷରେ ମିଳିବାକୁ ଥିବା ଟଙ୍କା |
 | What your money earns | ଆପଣଙ୍କ ଟଙ୍କାରେ କେତେ ଲାଭ |
 | guaranteed, per year | ବର୍ଷକୁ, ଗ୍ୟାରେଣ୍ଟି ସହ |
 | a year if bonuses are paid, which is not guaranteed | ବର୍ଷକୁ, ଯଦି ବୋନସ୍ ମିଳେ। ଏହାର ଗ୍ୟାରେଣ୍ଟି ନାହିଁ |

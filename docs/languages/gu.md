@@ -137,6 +137,17 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | What you remember | તમને જે યાદ છે |
 | We could not find this in the policy. | આ વાત અમને પોલિસીમાં મળી નથી. |
 | We could not find a clear clause for this. | આના વિશે કોઈ સ્પષ્ટ શરત મળી નથી. |
+| EXAMPLE ONLY. This sale and policy are made up. It is nobody’s real policy. | આ ફક્ત એક ઉદાહરણ છે. આ કૉલ અને પોલિસી કાલ્પનિક છે. આ કોઈની સાચી પોલિસી નથી. |
+| This usually takes one to two minutes, and longer for a long policy. Please keep this page open. | સામાન્ય રીતે એકથી બે મિનિટ લાગે છે, લાંબી પોલિસીમાં વધુ. આ પેજ ખુલ્લું રાખો. |
+| We could not work out a yearly return, because we did not find a clear figure for: | વર્ષની કમાણી ગણી શકાઈ નહીં, કારણ કે પોલિસીમાં આ વિગતો સ્પષ્ટ મળી નહીં: |
+| This policy may pay you money before it ends, so we do not give one yearly return. | આ પોલિસી પૂરી થાય તે પહેલાં પણ તમને પૈસા આપી શકે છે, તેથી અમે વર્ષની કમાણીનો એક આંકડો આપતા નથી. |
+| The figures in this policy do not give a clear yearly return. | આ પોલિસીના આંકડા પરથી વર્ષની કમાણી સ્પષ્ટ ગણી શકાતી નથી. |
+| Look for these in your policy, or ask the company. | આ તમારી પોલિસીમાં જુઓ, અથવા કંપનીને પૂછો. |
+| The premium | પ્રીમિયમની રકમ |
+| How often you pay | કેટલા સમયે એક વાર ભરવાનું છે |
+| How many years you pay | કેટલા વર્ષ ભરવાનું છે |
+| How many years the policy runs | પોલિસી કેટલા વર્ષની છે |
+| The amount you get at the end | અંતે મળતી રકમ |
 | What your money earns | તમારા પૈસા પર કમાણી |
 | guaranteed, per year | દર વર્ષે, ગેરંટી સાથે |
 | a year if bonuses are paid, which is not guaranteed | દર વર્ષે, જો બોનસ મળે તો. આની ગેરંટી નથી |

@@ -391,7 +391,7 @@ const again = () => {
 let result = null, resultJob = null, letterText = "";
 async function compare(event) {
   view.querySelector(".error")?.remove();
-  await busy(event.target, t().comparing, check);
+  await busy(event.target, `${t().comparing} ${t().waitNote}`, check);
 }
 async function check(mine) {
   const body = { ...read, lines: read.lines.filter(x => x.text.trim()), received, sample };
@@ -484,7 +484,7 @@ function finding(f) {
     h("p", { className: "why" }, t().why[f.verdict] || t().why[f.by]));
 }
 async function share() {
-  const text = `Said vs Signed\n\n${result.summary[lang]}\n\n${location.origin}`;
+  const text = `Said vs Signed\n\n${sample ? `${t().sampleShare}\n\n` : ""}${result.summary[lang]}\n\n${location.origin}`;
   if (navigator.share) return navigator.share({ text }).catch(() => {});
   open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 }
@@ -515,8 +515,13 @@ async function sendEvidence(event) {
   clearTimeout(timer); button.removeAttribute("aria-busy"); button.textContent = made ? "PDF ↓" : t().retry;
 }
 function returnsBlock() {
-  const r = result.returns;
-  if (!r) return null;
+  const r = result.returns, missing = result.returns_missing || [];
+  if (!r) {
+    const names = missing.map(name => t().moneyNames[name]).filter(Boolean);
+    return missing.length ? h("section", { className: "band" }, h("h2", {}, t().money), names.length
+      ? [h("p", { style: "margin-top:.6rem" }, t().moneyMissing), h("ul", { className: "plain" }, names.map(name => h("li", {}, name))), h("p", { className: "soft" }, t().moneyLook)]
+      : h("p", { style: "margin-top:.6rem" }, missing[0] === "early" ? t().moneyEarly : t().moneyUnclear)) : null;
+  }
   const best = r.guaranteed || r.projected, most = Math.max(r.total_paid, r.guaranteed?.amount || 0, r.projected?.amount || 0);
   const bar = (name, amount, kind, rate) => h("div", { className: kind }, h("span", {}, name, h("b", {}, rupees(amount))), h("i", { style: `width:${amount / most * 100}%` }), rate && h("small", {}, `${rate}% ${t().aYear}`));
   return h("section", { className: "band" }, h("h2", {}, t().money),

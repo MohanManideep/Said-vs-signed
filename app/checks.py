@@ -21,7 +21,7 @@ LINES_AT_ONCE = 6
 LINES_BEFORE = 3
 SHORTEST_LINE = 45  # characters; a shorter sentence means little by itself
 _FREQUENCY_WORDS = {
-    "yearly": r"(?<!half)(?<!half[ -])(yearly|annual|every year|each year|per year)",
+    "yearly": r"(?<!half)(?<!half[ -])(yearly|annual|(every|each|per|a|policy) (policy )?year\b|per annum|\bp\.? ?a\.?(?!\w))",
     "half_yearly": r"half[ -]?yearly|every (six|6) months",
     "quarterly": r"quarter",
     "monthly": r"month",
@@ -99,29 +99,54 @@ def _read_facts(ask, clauses) -> tuple[dict, bool | None]:
     policy = _numbered({i: x["quote"] for i, x in clauses.items()})
 
     def read(number):
-        return verified_facts(ask(f"facts:{number}", prompts.READ_FACTS, policy, prompts.FACTS_SCHEMA) or {}, clauses)
+        return verified_facts(ask(f"facts:{number}", prompts.READ_FACTS if number < 3 else prompts.READ_FACTS_AGAIN, policy, prompts.FACTS_SCHEMA) or {}, clauses)
 
-    def early():
-        reply = ask("early_payout", prompts.EARLY_PAYOUT, policy, prompts.EARLY_PAYOUT_SCHEMA, think=True) or {}
+    def early(number=1):
+        # The first name is the one in the recorded answers.
+        reply = ask("early_payout" if number == 1 else f"early_payout:{number}", prompts.EARLY_PAYOUT, policy, prompts.EARLY_PAYOUT_SCHEMA, think=True) or {}
         return {"yes": True, "no": False}.get(reply.get("pays_early"))
 
     *readings, pays_early = _each(lambda work: work(), [lambda: read(1), lambda: read(2), early])
-    if not all(readings):
-        # Now and then a reading comes back empty although the policy has the figures.
+    facts = _agreed(readings)
+    if missing_figures(facts, None):
+        # A reading now and then comes back empty or overlooks a figure, although the policy has it.
         readings += _each(read, [3, 4])
-    facts = {}
-    for name in ["frequency", *prompts.FACT_NAMES]:
-        found = [reading[name] for reading in readings if name in reading]
-        if found and all(x["value"] == found[0]["value"] for x in found):
-            facts[name] = found[0]
+        facts = _agreed(readings)
+    if pays_early is None:
+        again = _each(early, [2, 3])
+        pays_early = again[0] if again[0] == again[1] else None
     guaranteed, projected = facts.get("guaranteed_maturity"), facts.get("projected_maturity")
     if guaranteed and projected and projected["value"] <= guaranteed["value"]:
         del facts["projected_maturity"]  # the guaranteed amount, read a second time
     return facts, pays_early
 
 
+def _agreed(readings: list[dict]) -> dict:
+    """The figures on which every reading that found one agrees. One dissenting reading is outvoted by three."""
+    facts = {}
+    for name in ["frequency", *prompts.FACT_NAMES]:
+        found = [reading[name] for reading in readings if name in reading]
+        votes = Counter(x["value"] for x in found).most_common(1)
+        if votes and (votes[0][1] == len(found) or votes[0][1] >= 3):
+            facts[name] = next(x for x in found if x["value"] == votes[0][0])
+    return facts
+
+
+def missing_figures(facts: dict, pays_out_early) -> list[str]:
+    """What we would still need to work out a yearly return. The visitor sees this instead of an empty place."""
+    if pays_out_early:
+        return ["early"]
+    single = facts.get("frequency", {}).get("value") == "single"
+    missing = [name for name in ("instalment", "frequency", "paying_years", "term_years") if name not in facts and not (single and name == "paying_years")]
+    if "guaranteed_maturity" not in facts and "projected_maturity" not in facts:
+        missing.append("maturity")
+    return missing
+
+
 def returns(facts: dict, pays_out_early) -> dict | None:
     needed = ("instalment", "frequency", "paying_years", "term_years")
+    if "paying_years" not in facts and facts.get("frequency", {}).get("value") == "single":
+        facts = facts | {"paying_years": {"value": 1}}  # a single premium has no payment term
     if pays_out_early is not False or any(name not in facts for name in needed):
         return None
     base = [facts[name]["value"] for name in needed]
@@ -482,6 +507,7 @@ def run(ask, lines: list[dict], pages: list[dict], source: str, received: date |
         "source": source,
         "findings": findings,
         "returns": returned,
+        "returns_missing": [] if returned else missing_figures(facts, pays_early is not False) or ["unclear"],
         "deadline": deadline,
         "pages_total": len(pages),
         "pages_read": len(good_pages),

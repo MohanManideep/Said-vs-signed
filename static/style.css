@@ -179,6 +179,7 @@ textarea { resize: vertical; field-sizing: content; }
 .recap li { border-bottom: 1px solid var(--line); padding: .85rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; overflow-wrap: anywhere; } .recap button { flex: none; }
 .recap b { display: block; font-size: .9375rem; font-weight: 500; color: var(--soft); }
 .privacy { margin-top: 1.75rem; }
+ul.plain { margin: .5rem 0; padding-left: 1.2rem; line-height: 1.7; }
 .privacy ul { margin: .6rem 0; padding-left: 1.2rem; }
 .privacy li { margin-bottom: .4rem; }
 .consent { background: var(--tint); padding: .85rem 1.1rem; font-weight: 600; }

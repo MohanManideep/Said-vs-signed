@@ -792,3 +792,45 @@ def test_a_greeting_is_not_shown_as_a_doubtful_promise():
         return [f["verdict"] for f in checks._judge(ask, [promise], checks._clauses(pages), {}, "", True, lambda **_: None)]
     assert judged({"promise": "no"}) == []
     assert judged({"promise": "yes"}) == judged(None) == ["not_sure"]
+
+
+def test_one_reading_is_outvoted_by_three(answers):
+    answers["facts:3"] = answers["facts:4"] = answers["facts:1"]
+    answers["facts:2"]["paying_years"] = {"passage": 10, "value": 20}
+    assert run(answers)["returns"]["guaranteed"]["yearly_return"] == 1.2
+    answers["facts:4"] = answers["facts:2"]  # two against two settles nothing
+    result = run(answers)
+    assert result["returns"] is None and result["returns_missing"] == ["paying_years"]
+
+
+def test_a_missing_return_is_explained(answers):
+    assert run(answers)["returns_missing"] == []
+    for given in ("no", "unsure", "yes"):
+        answers["early_payout"] = {"pays_early": "unsure"}
+        answers["early_payout:2"], answers["early_payout:3"] = {"pays_early": "no"}, {"pays_early": given}
+        if given == "yes":
+            answers["early_payout"] = {"pays_early": "yes"}
+        result = run(answers)
+        if given == "no":
+            assert result["returns"] and result["returns_missing"] == []
+        else:
+            assert result["returns"] is None and result["returns_missing"] == ["early"]
+    answers["early_payout"] = {"pays_early": "no"}
+    for reading in ("facts:1", "facts:2"):
+        for name in ("frequency", "guaranteed_maturity", "projected_maturity"):
+            answers[reading][name] = {"passage": None, "value": None}
+    assert run(answers)["returns_missing"] == ["frequency", "maturity"]
+
+
+@pytest.mark.parametrize(("text", "yes"), [("Rs. 5,000 per annum", True), ("Rs. 5,000 p.a.", True), ("each policy year", True), ("every half year", False), ("half-yearly", False)])
+def test_ways_to_say_yearly(text, yes):
+    raw = {"frequency": {"passage": 1, "value": "yearly"}}
+    assert bool(checks.verified_facts(raw, {1: {"quote": text, "page": 1}})) is yes
+
+
+def test_a_single_premium_needs_no_payment_term():
+    def fact(value):
+        return {"value": value, "page": 1}
+    facts = {"frequency": fact("single"), "instalment": fact(100_000), "term_years": fact(10), "guaranteed_maturity": fact(200_000)}
+    assert checks.missing_figures(facts, False) == []
+    assert checks.returns(facts, False)["guaranteed"]["yearly_return"] == 7.2
