@@ -113,7 +113,8 @@ A third written review of the live app led to these changes:
 
 New screens, and the rest of that review:
 
-- The app has a new look. What was said is a speech bubble, what was signed is a sheet of paper with a red stamp. The result shows one promise at a time, the money as three bars, and then what to do now.
+- The app has a new look. The page is a contract that someone went through with a red pen: a wavy line under what was said, and what the policy says instead. Red and green are used only for a mismatch and a match. A first version in bright yellow and purple was dropped the same day, because the yellow looked like a political party's.
+- The result shows one promise at a time, the money as three bars, and then what to do now.
 - Checking your own policy is now three steps. You see every page first, can move, remove or black it out, and agree before anything is sent. The black boxes are painted in on the device.
 - The PDF starts with pages in the buyer's own language. The screen also shows the letter in that language, so that the buyer knows what the English one says.
 - English has its own sample call. Before, it borrowed the Telugu one.
