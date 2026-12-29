@@ -9,6 +9,7 @@ import re
 import tempfile
 import threading
 import time
+from array import array
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -143,6 +144,41 @@ def audio_seconds(audio: bytes) -> float:
     return max(times) - min(times)
 
 
+def pauses(audio: bytes) -> list[float]:
+    """The middle of every pause of 0.15 seconds or more, to cut the sound between words."""
+    import av
+
+    step = 160  # samples, 0.02 seconds
+    sound, first = array("h"), None
+    with av.open(io.BytesIO(audio)) as file:
+        change = av.AudioResampler(format="s16", layout="mono", rate=8000)
+        for frame in file.decode(audio=0):
+            first = float(frame.time or 0) if first is None else first
+            for part in change.resample(frame):
+                sound.frombytes(bytes(part.planes[0])[:part.samples * 2])
+    loud = [max(sound[i:i + step]) - min(sound[i:i + step]) for i in range(0, len(sound) - step, step)]
+    if not loud:
+        return []
+    quiet = sorted(loud)[int(len(loud) * 0.9)] * 0.08
+    found, begin = [], None
+    for i, level in enumerate([*loud, quiet + 1]):
+        if level <= quiet:
+            begin = i if begin is None else begin
+        elif begin is not None:
+            if i - begin >= 8:
+                found.append(round((begin + i) / 2 * 0.02 + (first or 0), 2))
+            begin = None
+    return found
+
+
+def with_pauses(lines: list[dict], audio: bytes) -> list[dict]:
+    try:
+        found = pauses(audio)
+    except Exception:
+        return lines  # only the cutting between sentences gets less exact
+    return [{**x, "pauses": [p for p in found if x["start"] < p < x["end"]]} if x.get("start") is not None and x.get("end") is not None else x for x in lines]
+
+
 def transcribe(audio: bytes, suffix: str, speakers: int, language: str = "te") -> list[dict]:
     def call():
         seconds = audio_seconds(audio)
@@ -172,7 +208,7 @@ def transcribe(audio: bytes, suffix: str, speakers: int, language: str = "te") -
     lines = lines_from_output(output)
     if not lines:
         raise SarvamError("We could not hear any words in this audio.")
-    return lines
+    return with_pauses(lines, audio)
 
 
 def hear(audio: bytes, suffix: str, language: str | None) -> str:

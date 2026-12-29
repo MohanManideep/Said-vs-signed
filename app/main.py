@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import checks, evidence, samples, sarvam_api, wording
+from .letters import letters
 
 log = logging.getLogger("said-vs-signed")
 app = FastAPI(title="Said vs Signed")
@@ -28,7 +29,7 @@ MAX_TRY_SECONDS = 29  # Saaras answers at once only below 30 seconds
 KEEP_SECONDS = 3600
 AUDIO = {".mp3", ".wav", ".m4a", ".mp4", ".aac", ".ogg", ".opus", ".webm", ".amr", ".flac"}
 
-Spoken = Literal["te", "hi", "ta", "kn", "ml", "mr", "bn", "gu", "pa", "or"]  # languages with a sample call, translations and a voice
+Spoken = Literal["te", "hi", "ta", "kn", "ml", "mr", "bn", "gu", "pa", "or"]  # languages we translate into. English also has a sample call and a voice
 Heard = Spoken | Literal["en"]
 
 # Results live in memory for an hour. Nothing is written to a database.
@@ -117,7 +118,8 @@ def _dress(result: dict, spoken: str, prepared: bool, received: date | None = No
     """Add our fixed sentences and the letter to what the checks found."""
     findings = [finding | {"headline": wording.headline(finding)} for finding in result["findings"]]
     result = result | {"findings": findings, "prepared": prepared, "spoken": spoken}
-    return result | {"summary": wording.summary(result), "letter": wording.letter(result, received, datetime.now(IST).date())}
+    today = datetime.now(IST).date()
+    return result | {"summary": wording.summary(result), "letter": wording.letter(result, received, today), "letters": letters(result, received, today)}
 
 
 def _need_key():
@@ -146,11 +148,11 @@ async def _policy_pdf(policy: list[UploadFile]) -> bytes:
 
 @app.get("/api/status")
 def status():
-    return {"live": sarvam_api.has_key(), "rupees_a_day": sarvam_api.budget.limit()}
+    return {"live": sarvam_api.has_key(), "rupees_a_day": sarvam_api.budget.limit(), "support": os.environ.get("SVS_SUPPORT", "").strip()}
 
 
 @app.get("/api/sample")
-def sample(language: Spoken = "te"):
+def sample(language: Heard = "te"):
     today = datetime.now(IST).date()
     return {
         "lines": samples.conversation(language),
@@ -162,7 +164,7 @@ def sample(language: Spoken = "te"):
 
 
 @app.get("/api/sample/promises/{language}")
-def sample_promises(language: Spoken):
+def sample_promises(language: Heard):
     """The agent's promises in the sample call, for visitors who want to try one."""
     promises = sorted((f["promise"] for f in samples.result(language)["findings"]), key=lambda p: p["id"])
     return [{k: p[k] for k in ("id", "quote", "english")} for p in promises]
@@ -177,7 +179,7 @@ async def try_promise(
     audio: UploadFile | None = File(None),
 ):
     """One promise against the sample policy. A promise from the sample call is free."""
-    language = "te" if spoken == "en" else spoken
+    language = spoken
     if promise is not None:
         result = samples.result(language)
         findings = [f for f in result["findings"] if f["promise"]["id"] == promise]
@@ -206,7 +208,7 @@ async def try_promise(
 
 
 @app.get("/api/sample/call/{language}")
-def sample_call(language: Spoken):
+def sample_call(language: Heard):
     return FileResponse(samples.call(language), media_type="audio/mpeg")
 
 
@@ -275,6 +277,7 @@ class Line(BaseModel):
     speaker: str = Field("", max_length=40)
     start: float | None = None
     end: float | None = None
+    pauses: list[float] = Field([], max_length=2000)
     text: str = Field(max_length=5000)
 
 
@@ -304,7 +307,7 @@ def check(request: CheckRequest, visit: Request):
     if request.received and request.received > today:
         raise HTTPException(400, "The date you received the policy cannot be in the future.")
     data = request.model_dump()
-    sample = request.sample and request.spoken != "en" and samples.conversation(request.spoken)
+    sample = request.sample and samples.conversation(request.spoken)
     unchanged = sample and [x["text"] for x in data["lines"]] == [x["text"] for x in sample]
     prepared = bool(sample) and (unchanged or not sarvam_api.has_key())
     if prepared:
@@ -370,6 +373,7 @@ async def evidence_file(
     job_id: str,
     letter: str = Form("", max_length=20_000),
     policy: list[UploadFile] = File([], max_length=MAX_PAGES),
+    language: Heard = Form("en"),
 ):
     """The page sends the policy again, because we keep no copy of it."""
     result = _result(job_id)
@@ -379,8 +383,11 @@ async def evidence_file(
         pdf = (samples.FOLDER / "policy.pdf").read_bytes()
     else:
         raise HTTPException(400, "We could not open these files. Add one PDF, or photos of the pages.")
+    translated = _jobs[job_id].get("translations", {}).get(language, {}).get("texts", {})
+    if result["prepared"] and language != "en":
+        translated = samples.translations(language)
     try:
-        made = await run_in_threadpool(evidence.make, result, pdf, letter, datetime.now(IST).date())
+        made = await run_in_threadpool(evidence.make, result, pdf, letter, datetime.now(IST).date(), language, dict(translated))
     except Exception:
         log.exception("evidence failed")
         raise HTTPException(500, "Something went wrong on our side. Please try again.") from None

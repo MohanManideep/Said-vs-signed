@@ -73,6 +73,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | ವ್ಯಕ್ತಿ |
 | 5 promises do not match | 5 ಭರವಸೆಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ |
 | We are not sure about 5 promises | 5 ಭರವಸೆಗಳ ಬಗ್ಗೆ ನಮಗೆ ಖಚಿತವಿಲ್ಲ |
+| Next | ಮುಂದೆ |
+| Back | ಹಿಂದೆ |
+| Check and send | ನೋಡಿ ಕಳುಹಿಸಿ |
+| Change | ಬದಲಿಸಿ |
+| Add more pages | ಇನ್ನಷ್ಟು ಪುಟಗಳನ್ನು ಸೇರಿಸಿ |
+| 5 pages | 5 ಪುಟಗಳು |
+| Move earlier | ಮುಂದಕ್ಕೆ ಸರಿಸಿ |
+| Move later | ಹಿಂದಕ್ಕೆ ಸರಿಸಿ |
+| Remove | ತೆಗೆದುಹಾಕಿ |
+| Hide details | ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ |
+| You can black out your name, phone number and policy number before anything leaves this device. | ನಿಮ್ಮ ಹೆಸರು, ಫೋನ್ ನಂಬರ್, ಪಾಲಿಸಿ ನಂಬರ್ ಮೇಲೆ ಕಪ್ಪು ಬಳಿಯಬಹುದು. ಏನನ್ನೂ ಕಳುಹಿಸುವ ಮೊದಲು, ಇದು ಈ ಫೋನ್‌ನಲ್ಲೇ ಆಗುತ್ತದೆ. |
+| Drag over anything you want to hide. | ಮರೆಮಾಡಬೇಕಾದ ಕಡೆ ಬೆರಳಿನಿಂದ ಎಳೆಯಿರಿ. |
+| Undo | ಹಿಂತೆಗೆಯಿರಿ |
+| Done | ಆಯಿತು |
+| Policy received | ಪಾಲಿಸಿ ಸಿಕ್ಕ ದಿನಾಂಕ |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | ನಾನು ಕೊಡುವುದನ್ನು Sarvam AI ಓದುತ್ತದೆ, ಪ್ರತಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಬಹುದು ಎಂದು ನನಗೆ ಗೊತ್ತು. ನಾನು ಒಪ್ಪುತ್ತೇನೆ. |
+| Tick the box to agree first. | ಮೊದಲು ಒಪ್ಪಿಗೆಯ ಪೆಟ್ಟಿಗೆಗೆ ಟಿಕ್ ಮಾಡಿ. |
+| [1] of [2] | [2] ರಲ್ಲಿ [1] |
+| Next promise | ಮುಂದಿನ ಭರವಸೆ |
+| What to do now | ಈಗ ಏನು ಮಾಡಬೇಕು |
+| Read the letter in your language | ಈ ಪತ್ರವನ್ನು ಕನ್ನಡದಲ್ಲಿ ಓದಿ |
+| Found a mistake in this app, or need help with it? Write to us: | ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ತಪ್ಪು ಕಂಡಿತೇ, ಸಹಾಯ ಬೇಕೇ? ನಮಗೆ ಬರೆಯಿರಿ: |
+| You pay | ನೀವು ಕಟ್ಟುವುದು |
+| You are sure to get | ಖಚಿತವಾಗಿ ಸಿಗುವುದು |
+| If bonuses are paid | ಬೋನಸ್ ಸಿಕ್ಕರೆ |
+| a year | ವರ್ಷಕ್ಕೆ |
 | This check is not complete | ಈ ಪರಿಶೀಲನೆ ಪೂರ್ತಿಯಾಗಿಲ್ಲ |
 | Back to my own details | ನನ್ನ ವಿವರಗಳಿಗೆ ಹಿಂತಿರುಗಿ |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | ನೀವು ಹೇಳುವುದು, ಟೈಪ್ ಮಾಡುವುದು Sarvam AI ಗೆ ಹೋಗುತ್ತದೆ. ಅದು ಸ್ವಲ್ಪ ಕಾಲ ಪ್ರತಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳಬಹುದು, ತನ್ನ ಮಾದರಿಗಳನ್ನು ಸುಧಾರಿಸಲು ಬಳಸಬಹುದು. ಹೆಸರು, ಫೋನ್ ನಂಬರ್, ಪಾಲಿಸಿ ನಂಬರ್ ಹೇಳಬೇಡಿ. |
@@ -159,6 +185,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ ತಪ್ಪು ಕಂಡಿತೇ? GitHub ನಲ್ಲಿ ತಿಳಿಸಿ. ಅಲ್ಲಿ ಬರೆದದ್ದನ್ನು ಯಾರು ಬೇಕಾದರೂ ಓದಬಹುದು, ಆದ್ದರಿಂದ ವೈಯಕ್ತಿಕ ವಿವರ ಬರೆಯಬೇಡಿ: |
 | Write to us | ನಮಗೆ ಬರೆಯಿರಿ |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ಇದು ಸ್ವತಂತ್ರ ಹ್ಯಾಕಥಾನ್ ಯೋಜನೆ. ಯಾವುದೇ ವಿಮಾ ಕಂಪನಿಗಾಗಲಿ IRDAI ಗಾಗಲಿ ಸಂಬಂಧವಿಲ್ಲ. |
+
+## Letter and PDF pages in your language
+
+| English | Kannada |
+| --- | --- |
+| What was said and what was signed | ಹೇಳಿದ್ದು ಒಂದು, ಸಹಿ ಮಾಡಿದ್ದು ಇನ್ನೊಂದು |
+| These pages are for you. Send the English pages to the company. | ಈ ಪುಟಗಳು ನಿಮಗಾಗಿ. ಕಂಪನಿಗೆ ಇಂಗ್ಲಿಷ್ ಪುಟಗಳನ್ನು ಕಳುಹಿಸಿ. |
+| The agent said | ಏಜೆಂಟ್ ಹೇಳಿದ್ದು |
+| You signed | ನೀವು ಸಹಿ ಮಾಡಿದ್ದು |
+| page {n} | ಪುಟ {n} |
+| You pay in all: {x} | ನೀವು ಒಟ್ಟು ಕಟ್ಟುವುದು: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} ವರ್ಷಗಳ ನಂತರ ಗ್ಯಾರಂಟಿಯಾಗಿ ಸಿಗುವುದು: {x}. ವರ್ಷಕ್ಕೆ ಸುಮಾರು {r}%. |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | ಬೋನಸ್ ಸಿಕ್ಕರೆ: {x}. ವರ್ಷಕ್ಕೆ ಸುಮಾರು {r}%. ಇದಕ್ಕೆ ಗ್ಯಾರಂಟಿ ಇಲ್ಲ. |
+| To: The Grievance Officer [insurance company name and address] | ಗೆ, ದೂರು ಅಧಿಕಾರಿ [ವಿಮಾ ಕಂಪನಿಯ ಹೆಸರು, ವಿಳಾಸ] |
+| Subject: Request to cancel policy number [policy number] | ವಿಷಯ: ಪಾಲಿಸಿ ನಂಬರ್ [ಪಾಲಿಸಿ ನಂಬರ್] ರದ್ದು ಮಾಡಲು ವಿನಂತಿ |
+| Dear Sir or Madam, | ಮಾನ್ಯರೇ, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | ಈ ಪಾಲಿಸಿ ನನಗೆ {date} ರಂದು ಸಿಕ್ಕಿತು. ರದ್ದು ಮಾಡುವ ಅವಧಿಯೊಳಗೆ ಇದನ್ನು ರದ್ದು ಮಾಡಿ, ಪಾಲಿಸಿಯ ನಿಯಮಗಳ ಪ್ರಕಾರ ನನ್ನ ಪ್ರೀಮಿಯಂ ವಾಪಸ್ ಕೊಡಿ ಎಂದು ಕೋರುತ್ತೇನೆ. |
+| [date you received the policy] | [ಪಾಲಿಸಿ ಸಿಕ್ಕ ದಿನಾಂಕ] |
+| The policy does not match what I was told when I bought it: | ಕೊಳ್ಳುವಾಗ ನನಗೆ ಹೇಳಿದ್ದಕ್ಕೂ ಪಾಲಿಸಿಗೂ ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ: |
+| I was told | ನನಗೆ ಹೇಳಿದ್ದು |
+| The policy says | ಪಾಲಿಸಿಯಲ್ಲಿ ಇರುವುದು |
+| I could not find this in the policy. | ಇದು ಪಾಲಿಸಿಯಲ್ಲಿ ನನಗೆ ಕಾಣಲಿಲ್ಲ. |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | ಈ ವಿನಂತಿ ತಲುಪಿದೆ ಎಂದು, ವಾಪಸ್ ಕೊಡುವ ಮೊತ್ತ, ಕಡಿತಗಳು ಮತ್ತು ಪಾವತಿಯ ದಿನಾಂಕವನ್ನು ಬರಹದಲ್ಲಿ ತಿಳಿಸಿ. |
+| Yours faithfully, [your name] [phone number and address] | ಇಂತಿ,  [ನಿಮ್ಮ ಹೆಸರು] [ಫೋನ್ ನಂಬರ್, ವಿಳಾಸ] |
 
 ## Error messages
 

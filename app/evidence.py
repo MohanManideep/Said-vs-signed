@@ -3,17 +3,19 @@
 It is made when the visitor asks for it, from the policy in the request, and it is not stored.
 """
 import io
+import re
 from datetime import date
 from pathlib import Path
 
 from fpdf import FPDF
 from pypdf import PdfReader, PdfWriter
 
+from .letters import money_lines, OWN, title_of
 from .text import written_in
 from .wording import clock, rupees
 
 FONTS = Path(__file__).parent / "fonts"
-INK, SOFT, RED, GREEN = (20, 48, 43), (75, 99, 93), (168, 31, 40), (22, 105, 72)
+INK, SOFT, RED, GREEN = (42, 19, 66), (95, 77, 117), (200, 20, 47), (10, 107, 69)
 
 
 class _Paper(FPDF):
@@ -21,6 +23,7 @@ class _Paper(FPDF):
         super().__init__(format="A4")
         self.notice = notice
         self.set_margins(20, 18)
+        self.c_margin = 0
         self.set_auto_page_break(True, 20)
         self.add_font("latin", "", FONTS / "telugu.ttf")  # Anek Telugu also holds the Latin letters
         self.add_font("latin", "B", FONTS / "bold.ttf")
@@ -33,6 +36,14 @@ class _Paper(FPDF):
             self.cell(0, 6, self.notice, align="C", new_x="LMARGIN", new_y="NEXT")
             self.ln(3)
 
+    def together(self, write):
+        """Start a new page only if this part does not fit on the rest of this one."""
+        with self.offset_rendering() as trial:
+            write(trial)
+        if trial.page_break_triggered:
+            self.add_page()
+        write(self)
+
     def footer(self):
         self.set_y(-14)
         self.set_font("latin", size=8)
@@ -40,22 +51,41 @@ class _Paper(FPDF):
         self.cell(0, 6, f"Made with Said vs Signed · page {self.page_no()}", align="C")
 
     def write_line(self, text, size=10.5, bold=False, color=INK, gap=1.5):
+        """Wraps and draws the text ourselves. With its fallback fonts, fpdf2 sometimes forgot the font at the start of a new line."""
         script = written_in(text)
-        if script and script != "Telugu":
-            if script.lower() not in self.fonts:
-                self.add_font(script, "", FONTS / f"{script.lower()}.ttf")
-            self.set_fallback_fonts(["latin"], exact_match=False)
-            self.set_font(script, size=size)
-        else:
-            self.set_font("latin", "B" if bold and not script else "", size)
+        own = script if script and script != "Telugu" else None  # the Latin font also holds Telugu
+        if own and own.lower() not in self.fonts:
+            self.add_font(own, "", FONTS / f"{own.lower()}.ttf")
+        plain = ("latin", "B" if bold and not script else "")
         self.set_text_color(*color)
-        self.multi_cell(0, size * 0.52, text, align="L", new_x="LMARGIN", new_y="NEXT")
-        self.ln(gap)
+        height, right = size * 0.52, self.w - self.r_margin
+
+        def runs(word):
+            """Letters of the script in its own font, and figures, Latin letters and signs in the other."""
+            for part in re.findall(r"[\u0900-\u0d7f\u200c\u200d]+|[^\u0900-\u0d7f\u200c\u200d]+", word):
+                font = (own, "") if own and re.match(r"[\u0900-\u0d7f\u200c\u200d]", part) else plain
+                self.set_font(*font, size)
+                yield font, part, self.get_string_width(part)
+
+        for word in re.findall(r"\S+\s*", text):
+            pieces = list(runs(word.rstrip()))
+            if self.get_x() > self.l_margin and self.get_x() + sum(w for *_, w in pieces) > right:
+                self.ln(height)
+            if self.get_y() + height > self.page_break_trigger:
+                self.add_page()
+                self.set_text_color(*color)
+            for font, part, wide in pieces:
+                self.set_font(*font, size)
+                self.set_x(self.get_x())
+                self.cell(wide, height, part)
+            self.set_font(*plain, size)
+            self.cell(self.get_string_width(" "), height, "")
+        self.ln(height + gap)
 
 
 def _write_finding(paper, number, finding, recording, color):
     promise, clause = finding["promise"], finding["clause"]
-    paper.set_draw_color(195, 208, 203)
+    paper.set_draw_color(205, 197, 222)
     paper.line(20, paper.get_y(), 190, paper.get_y())
     paper.ln(3)
     paper.write_line(f"{number}. {finding['headline']['en']}", 12.5, bold=True, color=color)
@@ -92,19 +122,39 @@ def _numbered(result: dict) -> list[tuple[int, dict]]:
     return list(enumerate(sorted(result["findings"], key=lambda f: order[f["verdict"]]), 1))
 
 
-def _pages(result: dict, letter: str, today: date) -> bytes:
+def _own_pages(paper, result, language, translated):
+    """The same result in the buyer's language. The English pages are for the company."""
+    say = OWN[language]
+    recording = result["source"] == "recording"
+    paper.write_line(say["title"], 18, bold=True, gap=1.5)
+    paper.write_line(say["note"], 10.5, color=SOFT, gap=4)
+    for number, finding in _numbered(result):
+        promise, clause = finding["promise"], finding["clause"]
+        color = {"agrees": GREEN, "not_sure": INK}.get(finding["verdict"], RED)
+
+        def write(on, number=number, finding=finding, promise=promise, clause=clause, color=color):
+            on.set_draw_color(205, 197, 222)
+            on.line(20, on.get_y(), 190, on.get_y())
+            on.ln(3)
+            on.write_line(f"{number}. {title_of(finding, language)}", 12.5, bold=True, color=color)
+            at = f" ({clock(promise['start'])})" if recording and promise.get("start") is not None else ""
+            on.write_line(f"{say['said']}{at}", 9, color=SOFT, gap=0.5)
+            on.write_line(translated.get(promise["quote"], promise["quote"]), 11.5)
+            if clause:
+                on.write_line(f"{say['signed']} ({say['page'].format(n=clause['page'])})", 9, color=SOFT, gap=0.5)
+                on.write_line(translated.get(clause["quote"], clause["quote"]), 11, gap=4)
+        paper.together(write)
+    if result["returns"]:
+        paper.together(lambda on: [on.write_line(line, 11, gap=0.5) for line in money_lines(result["returns"], language)])
+
+
+def _pages(result: dict, letter: str, today: date, language: str, translated: dict) -> bytes:
     paper = _Paper("DEMONSTRATION ONLY. The sale and the policy are made up." if result.get("prepared") else "")
     paper.set_title("What was said and what was signed")
+    if language in OWN:
+        paper.add_page()
+        _own_pages(paper, result, language, translated)
     paper.add_page()
-
-    def together(write, *values):
-        """Start a new page only if this part does not fit on the rest of this one."""
-        with paper.offset_rendering() as trial:
-            write(trial, *values)
-        if trial.page_break_triggered:
-            paper.add_page()
-        write(paper, *values)
-
     paper.write_line("What was said and what was signed", 19, bold=True, gap=2)
     recording = result["source"] == "recording"
     source = "a recording of the sale. Times are minutes and seconds from its start" if recording else "what the buyer remembers"
@@ -122,9 +172,9 @@ def _pages(result: dict, letter: str, today: date) -> bytes:
                 if title:
                     on.write_line(title, 14, bold=True, gap=2)
                 _write_finding(on, number, finding, recording, color)
-            together(write)
+            paper.together(write)
     if result["returns"]:
-        together(_write_money, result["returns"])
+        paper.together(lambda on: _write_money(on, result["returns"]))
     if letter.strip():
         paper.add_page()
         for paragraph in letter.strip().split("\n"):
@@ -150,9 +200,9 @@ def _marks(size: tuple[float, float], found: list[tuple[int, list[float], tuple]
     return bytes(sheet.output())
 
 
-def make(result: dict, policy: bytes, letter: str, today: date) -> bytes:
+def make(result: dict, policy: bytes, letter: str, today: date, language: str = "en", translated: dict | None = None) -> bytes:
     book = PdfWriter()
-    book.append(io.BytesIO(_pages(result, letter, today)))
+    book.append(io.BytesIO(_pages(result, letter, today, language, translated or {})))
     marked = {}
     for number, finding in _numbered(result):
         if finding["clause"] and finding["clause"]["box"]:

@@ -110,3 +110,15 @@ A third written review of the live app led to these changes:
 - A note beside the microphone says that Sarvam AI receives what you say.
 - "Start again" clears everything. After the sample you can also go back to what you had filled in. The spoken summary has pause and speed controls.
 - Full run: 138 of 140 right, 2 not sure, none wrong. After it we loosened the new rule for promises of a regular income, and tried only that talk again.
+
+New screens, and the rest of that review:
+
+- The app has a new look. What was said is a speech bubble, what was signed is a sheet of paper with a red stamp. The result shows one promise at a time, the money as three bars, and then what to do now.
+- Checking your own policy is now three steps. You see every page first, can move, remove or black it out, and agree before anything is sent. The black boxes are painted in on the device.
+- The PDF starts with pages in the buyer's own language. The screen also shows the letter in that language, so that the buyer knows what the English one says.
+- English has its own sample call. Before, it borrowed the Telugu one.
+- The clips of two sentences no longer overlap. We measure the pauses in the sound and cut there.
+- An address for help can be set without changing the code.
+- Two mistakes of our own, found while testing. The new screens could not open the sample's policy page for a while. And in one real upload the model pointed to the page header as its evidence, so the promise was "not sure". A line that stands on three or more pages is no longer accepted as evidence, and a promise left open that way gets a third reading.
+- Full run after all this: 134 of 140 right, 6 not sure, none wrong. The run before gave 138 and 2. We ran the five talks with the doubts again, and all but one came out right, so we put this down to the model's answers varying. We show the newer, lower score.
+- New demo video and pictures.

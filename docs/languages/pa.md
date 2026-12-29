@@ -73,6 +73,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | ਵਿਅਕਤੀ |
 | 5 promises do not match | 5 ਵਾਅਦੇ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ |
 | We are not sure about 5 promises | 5 ਵਾਅਦਿਆਂ ਬਾਰੇ ਅਸੀਂ ਪੱਕੇ ਨਹੀਂ |
+| Next | ਅੱਗੇ |
+| Back | ਪਿੱਛੇ |
+| Check and send | ਦੇਖ ਕੇ ਭੇਜੋ |
+| Change | ਬਦਲੋ |
+| Add more pages | ਹੋਰ ਪੰਨੇ ਜੋੜੋ |
+| 5 pages | 5 ਪੰਨੇ |
+| Move earlier | ਪਹਿਲਾਂ ਲੈ ਜਾਓ |
+| Move later | ਬਾਅਦ ਵਿੱਚ ਲੈ ਜਾਓ |
+| Remove | ਹਟਾਓ |
+| Hide details | ਜਾਣਕਾਰੀ ਲੁਕਾਓ |
+| You can black out your name, phone number and policy number before anything leaves this device. | ਤੁਸੀਂ ਆਪਣਾ ਨਾਂ, ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਪਾਲਿਸੀ ਨੰਬਰ ਕਾਲਾ ਕਰ ਸਕਦੇ ਹੋ। ਕੁਝ ਵੀ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ, ਇਹ ਇਸੇ ਫ਼ੋਨ ’ਤੇ ਹੁੰਦਾ ਹੈ। |
+| Drag over anything you want to hide. | ਜੋ ਲੁਕਾਉਣਾ ਹੈ, ਉਸ ਉੱਤੇ ਉਂਗਲ ਖਿੱਚੋ। |
+| Undo | ਵਾਪਸ ਲਓ |
+| Done | ਹੋ ਗਿਆ |
+| Policy received | ਪਾਲਿਸੀ ਮਿਲਣ ਦੀ ਤਾਰੀਖ਼ |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | ਮੈਂ ਜੋ ਦਿੰਦਾ/ਦਿੰਦੀ ਹਾਂ, Sarvam AI ਉਹ ਪੜ੍ਹੇਗਾ ਅਤੇ ਕਾਪੀਆਂ ਰੱਖ ਸਕਦਾ ਹੈ, ਇਹ ਮੈਨੂੰ ਪਤਾ ਹੈ। ਮੈਂ ਸਹਿਮਤ ਹਾਂ। |
+| Tick the box to agree first. | ਪਹਿਲਾਂ ਸਹਿਮਤੀ ਵਾਲੇ ਖਾਨੇ ’ਤੇ ਟਿਕ ਕਰੋ। |
+| [1] of [2] | [2] ਵਿੱਚੋਂ [1] |
+| Next promise | ਅਗਲਾ ਵਾਅਦਾ |
+| What to do now | ਹੁਣ ਕੀ ਕਰੀਏ |
+| Read the letter in your language | ਇਹ ਚਿੱਠੀ ਪੰਜਾਬੀ ਵਿੱਚ ਪੜ੍ਹੋ |
+| Found a mistake in this app, or need help with it? Write to us: | ਇਸ ਐਪ ਵਿੱਚ ਗ਼ਲਤੀ ਮਿਲੀ, ਜਾਂ ਮਦਦ ਚਾਹੀਦੀ ਹੈ? ਸਾਨੂੰ ਲਿਖੋ: |
+| You pay | ਤੁਸੀਂ ਭਰੋਗੇ |
+| You are sure to get | ਪੱਕਾ ਮਿਲੇਗਾ |
+| If bonuses are paid | ਬੋਨਸ ਮਿਲੇ ਤਾਂ |
+| a year | ਸਾਲ ਦਾ |
 | This check is not complete | ਇਹ ਜਾਂਚ ਅਧੂਰੀ ਹੈ |
 | Back to my own details | ਮੇਰੀ ਜਾਣਕਾਰੀ ’ਤੇ ਵਾਪਸ ਜਾਓ |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | ਤੁਸੀਂ ਜੋ ਬੋਲਦੇ ਜਾਂ ਟਾਈਪ ਕਰਦੇ ਹੋ, ਉਹ Sarvam AI ਕੋਲ ਜਾਂਦਾ ਹੈ। ਉਹ ਕੁਝ ਸਮਾਂ ਕਾਪੀਆਂ ਰੱਖ ਸਕਦਾ ਹੈ ਅਤੇ ਆਪਣੇ ਮਾਡਲ ਸੁਧਾਰਨ ਲਈ ਵਰਤ ਸਕਦਾ ਹੈ। ਨਾਂ, ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਪਾਲਿਸੀ ਨੰਬਰ ਨਾ ਦੱਸੋ। |
@@ -159,6 +185,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ਇਸ ਐਪ ਵਿੱਚ ਗਲਤੀ ਮਿਲੀ? GitHub 'ਤੇ ਦੱਸੋ। ਉੱਥੇ ਲਿਖਿਆ ਕੋਈ ਵੀ ਪੜ੍ਹ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ: |
 | Write to us | ਸਾਨੂੰ ਲਿਖੋ |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ਇਹ ਇੱਕ ਸੁਤੰਤਰ ਹੈਕਾਥੌਨ ਪ੍ਰੋਜੈਕਟ ਹੈ। ਕਿਸੇ ਬੀਮਾ ਕੰਪਨੀ ਜਾਂ IRDAI ਨਾਲ ਇਸ ਦਾ ਸੰਬੰਧ ਨਹੀਂ। |
+
+## Letter and PDF pages in your language
+
+| English | Punjabi |
+| --- | --- |
+| What was said and what was signed | ਕਿਹਾ ਕੁਝ ਹੋਰ, ਸਾਈਨ ਕਿਸੇ ਹੋਰ ’ਤੇ ਹੋਏ |
+| These pages are for you. Send the English pages to the company. | ਇਹ ਪੰਨੇ ਤੁਹਾਡੇ ਲਈ ਹਨ। ਕੰਪਨੀ ਨੂੰ ਅੰਗਰੇਜ਼ੀ ਪੰਨੇ ਭੇਜੋ। |
+| The agent said | ਏਜੰਟ ਨੇ ਕਿਹਾ |
+| You signed | ਤੁਸੀਂ ਸਾਈਨ ਕੀਤਾ |
+| page {n} | ਪੰਨਾ {n} |
+| You pay in all: {x} | ਤੁਸੀਂ ਕੁੱਲ ਭਰੋਗੇ: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} ਸਾਲਾਂ ਬਾਅਦ ਗਾਰੰਟੀ ਨਾਲ ਮਿਲੇਗਾ: {x}। ਸਾਲ ਦਾ ਲਗਭਗ {r}%। |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | ਬੋਨਸ ਮਿਲੇ ਤਾਂ: {x}। ਸਾਲ ਦਾ ਲਗਭਗ {r}%। ਇਸ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ। |
+| To: The Grievance Officer [insurance company name and address] | ਸੇਵਾ ਵਿਖੇ, ਸ਼ਿਕਾਇਤ ਅਫ਼ਸਰ [ਬੀਮਾ ਕੰਪਨੀ ਦਾ ਨਾਂ ਅਤੇ ਪਤਾ] |
+| Subject: Request to cancel policy number [policy number] | ਵਿਸ਼ਾ: ਪਾਲਿਸੀ ਨੰਬਰ [ਪਾਲਿਸੀ ਨੰਬਰ] ਰੱਦ ਕਰਨ ਦੀ ਬੇਨਤੀ |
+| Dear Sir or Madam, | ਸ੍ਰੀਮਾਨ / ਸ੍ਰੀਮਤੀ ਜੀ, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | ਇਹ ਪਾਲਿਸੀ ਮੈਨੂੰ {date} ਨੂੰ ਮਿਲੀ। ਰੱਦ ਕਰਨ ਦੀ ਮਿਆਦ ਦੇ ਅੰਦਰ ਇਸ ਨੂੰ ਰੱਦ ਕਰਕੇ, ਪਾਲਿਸੀ ਦੀਆਂ ਸ਼ਰਤਾਂ ਮੁਤਾਬਕ ਮੇਰਾ ਪ੍ਰੀਮੀਅਮ ਵਾਪਸ ਕਰਨ ਦੀ ਬੇਨਤੀ ਹੈ। |
+| [date you received the policy] | [ਪਾਲਿਸੀ ਮਿਲਣ ਦੀ ਤਾਰੀਖ਼] |
+| The policy does not match what I was told when I bought it: | ਖ਼ਰੀਦਣ ਵੇਲੇ ਮੈਨੂੰ ਜੋ ਦੱਸਿਆ ਗਿਆ, ਪਾਲਿਸੀ ਉਸ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ: |
+| I was told | ਮੈਨੂੰ ਦੱਸਿਆ ਗਿਆ |
+| The policy says | ਪਾਲਿਸੀ ਵਿੱਚ ਲਿਖਿਆ ਹੈ |
+| I could not find this in the policy. | ਇਹ ਮੈਨੂੰ ਪਾਲਿਸੀ ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ। |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | ਕਿਰਪਾ ਕਰਕੇ ਲਿਖ ਕੇ ਦੱਸੋ ਕਿ ਇਹ ਬੇਨਤੀ ਮਿਲ ਗਈ ਹੈ, ਕਿੰਨੀ ਰਕਮ ਵਾਪਸ ਹੋਵੇਗੀ, ਕੋਈ ਕਟੌਤੀ ਹੋਵੇਗੀ ਜਾਂ ਨਹੀਂ, ਅਤੇ ਪੈਸੇ ਕਿਸ ਤਾਰੀਖ਼ ਨੂੰ ਮਿਲਣਗੇ। |
+| Yours faithfully, [your name] [phone number and address] | ਧੰਨਵਾਦ ਸਹਿਤ,  [ਤੁਹਾਡਾ ਨਾਂ] [ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਪਤਾ] |
 
 ## Error messages
 

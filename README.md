@@ -2,11 +2,11 @@
 
 **The agent said one thing. The policy you signed says another. Hear both, side by side, in ten Indian languages.**
 
-**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 79-second demo](docs/media/demo.mp4)**
+**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 90-second demo](docs/media/demo.mp4)**
 
 **Try it in ten seconds:** tap a promise that agents often make, or type or say your own, and a sample policy answers. No files needed. The language menu and the English button are at the top.
 
-[![Three phone screens: a list of common promises to tap; pay once against pay for 10 years, ₹10,00,000 in all; and the same result in Hindi](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
+[![Three phone screens: the start page; pay once against pay for 10 years, ₹10,00,000 in all; and the same result in Hindi](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
 
 ## Why
 
@@ -15,11 +15,13 @@ Agents sell in the buyer's own language. The policy arrives in English. Life ins
 ## What it does
 
 - Takes a recording of the sale, your own retelling, or typed words, and the policy as a PDF or photos of the pages.
+- Shows you the pages first. You can reorder or remove them, and black out your name and numbers before anything leaves your phone.
 - Puts each promise beside the clause that agrees with it or differs from it, marked on the policy page and translated into your language.
 - Works out the real yearly return and the days left to cancel, and drafts the cancellation letter.
 - Puts everything in one PDF for the company: every promise and when it was made, the clauses, the money, your letter, and the policy pages with the clauses marked.
+- Puts the promises, the money and a copy of the letter in your own language too, so that you know what you send.
 - Reads the result aloud, and shares it with your family.
-- Works in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.
+- Works in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia, and in English. Each has its own sample call.
 
 ## What makes it different
 
@@ -47,13 +49,13 @@ On one real document, a blank 17-page LIC Jeevan Labh policy, seven typed Telugu
 
 | Last full run, 29 December 2026 | Result |
 |---|---|
-| Promises judged right by Sarvam 105B and Prism (35 made-up sales talks in ten languages and English, three policies and two variants) | 138 of 140 |
-| Shown as "not sure" | 2 |
+| Promises judged right by Sarvam 105B and Prism (35 made-up sales talks in ten languages and English, three policies and two variants) | 134 of 140 |
+| Shown as "not sure" | 6 |
 | Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
 | Three of those pages as tilted, blurred photos (simulated) | every word right |
 
-These cases were used to tune the prompts, so expect lower scores on new material. On their first try, before any change, the three newest talks scored 23 of 30 over two runs: 3 not sure, 3 overlooked, 1 wrong, and no honest agent accused. Answers also vary a little from run to run. The sample inside the app is a call read by two Bulbul voices. It replays what Saaras v4 and Sarvam 105B really answered, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
+These cases were used to tune the prompts, so expect lower scores on new material. On their first try, before any change, the three newest talks scored 23 of 30 over two runs: 3 not sure, 3 overlooked, 1 wrong, and no honest agent accused. Answers also vary from run to run: a full run a few hours earlier gave 138 right and 2 not sure. The sample inside the app is a call read by two Bulbul voices. It replays what Saaras v4 and Sarvam 105B really answered, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
 
 ## How it works
 
@@ -77,6 +79,7 @@ The buyer sees quotes, translations of quotes, and fixed sentences. Free text fr
 
 ## Privacy
 
+- Black boxes that you draw over a page are painted into the picture on your device. The words under them are never sent. Everything else on the pages, and the recording, is sent.
 - Our server saves no files. A result stays in memory for an hour at most, or until the server restarts. There are no accounts and no database.
 - Sarvam's models read the files. Under [Sarvam's privacy policy](https://www.sarvam.ai/privacy-policy) it may keep copies for a time and may use them to improve its models, unless the owner of the account opts out. The app says so beside the upload.
 - The sample policy, company and conversation are invented.
@@ -104,9 +107,10 @@ Tests: `pip install -r requirements-dev.txt && pytest`
 
 `render.yaml` sets the app up on [Render](https://render.com)'s free plan. The steps are in [docs/HOSTING.md](docs/HOSTING.md). The `Dockerfile` works on any other host with HTTPS, which browsers need for the microphone. Run a single instance, because results are kept in memory.
 
-The Sarvam key stays on the server. These limits protect the credit, and all start again at midnight in India:
+The Sarvam key stays on the server. These settings go under the host's environment variables. The limits protect the credit, and all start again at midnight in India:
 
 - `SVS_DAILY_RUPEES` (100): paid work stops when the day's estimated cost reaches this. A typed promise costs about ₹0.05 to ₹0.10, and a 17-page policy with seven promises about ₹13.
+- `SVS_SUPPORT` (empty): a public email address or link for the help section. Without it, the section links to this repository's issues.
 - `LIMITS` in `app/main.py`: the most files, checks, tries and voice summaries a day, for one visitor and for everyone.
 
 The counts live in memory, so a restart also resets them. The unchanged sample uses saved answers and costs nothing.

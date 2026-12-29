@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 from fastapi.testclient import TestClient
 
-from app import checks, evidence, main, money, samples, sarvam_api, wording, words
+from app import checks, evidence, letters, main, money, samples, sarvam_api, wording, words
 from app.prompts import LANGUAGE_NAMES
 from app.text import SCRIPTS, numbers, passages, pieces, written_in
 
@@ -237,7 +237,9 @@ def test_wrong_amount_in_a_translation_is_not_shown():
 def test_long_turn_gets_a_short_clip():
     line = {"id": "L1", "start": 10, "end": 30, "text": "a" * 49 + ". " + "b" * 49 + "."}
     clips = [(part["start"], part["end"]) for part, _ in checks._split_line(line)]
-    assert clips == [(10, 21.0), (19.0, 30)]
+    assert clips == [(10, 20.0), (20.0, 30.0)]  # no overlap
+    clips = [(part["start"], part["end"]) for part, _ in checks._split_line(line | {"pauses": [12.0, 18.6, 27.0]})]
+    assert clips == [(10, 18.6), (18.6, 30.0)]  # the pause nearest to the likely place
     assert checks._split_line({**line, "start": None})[1][0]["start"] is None
 
 
@@ -690,3 +692,54 @@ def test_every_error_is_translated():
     for language in LANGUAGE_NAMES:
         translated = (main.STATIC / "lang" / f"{language}.js").read_text("utf-8")
         assert not [m for m in messages if f'"{m}": "' not in translated], language
+
+
+def test_letter_and_pages_in_the_buyers_language():
+    from pypdf import PdfReader
+
+    result = main._dress(samples.result("hi"), "hi", False, date(2026, 12, 20))
+    own = letters.letters(result, date(2026, 12, 20), date(2026, 12, 29))
+    problems = [f for f in result["findings"] if f["verdict"] in ("differs", "missing")]
+    assert set(own) == set(words.WORDS) - {"en"}
+    for language, text in own.items():
+        assert "20-12-2026" in text and "29-12-2026" in text
+        for finding in problems:
+            assert finding["promise"]["quote"] in text and (not finding["clause"] or finding["clause"]["quote"] in text)
+    policy = (samples.FOLDER / "policy.pdf").read_bytes()
+    pages = {code: len(PdfReader(io.BytesIO(evidence.make(result, policy, "Dear Sir", date.today(), language=code))).pages) for code in ("en", "hi", "ta", "or")}
+    assert min(pages["hi"], pages["ta"], pages["or"]) > pages["en"]
+
+
+def test_clips_are_cut_at_pauses():
+    text = "You pay only once and that is all of it. Your money will double, and it is guaranteed. There is a life cover of ten lakh rupees too."
+    line = {"text": text, "start": 0.0, "end": 9.0, "speaker": "0", "pauses": [3.1, 6.0]}  # by length alone the cut would be at 5.8
+    parts = checks._split_line(line)
+    assert [(p["start"], p["end"]) for p, _ in parts] == [(0.0, 6.0), (6.0, 9.0)]
+    found = sarvam_api.pauses((samples.FOLDER / "en" / "call.mp3").read_bytes())
+    assert len(found) > 5 and found == sorted(found)
+    assert sarvam_api.with_pauses([line], b"not a sound") == [line]
+
+
+def test_support_address(monkeypatch):
+    client = TestClient(main.app)
+    monkeypatch.delenv("SVS_SUPPORT", raising=False)
+    assert client.get("/api/status").json()["support"] == ""
+    monkeypatch.setenv("SVS_SUPPORT", "help@example.com")
+    assert client.get("/api/status").json()["support"] == "help@example.com"
+
+
+def test_a_page_header_is_never_the_evidence():
+    header = "SAMPLE DOCUMENT. This is not a real policy."
+    pages = [{"page": n, "ok": True, "blocks": [{"text": x, "box": None} for x in (header, rule)]} for n, rule in enumerate(
+        ("The policy term is 20 years.", "Bonuses are paid at maturity.", "If you surrender the policy after two years, you get 30% of the premiums paid."), 1)]
+    promise = {"id": 1, "quote": "Take it out any time", "english": "You can take out all the money any time.", "check": "lock_in", "firm": "yes", "said_paying_years": None}
+
+    def judged(bests):
+        def ask(name, *_, **__):
+            if name.startswith("match"):
+                return {"verdict": "differs", "best": bests[int(name[-1]) - 1], "passages": []}
+            return {"relation": "contradicts", "passage": 6} if name.startswith("second_look") else {"found": "no", "passage": 0}
+        return checks._judge(ask, [promise], checks._clauses(pages), {}, "", True, lambda **_: None)[0]
+
+    assert (found := judged([1, 1, 6]))["verdict"] == "differs" and "surrender" in found["clause"]["quote"]
+    assert (found := judged([1, 1, 1]))["verdict"] == "not_sure" and found["clause"] is None

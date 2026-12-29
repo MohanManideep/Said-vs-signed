@@ -72,6 +72,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | വ്യക്തി |
 | 5 promises do not match | 5 വാഗ്ദാനങ്ങൾ ഒത്തുപോകുന്നില്ല |
 | We are not sure about 5 promises | 5 വാഗ്ദാനങ്ങളെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല |
+| Next | അടുത്തത് |
+| Back | പിന്നോട്ട് |
+| Check and send | നോക്കി അയയ്ക്കൂ |
+| Change | മാറ്റൂ |
+| Add more pages | കൂടുതൽ പേജുകൾ ചേർക്കൂ |
+| 5 pages | 5 പേജുകൾ |
+| Move earlier | മുന്നോട്ട് നീക്കൂ |
+| Move later | പിന്നിലേക്ക് നീക്കൂ |
+| Remove | ഒഴിവാക്കൂ |
+| Hide details | വിവരങ്ങൾ മറയ്ക്കൂ |
+| You can black out your name, phone number and policy number before anything leaves this device. | നിങ്ങളുടെ പേര്, ഫോൺ നമ്പർ, പോളിസി നമ്പർ എന്നിവ കറുപ്പിച്ച് മറയ്ക്കാം. എന്തെങ്കിലും അയയ്ക്കുന്നതിന് മുമ്പ് ഈ ഫോണിൽ തന്നെയാണ് അത് നടക്കുന്നത്. |
+| Drag over anything you want to hide. | മറയ്ക്കേണ്ട ഭാഗത്ത് വിരൽ കൊണ്ട് വലിക്കൂ. |
+| Undo | തിരിച്ചെടുക്കൂ |
+| Done | കഴിഞ്ഞു |
+| Policy received | പോളിസി കിട്ടിയ തീയതി |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | ഞാൻ തരുന്നത് Sarvam AI വായിക്കുമെന്നും പകർപ്പുകൾ സൂക്ഷിച്ചേക്കാമെന്നും എനിക്കറിയാം. ഞാൻ സമ്മതിക്കുന്നു. |
+| Tick the box to agree first. | ആദ്യം സമ്മതത്തിന്റെ കള്ളിയിൽ ടിക് ചെയ്യൂ. |
+| [1] of [2] | [2]-ൽ [1] |
+| Next promise | അടുത്ത വാഗ്ദാനം |
+| What to do now | ഇനി എന്തു ചെയ്യണം |
+| Read the letter in your language | ഈ കത്ത് മലയാളത്തിൽ വായിക്കൂ |
+| Found a mistake in this app, or need help with it? Write to us: | ഈ ആപ്പിൽ തെറ്റ് കണ്ടോ, സഹായം വേണോ? ഞങ്ങൾക്ക് എഴുതൂ: |
+| You pay | നിങ്ങൾ അടയ്ക്കുന്നത് |
+| You are sure to get | ഉറപ്പായി കിട്ടുന്നത് |
+| If bonuses are paid | ബോണസ് കിട്ടിയാൽ |
+| a year | വർഷത്തിൽ |
 | This check is not complete | ഈ പരിശോധന പൂർണ്ണമല്ല |
 | Back to my own details | എന്റെ വിവരങ്ങളിലേക്ക് മടങ്ങൂ |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | നിങ്ങൾ പറയുന്നതും ടൈപ്പ് ചെയ്യുന്നതും Sarvam AI-ലേക്ക് പോകുന്നു. അവർ കുറച്ചുകാലം പകർപ്പുകൾ സൂക്ഷിക്കാം, സ്വന്തം മോഡലുകൾ മെച്ചപ്പെടുത്താൻ ഉപയോഗിക്കുകയും ചെയ്യാം. പേരും ഫോൺ നമ്പറും പോളിസി നമ്പറും പറയരുത്. |
@@ -158,6 +184,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ഈ ആപ്പിൽ തെറ്റ് കണ്ടോ? GitHub-ൽ പറയൂ. അവിടെ എഴുതുന്നത് ആർക്കും വായിക്കാം, അതിനാൽ സ്വകാര്യ വിവരങ്ങൾ എഴുതരുത്: |
 | Write to us | ഞങ്ങൾക്ക് എഴുതൂ |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ഇത് ഒരു സ്വതന്ത്ര ഹാക്കത്തോൺ പ്രോജക്റ്റാണ്. ഒരു ഇൻഷുറൻസ് കമ്പനിയുമായോ IRDAI-യുമായോ ബന്ധമില്ല. |
+
+## Letter and PDF pages in your language
+
+| English | Malayalam |
+| --- | --- |
+| What was said and what was signed | പറഞ്ഞത് ഒന്ന്, ഒപ്പിട്ടത് മറ്റൊന്ന് |
+| These pages are for you. Send the English pages to the company. | ഈ പേജുകൾ നിങ്ങൾക്കുള്ളതാണ്. കമ്പനിക്ക് ഇംഗ്ലീഷ് പേജുകൾ അയയ്ക്കൂ. |
+| The agent said | ഏജന്റ് പറഞ്ഞത് |
+| You signed | നിങ്ങൾ ഒപ്പിട്ടത് |
+| page {n} | പേജ് {n} |
+| You pay in all: {x} | നിങ്ങൾ ആകെ അടയ്ക്കുന്നത്: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} വർഷത്തിനു ശേഷം ഉറപ്പായി കിട്ടുന്നത്: {x}. വർഷം ഏകദേശം {r}%. |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | ബോണസ് കിട്ടിയാൽ: {x}. വർഷം ഏകദേശം {r}%. ഇതിന് ഗ്യാരന്റിയില്ല. |
+| To: The Grievance Officer [insurance company name and address] | പരാതി പരിഹാര ഓഫീസർക്ക് [ഇൻഷുറൻസ് കമ്പനിയുടെ പേര്, വിലാസം] |
+| Subject: Request to cancel policy number [policy number] | വിഷയം: പോളിസി നമ്പർ [പോളിസി നമ്പർ] റദ്ദാക്കാനുള്ള അപേക്ഷ |
+| Dear Sir or Madam, | സർ / മാഡം, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | ഈ പോളിസി എനിക്ക് {date}-ന് കിട്ടി. റദ്ദാക്കാനുള്ള കാലയളവിനുള്ളിൽ ഇത് റദ്ദാക്കി, പോളിസി വ്യവസ്ഥകൾ പ്രകാരം എന്റെ പ്രീമിയം തിരികെ തരണമെന്ന് അപേക്ഷിക്കുന്നു. |
+| [date you received the policy] | [പോളിസി കിട്ടിയ തീയതി] |
+| The policy does not match what I was told when I bought it: | വാങ്ങുമ്പോൾ എന്നോട് പറഞ്ഞതും പോളിസിയും തമ്മിൽ ചേരുന്നില്ല: |
+| I was told | എന്നോട് പറഞ്ഞത് |
+| The policy says | പോളിസിയിൽ ഉള്ളത് |
+| I could not find this in the policy. | ഇത് പോളിസിയിൽ എനിക്ക് കണ്ടെത്താനായില്ല. |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | ഈ അപേക്ഷ കിട്ടിയെന്നും, തിരികെ തരുന്ന തുക, കിഴിവുകൾ, പണം തരുന്ന തീയതി എന്നിവയും എഴുതി അറിയിക്കണം. |
+| Yours faithfully, [your name] [phone number and address] | വിശ്വസ്തതയോടെ,  [നിങ്ങളുടെ പേര്] [ഫോൺ നമ്പർ, വിലാസം] |
 
 ## Error messages
 

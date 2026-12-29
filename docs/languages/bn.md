@@ -72,6 +72,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | ব্যক্তি |
 | 5 promises do not match | 5টি প্রতিশ্রুতি মিলছে না |
 | We are not sure about 5 promises | 5টা প্রতিশ্রুতি নিয়ে আমরা নিশ্চিত নই |
+| Next | পরের ধাপ |
+| Back | আগের ধাপ |
+| Check and send | দেখে পাঠান |
+| Change | বদলান |
+| Add more pages | আরও পাতা যোগ করুন |
+| 5 pages | 5টি পাতা |
+| Move earlier | আগে সরান |
+| Move later | পরে সরান |
+| Remove | বাদ দিন |
+| Hide details | তথ্য ঢেকে দিন |
+| You can black out your name, phone number and policy number before anything leaves this device. | আপনার নাম, ফোন নম্বর আর পলিসি নম্বর কালো করে দিতে পারেন। কিছু পাঠানোর আগে এই ফোনেই তা হয়। |
+| Drag over anything you want to hide. | যা ঢাকতে চান, তার ওপর আঙুল টানুন। |
+| Undo | ফিরিয়ে নিন |
+| Done | হয়ে গেছে |
+| Policy received | পলিসি পাওয়ার তারিখ |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | আমি যা দিচ্ছি, Sarvam AI তা পড়বে আর কপি রাখতে পারে, তা আমি জানি। আমি রাজি। |
+| Tick the box to agree first. | আগে সম্মতির ঘরে টিক দিন। |
+| [1] of [2] | [2]টির মধ্যে [1] |
+| Next promise | পরের প্রতিশ্রুতি |
+| What to do now | এখন কী করবেন |
+| Read the letter in your language | এই চিঠি বাংলায় পড়ুন |
+| Found a mistake in this app, or need help with it? Write to us: | এই অ্যাপে ভুল পেয়েছেন, বা সাহায্য দরকার? আমাদের লিখুন: |
+| You pay | আপনি দেবেন |
+| You are sure to get | নিশ্চিত পাবেন |
+| If bonuses are paid | বোনাস পেলে |
+| a year | বছরে |
 | This check is not complete | এই যাচাই অসম্পূর্ণ |
 | Back to my own details | আমার তথ্যে ফিরে যান |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | আপনি যা বলেন বা টাইপ করেন, তা Sarvam AI-এর কাছে যায়। তারা কিছুদিন কপি রাখতে পারে, আর নিজের মডেল উন্নত করতে ব্যবহার করতে পারে। নাম, ফোন নম্বর আর পলিসি নম্বর বলবেন না। |
@@ -158,6 +184,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | এই অ্যাপে ভুল পেয়েছেন? GitHub-এ জানান। সেখানকার লেখা যে কেউ পড়তে পারে, তাই ব্যক্তিগত তথ্য লিখবেন না: |
 | Write to us | আমাদের লিখুন |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | এটা একটা স্বাধীন হ্যাকাথন প্রজেক্ট। কোনো বিমা কোম্পানি বা IRDAI-এর সঙ্গে এর সম্পর্ক নেই। |
+
+## Letter and PDF pages in your language
+
+| English | Bengali |
+| --- | --- |
+| What was said and what was signed | বলা হয়েছিল এক, সই হয়েছে আরেকটায় |
+| These pages are for you. Send the English pages to the company. | এই পাতাগুলো আপনার জন্য। কোম্পানিকে ইংরেজি পাতাগুলো পাঠান। |
+| The agent said | এজেন্ট যা বলেছেন |
+| You signed | আপনি যাতে সই করেছেন |
+| page {n} | পাতা {n} |
+| You pay in all: {x} | আপনি মোট দেবেন: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} বছর পরে গ্যারান্টি সহ পাবেন: {x}। বছরে প্রায় {r}%। |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | বোনাস পেলে: {x}। বছরে প্রায় {r}%। এর গ্যারান্টি নেই। |
+| To: The Grievance Officer [insurance company name and address] | প্রাপক: অভিযোগ আধিকারিক [বিমা কোম্পানির নাম ও ঠিকানা] |
+| Subject: Request to cancel policy number [policy number] | বিষয়: পলিসি নম্বর [পলিসি নম্বর] বাতিল করার অনুরোধ |
+| Dear Sir or Madam, | মহাশয় / মহাশয়া, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | এই পলিসি আমি {date} তারিখে পেয়েছি। বাতিল করার সময়সীমার মধ্যে এটি বাতিল করে, পলিসির শর্ত অনুযায়ী আমার প্রিমিয়াম ফেরত দেওয়ার অনুরোধ করছি। |
+| [date you received the policy] | [পলিসি পাওয়ার তারিখ] |
+| The policy does not match what I was told when I bought it: | কেনার সময় আমাকে যা বলা হয়েছিল, পলিসির সঙ্গে তা মেলে না: |
+| I was told | আমাকে বলা হয়েছিল |
+| The policy says | পলিসিতে লেখা আছে |
+| I could not find this in the policy. | এটি আমি পলিসিতে পাইনি। |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | এই অনুরোধ পেয়েছেন কি না, কত টাকা ফেরত দেবেন, কিছু কাটা হবে কি না এবং কবে টাকা দেবেন, দয়া করে লিখিতভাবে জানান। |
+| Yours faithfully, [your name] [phone number and address] | বিনীত,  [আপনার নাম] [ফোন নম্বর ও ঠিকানা] |
 
 ## Error messages
 
