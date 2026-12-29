@@ -100,3 +100,13 @@ Written with Claude Code.
 - That test showed that translations came very late. One hard clause failed our check again and again, and the finished translations waited for it: 104 seconds in one Telugu run, although three of the four were ready after 17. Now each translation appears as soon as it passes.
 - The README had two privacy sections. Now there is one.
 - Security scans once more. Wren found nothing in the browser code, and bandit found nothing in the Python code. pip-audit lists one open problem in Pillow (CVE-2026-137940), in a part that we do not use.
+
+A third written review of the live app led to these changes:
+
+- We could repeat its most serious finding. With a policy that says nothing about taking money out early, both AI readers now and then used the maturity clause as proof against "take it out any time". Now such a promise is called different only if a clause is about leaving early. Otherwise we say that we are not sure, or that the policy does not mention it. The case is now part of our tests.
+- When some pages could not be read, that comes first, on the screen and in the spoken summary. We no longer say "We found no mismatch" then.
+- The PDF now has every promise, also those that match or are not clear, and both yearly returns. It has fewer half-empty pages. The PDF and letter of the made-up sample say "DEMONSTRATION ONLY".
+- The sample shows the same clauses in all ten languages: the one with the amount and the years, and the one with the 30% surrender value. Hindi and Bengali were recorded again for this.
+- A note beside the microphone says that Sarvam AI receives what you say.
+- "Start again" clears everything. After the sample you can also go back to what you had filled in. The spoken summary has pause and speed controls.
+- Full run: 138 of 140 right, 2 not sure, none wrong. After it we loosened the new rule for promises of a regular income, and tried only that talk again.

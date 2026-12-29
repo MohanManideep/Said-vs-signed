@@ -23,6 +23,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | {n} promises do not match your policy. | {n} വാഗ്ദാനങ്ങൾ നിങ്ങളുടെ പോളിസിയുമായി ഒത്തുപോകുന്നില്ല. |
 | We could not find one of them in the policy at all. | അവയിൽ ഒരെണ്ണം പോളിസിയിൽ എവിടെയും ഇല്ല. |
 | We could not find {n} of them in the policy at all. | അവയിൽ {n} എണ്ണം പോളിസിയിൽ എവിടെയും ഇല്ല. |
+| We could not read every page of the policy, so this check is not complete. | പോളിസിയുടെ എല്ലാ പേജുകളും വായിക്കാനായില്ല. അതിനാൽ ഈ പരിശോധന പൂർണ്ണമല്ല. |
 | Every promise we checked matches your policy. | ഞങ്ങൾ നോക്കിയ എല്ലാ വാഗ്ദാനങ്ങളും നിങ്ങളുടെ പോളിസിയുമായി ഒത്തുപോകുന്നു. |
 | We are not sure about 1. | ഒരു കാര്യത്തെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല. |
 | We are not sure about {n}. | {n} കാര്യങ്ങളെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല. |
@@ -71,6 +72,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | വ്യക്തി |
 | 5 promises do not match | 5 വാഗ്ദാനങ്ങൾ ഒത്തുപോകുന്നില്ല |
 | We are not sure about 5 promises | 5 വാഗ്ദാനങ്ങളെക്കുറിച്ച് ഞങ്ങൾക്ക് ഉറപ്പില്ല |
+| This check is not complete | ഈ പരിശോധന പൂർണ്ണമല്ല |
+| Back to my own details | എന്റെ വിവരങ്ങളിലേക്ക് മടങ്ങൂ |
+| What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | നിങ്ങൾ പറയുന്നതും ടൈപ്പ് ചെയ്യുന്നതും Sarvam AI-ലേക്ക് പോകുന്നു. അവർ കുറച്ചുകാലം പകർപ്പുകൾ സൂക്ഷിക്കാം, സ്വന്തം മോഡലുകൾ മെച്ചപ്പെടുത്താൻ ഉപയോഗിക്കുകയും ചെയ്യാം. പേരും ഫോൺ നമ്പറും പോളിസി നമ്പറും പറയരുത്. |
 | We found no mismatch | വ്യത്യാസമൊന്നും കണ്ടില്ല |
 | We found no clear promises | വ്യക്തമായ വാഗ്ദാനങ്ങളൊന്നും കണ്ടില്ല |
 | days left to cancel | ദിവസത്തിനുള്ളിൽ റദ്ദാക്കാം |

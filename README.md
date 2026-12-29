@@ -17,7 +17,7 @@ Agents sell in the buyer's own language. The policy arrives in English. Life ins
 - Takes a recording of the sale, your own retelling, or typed words, and the policy as a PDF or photos of the pages.
 - Puts each promise beside the clause that agrees with it or differs from it, marked on the policy page and translated into your language.
 - Works out the real yearly return and the days left to cancel, and drafts the cancellation letter.
-- Puts everything in one PDF for the company: what was said and when, the clauses, your letter, and the policy pages with the clauses marked.
+- Puts everything in one PDF for the company: every promise and when it was made, the clauses, the money, your letter, and the policy pages with the clauses marked.
 - Reads the result aloud, and shares it with your family.
 - Works in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.
 
@@ -45,11 +45,10 @@ The app works from start to finish on real Sarvam models: a recorded call and a 
 
 On one real document, a blank 17-page LIC Jeevan Labh policy, seven typed Telugu promises gave 6 right, 1 "not sure" and 0 wrong in 67 seconds.
 
-| Last full run, 27 December 2026 | Result |
+| Last full run, 29 December 2026 | Result |
 |---|---|
-| Promises judged right by Sarvam 105B and Prism (32 made-up sales talks in ten languages, three policies) | 125 of 129 |
-| Shown as "not sure" | 4 |
-| Added later the same day: one bad and one honest sale in English, one run | 8 of 8 |
+| Promises judged right by Sarvam 105B and Prism (35 made-up sales talks in ten languages and English, three policies and two variants) | 138 of 140 |
+| Shown as "not sure" | 2 |
 | Wrong, overlooked, or an honest agent accused | 0 |
 | Sample policy read by Document AI | all 6 pages, tables included |
 | Three of those pages as tilted, blurred photos (simulated) | every word right |
@@ -68,6 +67,7 @@ These cases were used to tune the prompts, so expect lower scores on new materia
    - Payment years are compared as numbers, whatever the model said.
    - Any other match or mismatch needs a second reader who does not see the first verdict. **Sarvam Prism** answers if it is at least 0.5 sure on its own scale from 0 to 1. Otherwise Sarvam 105B takes its time.
    - "Not in the policy" needs three searches, and every page read.
+   - A promise about taking money out is broken only by a clause about that. A clause on what is paid at maturity is not enough.
    - "It may be more" is a hope, so it never counts against the agent.
    - Anything else is shown as "not sure".
 6. **Sarvam 105B** and **Sarvam Translate** put the clauses into your language. A translation is shown only if it keeps every figure and a second reader finds the same facts. More in [docs/LANGUAGES.md](docs/LANGUAGES.md).

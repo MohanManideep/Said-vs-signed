@@ -23,6 +23,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | {n} promises do not match your policy. | {n} વચનો તમારી પોલિસી સાથે મેળ ખાતાં નથી. |
 | We could not find one of them in the policy at all. | તેમાંથી એક પોલિસીમાં ક્યાંય મળ્યું નથી. |
 | We could not find {n} of them in the policy at all. | તેમાંથી {n} પોલિસીમાં ક્યાંય મળ્યાં નથી. |
+| We could not read every page of the policy, so this check is not complete. | પોલિસીનાં બધાં પાનાં અમે વાંચી શક્યા નથી, તેથી આ તપાસ અધૂરી છે. |
 | Every promise we checked matches your policy. | અમે તપાસેલાં બધાં વચનો તમારી પોલિસી સાથે મેળ ખાય છે. |
 | We are not sure about 1. | એક બાબત વિશે અમને ખાતરી નથી. |
 | We are not sure about {n}. | {n} બાબતો વિશે અમને ખાતરી નથી. |
@@ -71,6 +72,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | વ્યક્તિ |
 | 5 promises do not match | 5 વચનો મેળ ખાતાં નથી |
 | We are not sure about 5 promises | 5 વચનો વિશે અમને ખાતરી નથી |
+| This check is not complete | આ તપાસ અધૂરી છે |
+| Back to my own details | મારી વિગતો પર પાછા જાઓ |
+| What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | તમે જે બોલો કે ટાઇપ કરો, તે Sarvam AI પાસે જાય છે. તે થોડો સમય નકલો રાખી શકે છે અને પોતાનાં મોડલ સુધારવા વાપરી શકે છે. નામ, ફોન નંબર અને પોલિસી નંબર ન કહો. |
 | We found no mismatch | અમને કોઈ ફરક મળ્યો નથી |
 | We found no clear promises | અમને કોઈ સ્પષ્ટ વચન મળ્યું નથી |
 | days left to cancel | દિવસ બાકી છે રદ કરવા માટે |

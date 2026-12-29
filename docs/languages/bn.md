@@ -23,6 +23,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | {n} promises do not match your policy. | {n}টি প্রতিশ্রুতি আপনার পলিসির সঙ্গে মিলছে না। |
 | We could not find one of them in the policy at all. | তার মধ্যে একটি পলিসিতে কোথাও পাওয়া যায়নি। |
 | We could not find {n} of them in the policy at all. | তার মধ্যে {n}টি পলিসিতে কোথাও পাওয়া যায়নি। |
+| We could not read every page of the policy, so this check is not complete. | পলিসির সব পাতা আমরা পড়তে পারিনি, তাই এই যাচাই অসম্পূর্ণ। |
 | Every promise we checked matches your policy. | আমরা যে প্রতিশ্রুতিগুলো দেখেছি, সবই আপনার পলিসির সঙ্গে মিলছে। |
 | We are not sure about 1. | একটি বিষয় নিয়ে আমরা নিশ্চিত নই। |
 | We are not sure about {n}. | {n}টি বিষয় নিয়ে আমরা নিশ্চিত নই। |
@@ -71,6 +72,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | ব্যক্তি |
 | 5 promises do not match | 5টি প্রতিশ্রুতি মিলছে না |
 | We are not sure about 5 promises | 5টা প্রতিশ্রুতি নিয়ে আমরা নিশ্চিত নই |
+| This check is not complete | এই যাচাই অসম্পূর্ণ |
+| Back to my own details | আমার তথ্যে ফিরে যান |
+| What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | আপনি যা বলেন বা টাইপ করেন, তা Sarvam AI-এর কাছে যায়। তারা কিছুদিন কপি রাখতে পারে, আর নিজের মডেল উন্নত করতে ব্যবহার করতে পারে। নাম, ফোন নম্বর আর পলিসি নম্বর বলবেন না। |
 | We found no mismatch | কোনো ফারাক পাওয়া যায়নি |
 | We found no clear promises | স্পষ্ট কোনো প্রতিশ্রুতি পাওয়া যায়নি |
 | days left to cancel | দিন বাকি আছে বাতিল করার |

@@ -39,6 +39,9 @@ def summary(result: dict) -> dict:
     def add(key, one=None, n=None, **numbers):
         parts.append(_in_all(one) if one and n == 1 else _in_all(key, n=n, **numbers))
 
+    incomplete = result.get("pages_read", 0) < result.get("pages_total", 0)
+    if incomplete:
+        add("incomplete")  # first, so that nobody takes the rest for an all-clear
     if not result["findings"]:
         add("no_promises")
     elif problems:
@@ -54,7 +57,7 @@ def summary(result: dict) -> dict:
             line = headline(finding)
             if line not in parts:
                 parts.append(line)
-    elif not unsure:
+    elif not unsure and not incomplete:
         add("all_match")
     if unsure:
         more = "_more" if problems else ""
@@ -94,7 +97,8 @@ def letter(result: dict, received: date | None, today: date) -> str:
         if points
         else "[Write your reason here.]"
     )
-    return f"""{today.strftime("%d %B %Y")}
+    demo = "DEMONSTRATION ONLY. This sale and policy are made up. Do not send this letter.\n\n" if result.get("prepared") else ""
+    return demo + f"""{today.strftime("%d %B %Y")}
 
 To: The Grievance Officer
 [Insurance company name and address]

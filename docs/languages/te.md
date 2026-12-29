@@ -23,6 +23,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | {n} promises do not match your policy. | {n} హామీలు మీ పాలసీతో సరిపోలడం లేదు. |
 | We could not find one of them in the policy at all. | వాటిలో ఒకటి పాలసీలో అసలు కనిపించలేదు. |
 | We could not find {n} of them in the policy at all. | వాటిలో {n} పాలసీలో అసలు కనిపించలేదు. |
+| We could not read every page of the policy, so this check is not complete. | పాలసీలో అన్ని పేజీలు చదవలేకపోయాం. అందుకే ఈ పరిశీలన పూర్తి కాలేదు. |
 | Every promise we checked matches your policy. | మేము చూసిన హామీలన్నీ మీ పాలసీతో సరిపోతున్నాయి. |
 | We are not sure about 1. | ఒక విషయం గురించి మాకు కచ్చితంగా తెలియడం లేదు. |
 | We are not sure about {n}. | {n} విషయాల గురించి మాకు కచ్చితంగా తెలియడం లేదు. |
@@ -71,6 +72,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | వ్యక్తి |
 | 5 promises do not match | 5 హామీలు సరిపోలడం లేదు |
 | We are not sure about 5 promises | 5 హామీల గురించి మాకు కచ్చితంగా తెలియదు |
+| This check is not complete | ఈ పరిశీలన పూర్తి కాలేదు |
+| Back to my own details | నా వివరాలకు తిరిగి వెళ్ళండి |
+| What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | మీరు చెప్పేది, టైప్ చేసేది Sarvam AI కి వెళ్తుంది. అది కొంతకాలం కాపీలు ఉంచుకోవచ్చు, తన మోడల్స్ మెరుగుపరచడానికి వాడవచ్చు. పేర్లు, ఫోన్ నంబర్, పాలసీ నంబర్ చెప్పకండి. |
 | We found no mismatch | తేడా ఏదీ కనిపించలేదు |
 | We found no clear promises | స్పష్టమైన హామీలు కనిపించలేదు |
 | days left to cancel | రోజుల్లోపు రద్దు చేసుకోవచ్చు |

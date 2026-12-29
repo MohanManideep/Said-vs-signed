@@ -23,6 +23,7 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | {n} promises do not match your policy. | {n}ଟି ପ୍ରତିଶ୍ରୁତି ଆପଣଙ୍କ ପଲିସି ସହ ମେଳ ଖାଉନାହିଁ। |
 | We could not find one of them in the policy at all. | ସେଥିରୁ ଗୋଟିଏ ପଲିସିରେ କେଉଁଠି ମିଳିଲା ନାହିଁ। |
 | We could not find {n} of them in the policy at all. | ସେଥିରୁ {n}ଟି ପଲିସିରେ କେଉଁଠି ମିଳିଲା ନାହିଁ। |
+| We could not read every page of the policy, so this check is not complete. | ପଲିସିର ସବୁ ପୃଷ୍ଠା ଆମେ ପଢ଼ିପାରିଲୁ ନାହିଁ, ତେଣୁ ଏହି ଯାଞ୍ଚ ଅଧୁରା ଅଛି। |
 | Every promise we checked matches your policy. | ଆମେ ଦେଖିଥିବା ସବୁ ପ୍ରତିଶ୍ରୁତି ଆପଣଙ୍କ ପଲିସି ସହ ମେଳ ଖାଉଛି। |
 | We are not sure about 1. | ଗୋଟିଏ କଥା ବିଷୟରେ ଆମେ ନିଶ୍ଚିତ ନୋହୁଁ। |
 | We are not sure about {n}. | {n}ଟି କଥା ବିଷୟରେ ଆମେ ନିଶ୍ଚିତ ନୋହୁଁ। |
@@ -71,6 +72,9 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | ବ୍ୟକ୍ତି |
 | 5 promises do not match | 5ଟି ପ୍ରତିଶ୍ରୁତି ମେଳ ଖାଉନାହିଁ |
 | We are not sure about 5 promises | 5ଟି ପ୍ରତିଶ୍ରୁତି ବିଷୟରେ ଆମେ ନିଶ୍ଚିତ ନୁହଁ |
+| This check is not complete | ଏହି ଯାଞ୍ଚ ଅଧୁରା ଅଛି |
+| Back to my own details | ମୋ ତଥ୍ୟକୁ ଫେରନ୍ତୁ |
+| What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | ଆପଣ ଯାହା କହନ୍ତି ବା ଟାଇପ୍ କରନ୍ତି, ତାହା Sarvam AI ପାଖକୁ ଯାଏ। ସେ କିଛି ସମୟ କପି ରଖିପାରେ ଓ ନିଜ ମଡେଲ୍ ଉନ୍ନତ କରିବାକୁ ବ୍ୟବହାର କରିପାରେ। ନାମ, ଫୋନ୍ ନମ୍ବର ଓ ପଲିସି ନମ୍ବର କୁହନ୍ତୁ ନାହିଁ। |
 | We found no mismatch | ଆମକୁ କୌଣସି ଫରକ ମିଳିଲା ନାହିଁ |
 | We found no clear promises | ଆମକୁ କୌଣସି ସ୍ପଷ୍ଟ ପ୍ରତିଶ୍ରୁତି ମିଳିଲା ନାହିଁ |
 | days left to cancel | ଦିନ ବାକି ଅଛି ବାତିଲ କରିବାକୁ |

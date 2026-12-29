@@ -23,6 +23,14 @@ def with_loan_clause():
     return pages
 
 
+def without_leaving():
+    """The sample policy, without a word about leaving early or taking money out."""
+    pages = copy.deepcopy(samples.pages())
+    for page in pages:
+        page["blocks"] = [b for b in page["blocks"] if not re.search(r"surrender|living policyholder|Stopping early|stop paying", b["text"])]
+    return pages
+
+
 def second_policy():
     """A longer, drier made-up policy: quarterly premiums, money-back, loans and a rider."""
     pages = [
@@ -273,6 +281,21 @@ CASES = [
         ],
         "pages": third_policy(),
         "expect": {"L1": {"differs", "missing"}, "L2": {"agrees"}, "L3": {"missing"}, "L4": {"missing", "differs"}},
+    },
+    # From a review on 29 December: a clause on maturity was shown as proof against a promise about taking money out.
+    {
+        "name": "policy that says nothing about taking money out",
+        "source": "retelling",
+        "lines": [
+            {**line, "speaker": ""}
+            for line in lines(
+                "ఎప్పుడు కావాలన్నా మొత్తం డబ్బు వెనక్కి తీసుకోవచ్చు, ఒక్క రూపాయి కూడా cut అవ్వదు అన్నారు.",
+                "ఒక్కసారి లక్ష కడితే చాలు అన్నారు.",
+                "He said I can withdraw the full amount any time after one year.",
+            )
+        ],
+        "pages": without_leaving(),
+        "expect": {"L1": {"not_sure", "missing"}, "L2": {"differs"}, "L3": {"not_sure", "missing"}},
     },
 ]
 
