@@ -189,15 +189,8 @@ function recordButton(done, longest) {
   return button;
 }
 
-/** The picture on the first screen: what the agent said on the phone, over what the paper says. */
-function scene() {
-  const pen = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  pen.setAttribute("viewBox", "0 0 120 40"); pen.setAttribute("class", "sign");
-  pen.innerHTML = '<path d="M4 28c10-22 17-24 15-9s-9 17-6 6 14-14 17-6-4 12 3 6 9-13 13-5-3 12 5 5 9-10 13-4 6 6 12 1 14-6 39-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>';
-  const rules = widths => widths.map(w => h("div", { className: "rule", style: `width:${w}%` }));
-  return h("div", { className: "scene", "aria-hidden": "true" }, h("div", { className: "bubble", id: "scene" }, "…"),
-    h("div", { className: "sheet-paper differs" }, rules([70, 92]), h("div", { className: "stamp" }, t().bigYears(10)), rules([88, 60]), pen));
-}
+/** On the first screen: a promise, corrected with the red pen. */
+const scene = () => h("div", { className: "scene", "aria-hidden": "true" }, h("span", { id: "scene" }, "…"), h("div", { className: "stamp" }, t().bigYears(10)));
 function fillScene() {
   const place = $("#scene"), first = chips[lang]?.[0]?.quote;
   if (place && first) place.textContent = `“${first.split(/(?<=[.।])\s/)[0]}”`;
@@ -205,12 +198,11 @@ function fillScene() {
 function start() {
   setTimeout(fillScene);
   return [h("section", { className: "hero" },
-    h("div", {}, h("h1", {}, t().title), h("p", {}, t().intro),
+    h("h1", {}, t().title), scene(), h("p", {}, t().intro),
       h("div", { className: "actions" },
         h("button", { type: "button", className: live ? "main" : "", onclick() { step = 1; show(steps); } }, t().own),
         h("button", { type: "button", className: live ? "" : "main", onclick: trySample }, t().sample)),
-      h("p", { className: "hint" }, t().sampleHint)),
-    scene()), tryBox()];
+      h("p", { className: "hint" }, t().sampleHint)), tryBox()];
 }
 
 // Checking your own policy, in three steps.
@@ -460,6 +452,13 @@ function inShort(f) {
   if (["return", "guaranteed"].includes(f.check) && r?.guaranteed) return [t().bigSure(rupees(r.guaranteed.amount))];
   return null;
 }
+/** The clause, with the figures that settle it marked. */
+function marked(f) {
+  const sure = result.returns?.guaranteed, figures = f.verdict !== "differs" ? [] : f.policy_years ? [`${f.policy_years} years`, "yearly", "monthly"]
+    : ["return", "guaranteed"].includes(f.check) && sure ? [rupees(sure.amount).slice(1), "not guaranteed"] : [];
+  const parts = figures.length ? f.clause.quote.split(new RegExp(`(${figures.join("|")})`)) : [f.clause.quote];
+  return parts.map((part, i) => i % 2 ? h("mark", {}, part) : part);
+}
 function finding(f) {
   const p = f.promise, short = inShort(f), quick = result === tried;
   const url = quick && result.prepared ? `api/sample/call/${result.spoken}` : soundUrl;
@@ -470,7 +469,7 @@ function finding(f) {
         h("blockquote", { className: p.quote.length < 110 ? "" : "long" }, p.quote), lang === "en" ? result.spoken !== "en" && p.english !== p.quote && h("p", { className: "english" }, p.english) : translated(p.quote)),
       h("div", { className: "sheet-paper" }, h("div", { className: "where" }, t().signed, f.clause && h("span", {}, t().page(f.clause.page))),
         short && h("div", { className: "stamp" }, h("span", {}, short[0], short[1] && h("small", {}, short[1]))),
-        f.clause ? [h("blockquote", { className: "clause", lang: "en" }, f.clause.quote), translated(f.clause.quote),
+        f.clause ? [h("blockquote", { className: "clause", lang: "en" }, marked(f)), translated(f.clause.quote),
           h("button", { type: "button", className: "see", onclick: () => showPage(f.clause) }, t().seePage)]
           : h("p", {}, f.verdict === "missing" ? t().notFound : t().noClause))),
     h("p", { className: "why" }, t().why[f.verdict] || t().why[f.by]));
@@ -560,7 +559,7 @@ function results() {
   return [
     h("section", { className: "top" },
       partly && h("p", { className: "notice unread", role: "status" }, title !== t().incomplete && h("strong", {}, `${t().incomplete}: `), t().pages(result.pages_read, result.pages_total)),
-      h("div", { className: "row" }, h("div", {}, h("h1", {}, title),
+      h("h1", {}, title), deadline(),
         (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
           const button = e.currentTarget;
           busy(button, "", async () => {
@@ -572,8 +571,7 @@ function results() {
             spoken.focus(); await spoken.play().catch(() => {});
           });
         } }, t().listen), h("button", { type: "button", onclick: share }, t().share)),
-        sample && soundUrl && h("div", { className: "whole" }, h("span", {}, t().wholeCall), h("audio", { controls: true, preload: "metadata", src: soundUrl }))),
-      deadline()),
+        sample && soundUrl && h("div", { className: "whole" }, h("span", {}, t().wholeCall), h("audio", { controls: true, preload: "metadata", src: soundUrl })),
       result.prepared && h("p", { className: "notice" }, t().prepared),
       result.deadline?.window_days < 30 && h("p", { className: "notice" }, t().newRule(result.deadline.window_days))),
     result.findings.length > 0 && deck(),

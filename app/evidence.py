@@ -15,7 +15,7 @@ from .text import written_in
 from .wording import clock, rupees
 
 FONTS = Path(__file__).parent / "fonts"
-INK, SOFT, RED, GREEN = (42, 19, 66), (95, 77, 117), (200, 20, 47), (10, 107, 69)
+INK, SOFT, RED, GREEN = (26, 28, 32), (85, 90, 99), (176, 42, 42), (44, 98, 72)
 
 
 class _Paper(FPDF):
@@ -85,7 +85,7 @@ class _Paper(FPDF):
 
 def _write_finding(paper, number, finding, recording, color):
     promise, clause = finding["promise"], finding["clause"]
-    paper.set_draw_color(205, 197, 222)
+    paper.set_draw_color(205, 208, 213)
     paper.line(20, paper.get_y(), 190, paper.get_y())
     paper.ln(3)
     paper.write_line(f"{number}. {finding['headline']['en']}", 12.5, bold=True, color=color)
@@ -133,7 +133,7 @@ def _own_pages(paper, result, language, translated):
         color = {"agrees": GREEN, "not_sure": INK}.get(finding["verdict"], RED)
 
         def write(on, number=number, finding=finding, promise=promise, clause=clause, color=color):
-            on.set_draw_color(205, 197, 222)
+            on.set_draw_color(205, 208, 213)
             on.line(20, on.get_y(), 190, on.get_y())
             on.ln(3)
             on.write_line(f"{number}. {title_of(finding, language)}", 12.5, bold=True, color=color)
