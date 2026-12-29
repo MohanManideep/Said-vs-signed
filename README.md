@@ -35,14 +35,16 @@ It takes life insurance savings policies as a PDF or as photos, up to 100 pages,
 
 ## Built with Sarvam
 
-| Product | What it does here |
-|---|---|
-| **Saaras v4** | Turns the call into text, with speakers and times |
-| **Document AI** | Reads the policy and says where each passage stands on the page |
-| **Sarvam 105B** | Finds the promises, compares each with the policy, and translates |
-| **Sarvam Prism** | Second reader: confirms or rejects each match in under a second |
-| **Sarvam Translate** | Translates a clause when the first translation fails the check |
-| **Bulbul v4 Flash** | Reads the result aloud |
+[Sarvam AI](https://www.sarvam.ai) builds speech, language and document models for Indian languages. The whole check runs on six of its tools:
+
+| Tool | What it does here | Why we use it |
+|---|---|---|
+| **Saaras v4** (speech to text) | Turns the call into text, with speakers and times | Agents mix their language with English words. It writes both down, and the times let every promise play from the call |
+| **Document AI** (document reading) | Reads the policy, tables included | It also says where each passage stands, so the clause can be marked on the page |
+| **Sarvam 105B** (large language model) | Finds the promises, compares each with the policy, and translates | It can match a Telugu promise with an English clause |
+| **Sarvam Prism** (fast decisions) | Second reader: confirms or rejects each match, and says how sure it is | About 0.4 seconds an answer in our test, against 2.5 for 105B. When Prism is unsure, 105B decides |
+| **Sarvam Translate** (translation) | Translates a clause when the first translation fails the check | It stays close to the wording of the policy |
+| **Bulbul v4 Flash** (text to speech) | Reads the result aloud | One voice tool for all eleven languages |
 
 The rest is Python with FastAPI, plain JavaScript without a framework, PDF.js and fpdf2.
 
@@ -142,6 +144,10 @@ docs/       hosting, languages, pictures and the demo
 - The server saves no files. A result stays in memory for an hour at most. There are no accounts and no database.
 - Sarvam reads the files, and under its [privacy policy](https://www.sarvam.ai/privacy-policy) it may keep copies for a time and use them to improve its models. The app says so and asks for your agreement before the upload.
 - The sample call, company and policy are made up.
+
+## Use of AI
+
+Besides the Sarvam models inside the app, AI tools were part of making it. Among other things, they were used to form ideas and to resolve issues and errors. [BUILDLOG.md](BUILDLOG.md) records the work day by day.
 
 ## Credits
 
