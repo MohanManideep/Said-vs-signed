@@ -66,7 +66,7 @@ flowchart LR
 Every answer has to be backed by the paper:
 
 - **Quotes are real.** Lines and passages are numbered. The model answers with numbers, and the app shows the original words.
-- **Figures are checked.** A figure counts only if it stands in the passage named for it and the readings agree. The yearly return is worked out in code.
+- **Figures are checked.** A figure counts only if it really stands in the passage named for it. The policy is read at least twice, and a disputed figure is left out unless three readings outvote one. The yearly return is worked out in code.
 - **Payment years are compared as numbers,** in code.
 - **Two readers must agree.** The second one does not see the first verdict.
 - **"Not in the policy" needs three searches** and every page read.
@@ -81,11 +81,11 @@ Every answer has to be backed by the paper:
 | Shown as "not sure" | 6 |
 | Judged wrongly | 0 |
 
-The run covers 35 made-up sales calls in all eleven languages. The same calls were used while building the checks. Repeat it with `python -m evals.run`. The history of the scores is in [BUILDLOG.md](BUILDLOG.md).
+The run covers 35 made-up sales calls in all eleven languages. The same calls were used while building the checks, and answers vary a little from run to run. Repeat it with `python -m evals.run`. The history of the scores is in [BUILDLOG.md](BUILDLOG.md).
 
 ## Getting started
 
-You need Python 3.11 or later. The sample works without a key.
+You need Python 3.12 or later. The sample works without a key.
 
 ```bash
 git clone https://github.com/MohanManideep/Said-vs-signed.git
