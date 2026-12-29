@@ -36,6 +36,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Tamil |
 | --- | --- |
+| do not match | பொருந்தாதவை |
+| not in the policy | பாலிசியில் இல்லாதவை |
+| not sure | உறுதியில்லாதவை |
+| match | பொருந்துபவை |
+| Compared with a made-up sample policy, not yours. | இது ஒரு கற்பனை மாதிரி பாலிசியுடன் ஒப்பிட்டது, உங்கள் பாலிசியுடன் அல்ல. |
+| The sample policy | மாதிரி பாலிசி |
+| Making your PDF… | உங்கள் PDF தயாராகிறது… |
+| Try again | மீண்டும் முயலுங்கள் |
 | Did the agent’s promise make it into your policy? | ஏஜென்ட் சொன்னது உங்கள் பாலிசியில் இருக்கிறதா? |
 | Add what the agent told you and the policy you got. We show where the two differ. | ஏஜென்ட் சொன்னதையும் உங்களுக்கு வந்த பாலிசியையும் கொடுங்கள். இரண்டும் எங்கே வேறுபடுகின்றன என்று காட்டுகிறோம். |
 | What the agent said | ஏஜென்ட் சொன்னது |

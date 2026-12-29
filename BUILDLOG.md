@@ -123,3 +123,13 @@ New screens, and the rest of that review:
 - Two mistakes of our own, found while testing. The new screens could not open the sample's policy page for a while. And in one real upload the model pointed to the page header as its evidence, so the promise was "not sure". A line that stands on three or more pages is no longer accepted as evidence, and a promise left open that way gets a third reading.
 - Full run after all this: 134 of 140 right, 6 not sure, none wrong. The run before gave 138 and 2. We ran the five talks with the doubts again, and all but one came out right, so we put this down to the model's answers varying. We show the newer, lower score.
 - New demo video and pictures.
+
+A fourth written review, and the owner's look at the website on a computer:
+
+- On a computer the page was only the phone page made wider. Now it has its own layout: what was said and what was signed stand beside each other.
+- Beside a "not sure" we showed the nearest clause, even one about something else. Now a clause is shown only if a second reader tied it to the promise. Otherwise we say that we found no clear clause.
+- The PDF takes about a third of the computing time. Several at once are made one after another. The button shows that it is working, and offers another try if it fails.
+- "Start again" also clears the answer to a single promise. That answer now says that it was compared with a made-up policy.
+- The result begins with four counts: do not match, not in the policy, not sure, match.
+- The microphone stops as soon as the visitor leaves the place where they pressed the button.
+- The demo video was recorded just before these changes.

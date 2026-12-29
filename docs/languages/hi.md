@@ -35,6 +35,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Hindi |
 | --- | --- |
+| do not match | मेल नहीं खाते |
+| not in the policy | पॉलिसी में नहीं |
+| not sure | पक्का नहीं |
+| match | मेल खाते हैं |
+| Compared with a made-up sample policy, not yours. | यह तुलना एक बनावटी नमूना पॉलिसी से है, आपकी पॉलिसी से नहीं। |
+| The sample policy | नमूना पॉलिसी |
+| Making your PDF… | आपकी PDF बन रही है… |
+| Try again | फिर से कोशिश करें |
 | Did the agent’s promise make it into your policy? | एजेंट ने जो कहा, क्या वह आपकी पॉलिसी में है? |
 | Add what the agent told you and the policy you got. We show where the two differ. | एजेंट ने क्या कहा, यह बताइए और अपनी पॉलिसी दीजिए। दोनों में फ़र्क कहाँ है, हम दिखाएँगे। |
 | What the agent said | एजेंट ने जो कहा |

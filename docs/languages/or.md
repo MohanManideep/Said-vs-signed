@@ -35,6 +35,14 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 
 | English | Odia |
 | --- | --- |
+| do not match | ମେଳ ଖାଉନାହିଁ |
+| not in the policy | ପଲିସିରେ ନାହିଁ |
+| not sure | ନିଶ୍ଚିତ ନୁହେଁ |
+| match | ମେଳ ଖାଉଛି |
+| Compared with a made-up sample policy, not yours. | ଏହା ଏକ କାଳ୍ପନିକ ନମୁନା ପଲିସି ସହ ତୁଳନା, ଆପଣଙ୍କ ପଲିସି ସହ ନୁହେଁ। |
+| The sample policy | ନମୁନା ପଲିସି |
+| Making your PDF… | ଆପଣଙ୍କ PDF ତିଆରି ହେଉଛି… |
+| Try again | ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ |
 | Did the agent’s promise make it into your policy? | ଏଜେଣ୍ଟ ଯାହା କହିଲେ, ତାହା ଆପଣଙ୍କ ପଲିସିରେ ଅଛି କି? |
 | Add what the agent told you and the policy you got. We show where the two differ. | ଏଜେଣ୍ଟ କଣ କହିଲେ ତାହା ଦିଅନ୍ତୁ, ଆଉ ଆପଣଙ୍କ ପଲିସି ଦିଅନ୍ତୁ। ଦୁଇଟି ମଧ୍ୟରେ ଫରକ କେଉଁଠି ଅଛି, ଆମେ ଦେଖାଇବୁ। |
 | What the agent said | ଏଜେଣ୍ଟ ଯାହା କହିଲେ |
