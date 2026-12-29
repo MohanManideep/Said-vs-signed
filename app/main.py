@@ -339,20 +339,30 @@ def _result(job_id: str) -> dict:
 
 @app.get("/api/jobs/{job_id}/translations/{language}")
 def translations(job_id: str, language: Spoken):
-    """The page asks for these after it has shown the result, because they take a while."""
+    """The page asks for these after it has shown the result, and asks again until all are done, because a hard clause can take minutes."""
     result = _result(job_id)
-    known = _jobs[job_id].setdefault("translations", {})
-    with _jobs[job_id].setdefault("translating", threading.Lock()):  # two open pages must not pay twice
-        if language not in known:
-            if result["prepared"]:
-                return samples.translations(language)
-            _need_key()
+    if result["prepared"]:
+        return {"done": True, "texts": samples.translations(language)}
+    _need_key()
+    with _lock:  # two open pages must not pay twice
+        known = _jobs[job_id].setdefault("translations", {})
+        begin = language not in known
+        state = known.setdefault(language, {"done": False, "texts": {}})
+        if state["done"] and state.get("failed"):
+            del known[language]  # the next visit to this language tries again
+    if begin:
+        def work():
             try:
-                known[language] = checks.translations(
-                    sarvam_api.ask, sarvam_api.translate, result["findings"], result["spoken"], language)
-            except sarvam_api.SarvamError as error:
-                raise HTTPException(503, str(error)) from None
-    return known[language]
+                checks.translations(sarvam_api.ask, sarvam_api.translate, result["findings"], result["spoken"], language,
+                                    state["texts"].__setitem__)
+            except Exception:
+                log.exception("translations failed")
+                state["failed"] = True
+            finally:
+                state["done"] = True
+
+        threading.Thread(target=work, daemon=True).start()
+    return {"done": state["done"], "texts": dict(state["texts"])}
 
 
 @app.post("/api/jobs/{job_id}/evidence")

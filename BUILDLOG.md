@@ -91,3 +91,12 @@ Written with Claude Code, after a second written review of the live app.
 - On the English screen the result is now read aloud in English. Before, it was in Telugu.
 - We found a mistake of our own from the day before: the English screen offered "English" as the spoken language, but sent "Telugu" unless you chose it again. Fixed.
 - New demo video with the current screens. It shows Sarvam Prism, and the start page as it is now.
+
+## 29 December 2026, last checks
+
+Written with Claude Code.
+
+- We ran the whole live app once in English and once in Telugu, with a recording and a PDF. Both took about 40 seconds, and all five promises were judged right each time.
+- That test showed that translations came very late. One hard clause failed our check again and again, and the finished translations waited for it: 104 seconds in one Telugu run, although three of the four were ready after 17. Now each translation appears as soon as it passes.
+- The README had two privacy sections. Now there is one.
+- Security scans once more. Wren found nothing in the browser code, and bandit found nothing in the Python code. pip-audit lists one open problem in Pillow (CVE-2026-137940), in a part that we do not use.

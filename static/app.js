@@ -333,12 +333,18 @@ async function translate() {
   if (lang === "en") return;
   const key = `${resultJob}/translations/${lang}`;
   try {
-    const found = known[key] ||= await call(`api/jobs/${key}`);
-    if (key !== `${resultJob}/translations/${lang}`) return;
-    view.querySelectorAll(".translated").forEach(place => {
-      const text = found[place.dataset.quote];
-      if (text) { place.append(h("small", {}, t().translated), text); place.hidden = false; }
-    });
+    // Each translation is shown as soon as it is ready.
+    for (let found = known[key]; ; await new Promise(r => setTimeout(r, 2500))) {
+      if (key !== `${resultJob}/translations/${lang}`) return;
+      found ||= await call(`api/jobs/${key}`);
+      if (key !== `${resultJob}/translations/${lang}`) return;
+      view.querySelectorAll(".translated[hidden]").forEach(place => {
+        const text = found.texts[place.dataset.quote];
+        if (text) { place.append(h("small", {}, t().translated), text); place.hidden = false; }
+      });
+      if (found.done) { known[key] = found; return; }
+      found = null;
+    }
   } catch { /* the original words are still there */ }
 }
 function translated(quote) {

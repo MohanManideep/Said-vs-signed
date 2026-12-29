@@ -331,11 +331,12 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
     return [finding for finding in _each(judge_and_report, promises) if finding["verdict"]]
 
 
-def translations(ask, machine, findings: list[dict], spoken: str, language: str) -> dict:
+def translations(ask, machine, findings: list[dict], spoken: str, language: str, ready=lambda text, found: None) -> dict:
     """The promises and clauses we show, in another language: {original: translation}. machine(text, language) is Sarvam Translate.
 
     Quick translations have turned "on death" into "if murdered", and 10 lakh into 20 lakh. So every figure must survive, and a
     second reader must find the same facts in both. Otherwise there is no entry, and the visitor sees only the original.
+    ready(original, translation) is called as each one passes, so that a hard clause does not hold up the others.
     """
     wanted = {f["clause"]["quote"]: "clause" for f in findings if f["clause"]}
     if spoken != language:
@@ -361,6 +362,7 @@ def translations(ask, machine, findings: list[dict], spoken: str, language: str)
         for attempt in tries:
             found = attempt()
             if faithful(number, text, found):
+                ready(text, found)
                 return found
         return None
 

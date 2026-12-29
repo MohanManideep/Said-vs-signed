@@ -77,8 +77,10 @@ The buyer sees quotes, translations of quotes, and fixed sentences. Free text fr
 
 ## Privacy
 
-- The app saves no files. A result stays in memory for an hour at most, and there are no accounts and no database.
+- Our server saves no files. A result stays in memory for an hour at most, or until the server restarts. There are no accounts and no database.
 - Sarvam's models read the files. Under [Sarvam's privacy policy](https://www.sarvam.ai/privacy-policy) it may keep copies for a time and may use them to improve its models, unless the owner of the account opts out. The app says so beside the upload.
+- The sample policy, company and conversation are invented.
+- For developers: `SVS_CACHE_DIR` stores Sarvam's replies on disk to save credit. Do not set it on a public server.
 
 ## Run it
 
@@ -108,13 +110,6 @@ The Sarvam key stays on the server. These limits protect the credit, and all sta
 - `LIMITS` in `app/main.py`: the most files, checks, tries and voice summaries a day, for one visitor and for everyone.
 
 The counts live in memory, so a restart also resets them. The unchanged sample uses saved answers and costs nothing.
-
-## Privacy
-
-- Files are sent to Sarvam for reading. Our server keeps no copy of them after that.
-- Results stay in memory for up to an hour or until the server restarts.
-- `SVS_CACHE_DIR` stores Sarvam's replies on disk to save credit. Use it only for development.
-- The sample policy, company and conversation are invented.
 
 ## Limits
 

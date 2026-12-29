@@ -1,6 +1,7 @@
 import copy
 import io
 import re
+import time
 from datetime import date
 
 import pytest
@@ -523,6 +524,54 @@ def test_web_upload_flow_with_sarvam_replaced(monkeypatch, answers):
     assert client.post("/api/read", files={"policy": ("p.pdf", b"junk")}, data={"typed": "x"}).status_code == 400
     assert client.post("/api/read", files={"policy": ("p.pdf", pdf)}).status_code == 400
     assert client.post("/api/check", json=read | {"received": "2999-01-01"}).status_code == 400
+
+
+def test_a_slow_translation_does_not_hold_up_the_others(monkeypatch, answers):
+    import threading
+
+    hold, calls = threading.Event(), []
+
+    def ask(name, system, user, schema, think=False):
+        calls.append(name)
+        if name.startswith("faithful"):
+            if name.endswith(":1"):
+                hold.wait(10)
+            return {"faithful": "yes"}
+        return {"translation": "हिन्दी " * 40 + user}
+
+    monkeypatch.setenv("SARVAM_API_KEY", "not-a-key")
+    monkeypatch.setattr(sarvam_api, "ask", replies(answers))
+    client = TestClient(main.app)
+    sample = client.get("/api/sample").json()
+    sample["lines"][2]["text"] += " Changed."
+    monkeypatch.setattr(main, "_used", {})
+    job = client.post("/api/check", json=sample).json()["job"]
+    wait_until(lambda: client.get(f"/api/jobs/{job}").json()["status"] == "done")
+    monkeypatch.setattr(sarvam_api, "ask", ask)
+    get = lambda: client.get(f"/api/jobs/{job}/translations/hi").json()  # noqa: E731
+    wait_until(lambda: get()["texts"])
+    early = get()
+    assert not early["done"]
+    hold.set()
+    wait_until(lambda: get()["done"])
+    assert len(get()["texts"]) > len(early["texts"]) and len(calls) == len(set(calls))  # asked many times, paid once
+
+    def broken(*_, **__):
+        raise sarvam_api.SarvamError("busy")
+
+    monkeypatch.setattr(sarvam_api, "ask", broken)
+    get = lambda: client.get(f"/api/jobs/{job}/translations/ta").json()  # noqa: E731
+    wait_until(lambda: get()["done"])
+    monkeypatch.setattr(sarvam_api, "ask", lambda name, *_, **__: {"translation": "தமிழ் " * 40 + _[1], "faithful": "yes"})
+    wait_until(lambda: get()["texts"])  # a failure is not kept
+
+
+def wait_until(ready):
+    for _ in range(200):
+        if ready():
+            return
+        time.sleep(0.02)
+    raise AssertionError("still waiting")
 
 
 def test_sarvam_calls_match_the_sdk(monkeypatch):
