@@ -15,7 +15,7 @@ If it does not ask for the key, add it later: open the service, tap **Environmen
 - Render's free server sleeps after 15 minutes without visitors, so the app visits itself every 10 minutes. After a restart the first visitor may still wait about a minute.
 - One app awake all month uses about 744 of the 750 free hours. Do not run a second free app in the same workspace.
 - A restart or sleep clears results in memory and resets the daily limits.
-- To change a limit, edit it under **Environment**. The names are in the [README](../README.md#put-it-online).
+- To change a limit, edit it under **Environment**. The names are in the [README](../README.md#settings).
 - To show an email address for help inside the app, add `SVS_SUPPORT` with that address. Everyone can see it.
 - New code does not always go live by itself. To be sure, open the service and tap **Manual Deploy**, then **Deploy latest commit**. This also clears checks that are still running.
 - To stop all paid use at once, delete the key under **Environment**. The sample keeps working.

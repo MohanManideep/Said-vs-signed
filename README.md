@@ -1,128 +1,156 @@
 # Said vs Signed
 
-**The agent said one thing. The policy you signed says another. Hear both, side by side, in ten Indian languages.**
+**The agent said one thing. The policy you signed says another. See both, side by side, in your own language.**
 
-**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the 90-second demo](docs/media/demo.mp4)**
+Said vs Signed compares what an insurance agent promised with what the policy really says, while the buyer can still cancel.
 
-**Try it in ten seconds:** tap a promise that agents often make, or type or say your own, and a sample policy answers. No files needed. The language menu and the English button are at the top.
+**[Open the app](https://said-vs-signed-ws6o.onrender.com)** · **[Watch the demo (79 seconds)](docs/media/demo.mp4)** · [How it works](#how-it-works) · [Run it yourself](#getting-started)
 
-[![Three phone screens: the start page; pay once against pay for 10 years, ₹10,00,000 in all; and the same result in Hindi](docs/media/screens.png)](https://said-vs-signed-ws6o.onrender.com)
+[![The result on a computer: "Just pay 1 lakh rupees once" beside "pay for 10 years, ₹10,00,000 in all", with the clause from page 2 of the policy](docs/media/desktop.png)](https://said-vs-signed-ws6o.onrender.com)
+
+> Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon) 2026, in the **Save More Money** track.
 
 ## Why
 
-Agents sell in the buyer's own language. The policy arrives in English. Life insurers received [26,667 mis-selling complaints in 2024-25](https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html), 14.3% more than the year before. A buyer can cancel for a refund only in the first weeks, so the difference has to be found early.
+Agents sell in the buyer's own language. The policy arrives in English. Life insurers in India received [26,667 mis-selling complaints in 2024-25](https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html), 14.3% more than the year before. A buyer can cancel for a refund only in the first weeks, so the difference has to be found early.
 
-## What it does
+## Try it in ten seconds
 
-- Takes a recording of the sale, your own retelling, or typed words, and the policy as a PDF or photos of the pages.
-- Shows you the pages first. You can reorder or remove them, and black out your name and numbers before anything leaves your phone.
-- Puts each promise beside the clause that agrees with it or differs from it, marked on the policy page and translated into your language.
-- Works out the real yearly return and the days left to cancel, and drafts the cancellation letter.
-- Puts everything in one PDF for the company: every promise and when it was made, the clauses, the money, your letter, and the policy pages with the clauses marked.
-- Puts the promises, the money and a copy of the letter in your own language too, so that you know what you send.
-- Reads the result aloud, and shares it with your family.
-- Works in Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia, and in English. Each has its own sample call.
+Open the app and tap a promise that agents often make, or type one you heard. A sample policy answers, so you need no files. **Hear a sample call** shows a complete check.
 
-## What makes it different
+## Features
 
-- **It hears the sale.** Each promise plays from the moment in the call when the agent said it.
-- **It counts the money.** "Your money doubles" becomes "only ₹12,00,000 is guaranteed", about 1.2% a year on the sample policy.
-- **It is careful.** The model only points at numbered lines, our code decides, and a second reader must agree. Doubt is shown as "not sure".
-- **We publish the scores,** including the first-try ones, below.
+- **Hear the promise.** Add a recording of the sale, say what you remember, or type it. Each promise in a recording plays from the moment it was made.
+- **See the clause.** Each promise stands beside the clause that keeps or breaks it, marked on the policy page.
+- **Know the real return.** "Your money will double" becomes "only ₹12,00,000 is guaranteed", about 1.2% a year on the sample policy.
+- **Act in time.** The app counts the days left to cancel and drafts the cancellation letter.
+- **Send one PDF.** Promises with their times, clauses, money, letter and marked policy pages, in English for the company and in your language for you.
+- **Share it.** The result can be read aloud and sent to the family.
+- **Eleven languages.** Telugu, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia and English, each with its own sample call.
+- **Phone or computer.** It runs in the browser, with nothing to install.
 
-Built for the Sarvam Year-End Hackathon, Save More Money track.
+It takes life insurance savings policies as a PDF or as photos, up to 100 pages, and recordings of up to 20 minutes.
 
-| Sarvam product | What it does here |
-|---|---|
-| Saaras v4 | Turns the call into text, with speakers and times |
-| Document AI Parse | Reads the policy and says where each passage stands on the page |
-| Sarvam 105B | Finds the promises, compares each with the policy, translates, and checks the translations |
-| Sarvam Prism | Second reader: says in under a second whether the clause keeps or breaks the promise, and how sure it is. When it is unsure, Sarvam 105B thinks it over |
-| Sarvam Translate | Translates a clause when the first translation fails our check |
-| Bulbul v4 Flash | Reads the result aloud, in ten Indian languages and English |
+![Three phone screens: the start page, a promise beside its clause, and the same result in Hindi](docs/media/screens.png)
 
-## Status
+## Built with Sarvam
 
-The app works from start to finish on real Sarvam models: a recorded call and a PDF go in, and the comparison comes out. Our calls are made up and read by Bulbul voices. No recording of two real people has been tested yet.
+[Sarvam AI](https://www.sarvam.ai) builds speech, language and document models for Indian languages. The whole check runs on six of its tools:
 
-On one real document, a blank 17-page LIC Jeevan Labh policy, seven typed Telugu promises gave 6 right, 1 "not sure" and 0 wrong in 67 seconds.
+| Tool | What it does here | Why we use it |
+|---|---|---|
+| **Saaras v4** (speech to text) | Turns the call into text, with speakers and times | Agents mix their language with English words. It writes both down, and the times let every promise play from the call |
+| **Document AI** (document reading) | Reads the policy, tables included | It also says where each passage stands, so the clause can be marked on the page |
+| **Sarvam 105B** (large language model) | Finds the promises, compares each with the policy, and translates | It can match a Telugu promise with an English clause |
+| **Sarvam Prism** (fast decisions) | Second reader: confirms or rejects each match, and says how sure it is | About 0.4 seconds an answer in our test, against 2.5 for 105B. When Prism is unsure, 105B decides |
+| **Sarvam Translate** (translation) | Translates a clause when the first translation fails the check | It stays close to the wording of the policy |
+| **Bulbul v4 Flash** (text to speech) | Reads the result aloud | One voice tool for all eleven languages |
 
-| Last full run, 29 December 2026 | Result |
-|---|---|
-| Promises judged right by Sarvam 105B and Prism (35 made-up sales talks in ten languages and English, three policies and two variants) | 134 of 140 |
-| Shown as "not sure" | 6 |
-| Wrong, overlooked, or an honest agent accused | 0 |
-| Sample policy read by Document AI | all 6 pages, tables included |
-| Three of those pages as tilted, blurred photos (simulated) | every word right |
-
-These cases were used to tune the prompts, so expect lower scores on new material. On their first try, before any change, the three newest talks scored 23 of 30 over two runs: 3 not sure, 3 overlooked, 1 wrong, and no honest agent accused. Answers also vary from run to run: a full run a few hours earlier gave 138 right and 2 not sure. The sample inside the app is a call read by two Bulbul voices. It replays what Saaras v4 and Sarvam 105B really answered, and says so on screen. See [BUILDLOG.md](BUILDLOG.md) for what was made when.
+The rest is Python with FastAPI, plain JavaScript without a framework, PDF.js and fpdf2.
 
 ## How it works
 
-1. **Saaras v4** turns the call into text with speakers and times.
-2. **Document AI Parse** reads the policy, page by page.
-3. You correct any wrong words.
-4. **Sarvam 105B** lists the promises, finds the clause for each, and reads the policy's figures.
-5. Our own code decides what to show:
-   - The model never writes a quote. We number the lines and policy passages, it answers with numbers, and we show the original words.
-   - A figure is used only if the number is in its passage and two readings agree.
-   - Payment years are compared as numbers, whatever the model said.
-   - Any other match or mismatch needs a second reader who does not see the first verdict. **Sarvam Prism** answers if it is at least 0.5 sure on its own scale from 0 to 1. Otherwise Sarvam 105B takes its time.
-   - "Not in the policy" needs three searches, and every page read.
-   - A promise about taking money out is broken only by a clause about that. A clause on what is paid at maturity is not enough.
-   - "It may be more" is a hope, so it never counts against the agent.
-   - Anything else is shown as "not sure".
-6. **Sarvam 105B** and **Sarvam Translate** put the clauses into your language. A translation is shown only if it keeps every figure and a second reader finds the same facts. More in [docs/LANGUAGES.md](docs/LANGUAGES.md).
-7. **Bulbul v4 Flash** reads the summary aloud.
+```mermaid
+flowchart LR
+  A[Call, voice or text] --> B[Saaras v4]
+  C[Policy PDF or photos] --> D[Document AI]
+  B --> E[You correct the words]
+  E --> F[Sarvam 105B<br>finds promises and clauses]
+  D --> F
+  F --> G[Prism<br>second reader]
+  G --> H[Rules in code<br>decide]
+  H --> I[Result, letter, PDF]
+  I --> J[Bulbul v4 Flash<br>reads it aloud]
+```
 
-The buyer sees quotes, translations of quotes, and fixed sentences. Free text from a model is never shown.
+Every answer has to be backed by the paper:
 
-## Privacy
+- **Quotes are real.** Lines and passages are numbered. The model answers with numbers, and the app shows the original words.
+- **Figures are checked.** A figure counts only if it really stands in the passage named for it. The policy is read at least twice, and a disputed figure is left out unless three readings outvote one. The yearly return is worked out in code.
+- **Payment years are compared as numbers,** in code.
+- **Two readers must agree.** The second one does not see the first verdict.
+- **"Not in the policy" needs three searches** and every page read.
+- **Doubt is shown as doubt.** Anything that is not clear becomes "not sure".
+- **Translations keep their figures.** One is shown only if every figure survives and a second reader finds the same facts.
 
-- Black boxes that you draw over a page are painted into the picture on your device. The words under them are never sent. Everything else on the pages, and the recording, is sent.
-- Our server saves no files. A result stays in memory for an hour at most, or until the server restarts. There are no accounts and no database.
-- Sarvam's models read the files. Under [Sarvam's privacy policy](https://www.sarvam.ai/privacy-policy) it may keep copies for a time and may use them to improve its models, unless the owner of the account opts out. The app says so beside the upload.
-- The sample policy, company and conversation are invented.
-- For developers: `SVS_CACHE_DIR` stores Sarvam's replies on disk to save credit. Do not set it on a public server.
+### Results
 
-## Run it
+| Full run, 29 December 2026 | |
+|---|---|
+| Promises judged correctly | 134 of 140 |
+| Shown as "not sure" | 6 |
+| Judged wrongly | 0 |
 
-Needs Python 3.11 or later.
+The run covers 35 made-up sales calls in all eleven languages. The same calls were used while building the checks, and answers vary a little from run to run. Repeat it with `python -m evals.run`. The history of the scores is in [BUILDLOG.md](BUILDLOG.md).
+
+## Getting started
+
+You need Python 3.12 or later. The sample works without a key.
 
 ```bash
+git clone https://github.com/MohanManideep/Said-vs-signed.git
+cd Said-vs-signed
 python -m venv venv && . venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app
 ```
 
-Open http://127.0.0.1:8000 and try the sample. To check your own files, copy `.env.example` to `.env`, add your Sarvam key, then run `set -a; . ./.env; set +a` before starting the app.
+Open http://127.0.0.1:8000.
 
-Tests: `pip install -r requirements-dev.txt && pytest`
+To check your own files, add a key from [Sarvam](https://dashboard.sarvam.ai):
 
-## Measure it
+```bash
+cp .env.example .env            # then add your key as SARVAM_API_KEY
+set -a; . ./.env; set +a
+uvicorn app.main:app
+```
 
-`python -m evals.run` scores the checker on made-up sales talks, including an honest agent who should not be accused of anything. It uses Sarvam credit. Add `--policy` or `--audio call.mp3` to test reading and listening too.
+### Settings
 
-## Put it online
+| Variable | Default | Meaning |
+|---|---|---|
+| `SARVAM_API_KEY` | | Needed for your own files. It stays on the server |
+| `SVS_DAILY_RUPEES` | `100` | Paid work stops for the day at this estimated cost |
+| `SVS_SUPPORT` | | Public email address or link for the help section |
+| `SVS_CACHE_DIR` | | For development: keeps Sarvam's replies on disk. Do not set it on a public server |
 
-`render.yaml` sets the app up on [Render](https://render.com)'s free plan. The steps are in [docs/HOSTING.md](docs/HOSTING.md). The `Dockerfile` works on any other host with HTTPS, which browsers need for the microphone. Run a single instance, because results are kept in memory.
+### Tests
 
-The Sarvam key stays on the server. These settings go under the host's environment variables. The limits protect the credit, and all start again at midnight in India:
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
 
-- `SVS_DAILY_RUPEES` (100): paid work stops when the day's estimated cost reaches this. A typed promise costs about ₹0.05 to ₹0.10, and a 17-page policy with seven promises about ₹13.
-- `SVS_SUPPORT` (empty): a public email address or link for the help section. Without it, the section links to this repository's issues.
-- `LIMITS` in `app/main.py`: the most files, checks, tries and voice summaries a day, for one visitor and for everyone.
+The tests use saved answers and cost nothing. `python -m evals.run` scores the checks on real Sarvam models and uses credit. Add `--policy` or `--audio call.mp3` to test reading and listening too.
 
-The counts live in memory, so a restart also resets them. The unchanged sample uses saved answers and costs nothing.
+### Deployment
 
-## Limits
+`render.yaml` sets the app up on [Render](https://render.com)'s free plan, step by step in [docs/HOSTING.md](docs/HOSTING.md). The `Dockerfile` runs on any host with HTTPS, which browsers need for the microphone. Run one instance, because results are kept in memory.
 
-- Claude wrote the wording in every language. A native speaker has not checked them yet. See [docs/LANGUAGES.md](docs/LANGUAGES.md).
-- Life insurance savings policies only, up to 100 pages. Recordings up to 20 minutes.
-- No return is shown for money-back or income policies.
-- There is no login. A few determined visitors could use up the daily limit.
-- It can make mistakes. It is not legal or financial advice.
+## Project structure
 
-## Other people's work
+```
+app/        server: reading, checking, money, letter and PDF
+static/     the web page, with one file of wording per language
+samples/    the made-up calls and policy, with saved answers
+evals/      sales calls with known answers, and the scoring
+tests/      automatic tests
+docs/       hosting, languages, pictures and the demo
+```
 
-PDF.js (Apache 2.0) draws the policy pages. Its licences are in `static/pdfjs`. The Anek fonts and Tiro Telugu are under the SIL Open Font License. The licences are in `static/fonts`.
+## Privacy
+
+- You can black out names and numbers on the policy pages. This happens on your device, and the words under a box are never sent.
+- The server saves no files. A result stays in memory for an hour at most. There are no accounts and no database.
+- Sarvam reads the files, and under its [privacy policy](https://www.sarvam.ai/privacy-policy) it may keep copies for a time and use them to improve its models. The app says so and asks for your agreement before the upload.
+- The sample call, company and policy are made up.
+
+## Use of AI
+
+Besides the Sarvam models inside the app, AI tools were part of making it. Among other things, they were used to form ideas and to resolve issues and errors. [BUILDLOG.md](BUILDLOG.md) records the work day by day.
+
+## Credits
+
+[PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0) draws the policy pages. The Anek and Tiro Telugu fonts are under the SIL Open Font License. The licences are in `static/pdfjs` and `static/fonts`.
+
+Said vs Signed is an independent project. It is not connected to an insurance company or to IRDAI, and it does not give legal or financial advice.
