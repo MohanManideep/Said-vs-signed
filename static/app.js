@@ -1,4 +1,5 @@
-import { drawPage, getReady, shrinkPhoto } from "./page.js";
+import { drawPage, getReady } from "./page.js";
+import { coverTool, filesToSend, sheetsFrom, thumb } from "./sheets.js";
 import * as te from "./lang/te.js";
 import * as en from "./lang/en.js";
 import * as hi from "./lang/hi.js";
@@ -20,9 +21,8 @@ const $ = s => document.querySelector(s);
 const view = $("#view"), player = $("#player"), statusBox = $("#status");
 let lang = "te";
 try { if (localStorage.getItem("lang") in LANGUAGES) lang = localStorage.getItem("lang"); } catch { /* storage is blocked */ }
-let live = false, screen = start, mode = "file", sound = null, soundUrl = null, stopAt = null, run = 0;
+let live = false, support = "", screen = start, mode = "file", sound = null, soundUrl = null, stopAt = null, run = 0;
 const t = () => LANGUAGES[lang].text;
-const voice = () => lang === "en" ? "te" : lang; // the sample call in English screens is the Telugu one
 
 function h(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -31,7 +31,7 @@ function h(tag, props = {}, ...children) {
     else if (key in node && key !== "list") node[key] = value;
     else node.setAttribute(key, value);
   }
-  node.append(...children.flat().filter(c => c !== null && c !== undefined && c !== false));
+  node.append(...children.flat(2).filter(c => c !== null && c !== undefined && c !== false));
   return node;
 }
 function show(next, focus = true) {
@@ -43,10 +43,20 @@ function show(next, focus = true) {
   if (focus) { view.focus({ preventScroll: true }); scrollTo(0, 0); }
 }
 const motion = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-const say = text => { statusBox.textContent = text; };
+/** Fills the whole screen while the visitor waits. Without a text the screen comes back. */
+const say = text => statusBox.replaceChildren(...text ? [
+  h("div", { className: "wave", "aria-hidden": "true" }, [0, 1, 2, 3, 4, 5, 6].map(i => h("i", { style: `animation-delay:${-i * 0.27}s` }))),
+  h("p", { className: "message" }, text)] : []);
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const rupees = n => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
-const day = iso => new Date(`${iso}T00:00:00`).toLocaleDateString(`${lang}-IN`, { day: "numeric", month: "long", year: "numeric" });
+// Browsers often lack the month names of these two languages.
+const MONTHS = { pa: "ਜਨਵਰੀ ਫ਼ਰਵਰੀ ਮਾਰਚ ਅਪ੍ਰੈਲ ਮਈ ਜੂਨ ਜੁਲਾਈ ਅਗਸਤ ਸਤੰਬਰ ਅਕਤੂਬਰ ਨਵੰਬਰ ਦਸੰਬਰ".split(" "),
+  or: "ଜାନୁଆରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଅପ୍ରେଲ ମଇ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର".split(" ") };
+const day = iso => {
+  const date = new Date(`${iso}T00:00:00`);
+  return lang in MONTHS ? `${date.getDate()} ${MONTHS[lang][date.getMonth()]} ${date.getFullYear()}`
+    : date.toLocaleDateString(`${lang}-IN-u-nu-latn`, { day: "numeric", month: "long", year: "numeric" });
+};
 
 function setSound(file) {
   if (soundUrl) URL.revokeObjectURL(soundUrl);
@@ -75,7 +85,7 @@ function showProgress(progress) {
   const steps = Object.keys(t().steps).filter(step => progress?.[step]?.[1]);
   if (!steps.length) return;
   let list = statusBox.querySelector("ul");
-  if (!list) statusBox.append(list = h("ul", { className: "steps" }));
+  if (!list) statusBox.append(list = h("ul", { className: "work" }));
   list.replaceChildren(...steps.map(step => {
     const [done, total] = progress[step];
     return h("li", { className: done === total ? "done" : "" },
@@ -89,13 +99,14 @@ async function finish(job, mine) {
     if (mine !== run) return null;
     if (state.status === "done") return state.result;
     if (state.status === "failed") throw new Error(local(state.error));
-    if (statusBox.textContent) showProgress(state.progress);
+    if (statusBox.firstChild) showProgress(state.progress);
     await new Promise(r => setTimeout(r, wait));
   }
 }
 async function busy(button, message, work) {
   const mine = ++run;
   button.disabled = true; say(message);
+  if (message) scrollTo(0, 0);
   try { await work(mine); if (mine === run) say(""); }
   catch (error) { if (mine === run) { say(""); fail(error.message, button); } }
   finally { button.disabled = false; }
@@ -103,7 +114,7 @@ async function busy(button, message, work) {
 function fail(message, button) {
   view.querySelector(".error")?.remove();
   // Beside the button that was pressed. The recorder's own row may be hidden, so otherwise take the last visible one.
-  const row = button?.closest(".own, .actions") || button?.closest(".chips") || [...view.querySelectorAll(".actions")].filter(x => x.offsetParent).at(-1);
+  const row = button?.closest(".own, .actions, .turn") || button?.closest(".chips") || [...view.querySelectorAll(".actions")].filter(x => x.offsetParent).at(-1);
   const error = h("p", { className: "error", role: "alert" }, message);
   row.before(error); error.scrollIntoView({ block: "center" });
 }
@@ -137,12 +148,15 @@ function showAnswer() {
 }
 function tryBox() {
   const list = h("div", { className: "chips" });
-  const language = voice();
+  const language = lang;
   answer = h("div", { className: "answer", "aria-live": "polite" });
   const fill = promises => list.replaceChildren(...promises.map(p =>
-    h("button", { type: "button", onclick: e => { own = ""; ask(e.currentTarget, { promise: p.id }); } }, lang === "en" ? p.english : p.quote)));
+    h("button", { type: "button", onclick(e) {
+      list.querySelector("[aria-pressed=true]")?.removeAttribute("aria-pressed");
+      own = ""; e.currentTarget.setAttribute("aria-pressed", "true"); ask(e.currentTarget, { promise: p.id });
+    } }, p.quote)));
   if (chips[language]) fill(chips[language]);
-  else call(`api/sample/promises/${language}`).then(found => { chips[language] = found; fill(found); }).catch(() => {});
+  else call(`api/sample/promises/${language}`).then(found => { chips[language] = found; fill(found); fillScene(); }).catch(() => {});
   const text = h("input", { type: "text", value: own, maxLength: 300, "aria-label": t().tryOwn, placeholder: t().tryOwn, oninput: e => { own = e.target.value; } });
   const mic = recordButton(file => ask(mic, { audio: file }), 28);
   const form = h("form", { className: "own", noValidate: true, onsubmit(e) {
@@ -150,7 +164,7 @@ function tryBox() {
     if (own.trim()) ask(e.submitter || form.querySelector("[type=submit]"), { typed: own }); else text.focus();
   } }, text, h("button", { type: "submit" }, t().tryGo), mic);
   if (tried) setTimeout(() => { if (answer.isConnected) { showAnswer(); translate(); } });
-  return h("section", { className: "try" }, h("h2", {}, t().tryTitle), h("p", {}, t().tryHint), list, live && form, live && h("p", { className: "soft goes" }, t().goesTo), answer);
+  return h("section", { className: "try" }, h("h2", {}, t().tryTitle), h("p", {}, t().tryHint), list, live && form, live && h("p", { className: "goes" }, t().goesTo), answer);
 }
 /** A button that records until it is pressed again, or for at most so many seconds. */
 function recordButton(done, longest) {
@@ -175,44 +189,120 @@ function recordButton(done, longest) {
   return button;
 }
 
-const draft = { typed: "", policy: [], received: "", spoken: null };
+/** On the first screen: a promise, corrected with the red pen. */
+const scene = () => h("div", { className: "scene", "aria-hidden": "true" }, h("span", { id: "scene" }, "…"), h("div", { className: "stamp" }, t().bigYears(10)));
+function fillScene() {
+  const place = $("#scene"), first = chips[lang]?.[0]?.quote;
+  if (place && first) place.textContent = `“${first.split(/(?<=[.।])\s/)[0]}”`;
+}
 function start() {
-  const file = h("label", { hidden: mode !== "file" }, h("span", {}, t().recording),
-    h("input", { type: "file", accept: "audio/*,.m4a,.amr,.opus,.mp4", onchange: e => setSound(e.target.files[0] || null) }),
-    h("small", { className: "soft" }, t().audioLimit), mode === "file" && sound && h("span", { className: "soft" }, sound.name));
-  const speak = h("div", { hidden: mode !== "speak" }, h("p", {}, t().speakHint), h("p", { className: "soft" }, t().goesTo), recorder());
-  const spoken = h("label", { hidden: mode === "type" }, h("span", {}, t().spoken),
+  setTimeout(fillScene);
+  return [h("section", { className: "hero" },
+    h("h1", {}, t().title), scene(), h("p", {}, t().intro),
+      h("div", { className: "actions" },
+        h("button", { type: "button", className: live ? "main" : "", onclick() { step = 1; show(steps); } }, t().own),
+        h("button", { type: "button", className: live ? "" : "main", onclick: trySample }, t().sample)),
+      h("p", { className: "hint" }, t().sampleHint)), tryBox()];
+}
+
+// Checking your own policy, in three steps.
+const empty = () => ({ typed: "", sheets: [], received: "", spoken: null, agreed: false });
+const draft = empty();
+let step = 1;
+const go = to => { stopRecorder(); step = to; show(steps); };
+const hasSaid = () => mode === "type" ? draft.typed.trim() : sound;
+function saidStep() {
+  const modes = h("div", { className: "modes" }, ["file", "speak", "type"].map(m =>
+    h("button", { type: "button", "aria-pressed": String(m === mode), onclick() { if (m !== mode) { stopRecorder(); setSound(null); mode = m; show(steps, false); } } }, t()[m])));
+  const spoken = h("label", {}, h("span", {}, t().spoken),
     h("select", { onchange: e => { draft.spoken = e.target.value; } },
       Object.entries({ ...NAMES, en: "English" }).map(([code, name]) => h("option", { value: code, lang: code, selected: code === (draft.spoken || lang) }, name))));
-  const type = h("label", { hidden: mode !== "type" }, h("span", {}, t().typed),
-    h("textarea", { rows: 5, value: draft.typed, maxLength: 20000, oninput: e => { draft.typed = e.target.value; } }));
-  const modes = h("div", { className: "modes" }, ["file", "speak", "type"].map(m =>
-    h("button", { type: "button", "aria-pressed": String(m === mode), onclick() { if (m !== mode) { stopRecorder(); setSound(null); mode = m; show(start, false); } } }, t()[m])));
-  const form = h("form", { onsubmit: submit, noValidate: true },
-    h("div", { className: "pair" },
-      h("fieldset", { className: "said" }, h("legend", {}, t().said), modes, spoken, file, speak, type),
-      h("fieldset", { className: "paper" }, h("legend", { className: "signed" }, t().signed),
-        h("label", {}, h("span", {}, t().pdf), h("input", { type: "file", accept: "application/pdf,.pdf,image/*", multiple: true, onchange: e => { draft.policy = [...e.target.files]; } }),
-          h("small", { className: "soft" }, draft.policy.length > 1 ? t().chosen(draft.policy.length) : draft.policy[0]?.name || t().photos, " ", t().pdfLimit)),
-        h("label", {}, h("span", {}, t().received), h("input", { type: "date", value: draft.received, onchange: e => { draft.received = e.target.value; } }),
-          h("small", { className: "soft" }, t().receivedHint)))),
+  return [modes,
+    mode !== "type" && spoken,
+    mode === "file" && h("label", {}, h("span", {}, t().recording),
+      h("input", { type: "file", accept: "audio/*,.m4a,.amr,.opus,.mp4", onchange: e => { setSound(e.target.files[0] || null); show(steps, false); } }), h("small", {}, t().audioLimit)),
+    mode === "speak" && h("div", {}, h("p", { style: "margin-top:1.5rem" }, t().speakHint), h("p", { className: "goes soft" }, t().goesTo), recorder()),
+    mode !== "type" && sound && h("div", { className: "whole" }, h("span", {}, mode === "file" ? sound.name : t().recorded), h("audio", { controls: true, preload: "metadata", src: soundUrl })),
+    mode === "type" && h("label", {}, h("span", {}, t().typed), h("textarea", { rows: 5, value: draft.typed, maxLength: 20000, oninput: e => { draft.typed = e.target.value; } }))];
+}
+async function addPages(input) {
+  const files = [...input.files];
+  view.querySelector(".error")?.remove();
+  input.disabled = true;
+  try {
+    for (const file of files) {
+      const more = await sheetsFrom(file).catch(() => { throw new Error(file.type.startsWith("image/") ? t().badPhoto : local("We could not open this PDF. If it has a password, remove it first.")); });
+      if (draft.sheets.length + more.length > 100) throw new Error(local("The policy must have between 1 and 100 pages."));
+      draft.sheets.push(...more);
+    }
+    show(steps, false);
+  } catch (error) { show(steps, false); fail(error.message); }
+}
+function hideDetails(sheet) {
+  const canvas = h("canvas", { "aria-label": t().cover });
+  const box = h("dialog", { className: "cover", onclose() { box.remove(); show(steps, false); } }, h("div", { className: "where" }, h("strong", {}, t().cover)),
+    h("p", {}, t().coverHint), h("div", { className: "actions" }), canvas);
+  const undo = h("button", { type: "button", disabled: true }, t().undo);
+  box.querySelector(".actions").append(h("button", { type: "button", className: "main", onclick: () => box.close() }, t().done), undo);
+  document.body.append(box); box.showModal();
+  const changed = () => { undo.disabled = !sheet.covers.length; sheet.url = null; };
+  coverTool(canvas, sheet, changed).then(back => { undo.onclick = back; undo.disabled = !sheet.covers.length; }).catch(() => box.close());
+}
+async function drawThumbs(list) {
+  // One at a time, and only while this list is on the screen: a policy can have a hundred pages.
+  for (const [i, sheet] of [...draft.sheets].entries()) {
+    if (!list.isConnected) return;
+    const place = list.children[i].querySelector("img");
+    try { place.src = sheet.url || await thumb(sheet); } catch { /* the page number is still there */ }
+  }
+}
+function signedStep() {
+  const all = draft.sheets, move = (i, by) => { all.splice(i + by, 0, ...all.splice(i, 1)); show(steps, false); };
+  const list = h("ol", { className: "pages" }, all.map((sheet, i) => h("li", {},
+    h("button", { type: "button", className: "thumb", "aria-label": `${t().page(i + 1)}: ${t().cover}`, onclick: () => hideDetails(sheet) }, h("img", { alt: "" })),
+    h("div", { className: "tools" },
+      h("button", { type: "button", disabled: !i, "aria-label": `${t().earlier}: ${i + 1}`, title: t().earlier, onclick: () => move(i, -1) }, "←"),
+      h("strong", {}, i + 1),
+      h("button", { type: "button", disabled: i === all.length - 1, "aria-label": `${t().later}: ${i + 1}`, title: t().later, onclick: () => move(i, 1) }, "→")),
+    h("button", { type: "button", className: "hide", onclick: () => hideDetails(sheet) }, t().cover),
+    h("button", { type: "button", className: "hide link", "aria-label": `${t().remove}: ${i + 1}`, onclick() { all.splice(i, 1); show(steps, false); } }, t().remove))));
+  setTimeout(() => drawThumbs(list));
+  return [h("label", { style: "margin-top:0" }, h("span", {}, all.length ? t().addPages : t().pdf),
+      h("input", { type: "file", accept: "application/pdf,.pdf,image/*", multiple: true, onchange: e => addPages(e.target) }), h("small", {}, t().photos, " ", t().pdfLimit)),
+    all.length > 0 && h("h2", { style: "margin-top:1.75rem" }, t().pageCount(all.length)), all.length > 0 && h("p", { className: "soft" }, t().coverWhy), all.length > 0 && list,
+    h("label", {}, h("span", {}, t().received), h("input", { type: "date", value: draft.received, onchange: e => { draft.received = e.target.value; } }), h("small", {}, t().receivedHint))];
+}
+function readyStep() {
+  const row = (name, value, to) => h("li", {}, h("div", {}, h("b", {}, name), value), h("button", { type: "button", className: "link", onclick: () => go(to) }, t().change));
+  return [h("ul", { className: "recap" },
+      row(t().said, mode === "type" ? draft.typed.trim().slice(0, 120) : mode === "speak" ? t().recorded : sound?.name, 1),
+      row(t().signed, t().pageCount(draft.sheets.length), 2),
+      draft.received && row(t().receivedShort, day(draft.received), 2)),
     h("section", { className: "privacy" }, h("h3", {}, t().privacy), h("ul", {}, t().privacyItems.map(item => h("li", {}, item))),
       link("https://www.sarvam.ai/privacy-policy", t().privacyLink)),
-    !live && h("p", { className: "soft", style: "margin-top:1.5rem" }, t().noKey),
-    h("div", { className: "actions" }, h("button", { type: "submit", className: live ? "main" : "", disabled: !live }, t().check)));
-  const heading = h("h2", { tabIndex: -1 }, t().own);
-  return [h("h1", {}, t().title), h("p", {}, t().intro),
-    h("div", { className: "actions" },
-      live && h("button", { type: "button", className: "main", onclick() { heading.scrollIntoView({ behavior: motion() }); heading.focus({ preventScroll: true }); } }, t().own),
-      h("button", { type: "button", className: live ? "" : "main", onclick: trySample }, t().sample)),
-    h("p", { className: "soft" }, t().sampleHint),
-    tryBox(), heading, form];
+    h("label", { className: "consent" }, h("input", { type: "checkbox", checked: draft.agreed, onchange: e => { draft.agreed = e.target.checked; } }), h("div", {}, t().consent)),
+    !live && h("p", { className: "notice" }, t().noKey)];
+}
+function steps() {
+  const names = [t().said, t().signed, t().ready], next = () => {
+    if (step === 1 && !hasSaid()) return fail(t().needSaid);
+    if (step === 2 && !draft.sheets.length) return fail(t().needPdf);
+    go(step + 1);
+  };
+  return [h("section", { className: "ask" }, h("h1", {}, names[step - 1]),
+      h("ol", { className: "steps" }, names.map((name, i) => h("li", { className: i < step - 1 ? "past" : "", ...i === step - 1 && { "aria-current": "step" } }, `${i + 1}. `, h("span", {}, name))))),
+    h("form", { className: "step", noValidate: true, onsubmit(e) { e.preventDefault(); if (step < 3) next(); else submit(e); } },
+      [saidStep, signedStep, readyStep][step - 1](),
+      h("div", { className: "actions" },
+        h("button", { type: "submit", className: "main", disabled: step === 3 && !live }, step < 3 ? t().next : t().check),
+        h("button", { type: "button", onclick: () => step > 1 ? go(step - 1) : (stopRecorder(), show(start)) }, t().prev)))];
 }
 
 const link = (href, text) => h("a", { href, target: "_blank", rel: "noopener" }, text);
 const help = () => h("details", {}, h("summary", {}, t().help),
   h("p", {}, t().helpPolicy, " ", link("https://bimabharosa.irdai.gov.in/", "Bima Bharosa")),
-  h("p", {}, t().helpApp, " ", link("https://github.com/MohanManideep/Said-vs-signed/issues", t().helpLink)));
+  support ? h("p", {}, t().helpMail, " ", link(support.includes("@") ? `mailto:${support}` : support, support.replace(/^https:\/\//, "")))
+    : h("p", {}, t().helpApp, " ", link("https://github.com/MohanManideep/Said-vs-signed/issues", t().helpLink)));
 
 let media = null;
 function stopRecorder() { if (media?.state === "recording") { media.onstop = null; media.stop(); media.stream.getTracks().forEach(x => x.stop()); } media = null; }
@@ -229,31 +319,27 @@ function recorder() {
         media.onstop = () => {
           stream.getTracks().forEach(x => x.stop());
           const kind = media.mimeType.includes("mp4") ? "mp4" : media.mimeType.includes("ogg") ? "ogg" : "webm";
-          setSound(new File(parts, `retelling.${kind}`, { type: media.mimeType })); media = null; show(start, false);
+          setSound(new File(parts, `retelling.${kind}`, { type: media.mimeType })); media = null; show(steps, false);
         };
-        setSound(null); media.start(); show(start, false);
+        setSound(null); media.start(); show(steps, false);
       } catch { fail(t().mic); }
-    } }, on ? t().stop : t().record),
-    sound && !on && h("span", {}, t().recorded));
+    }, className: on ? "on" : "main" }, on ? t().stop : t().record));
 }
 
 let read = null, received = null, sample = false, policyFile = null;
 async function submit(event) {
   event.preventDefault();
-  if (mode === "type" ? !draft.typed.trim() : !sound) return fail(t().needSaid);
-  if (!draft.policy.length) return fail(t().needPdf);
+  if (!hasSaid()) return fail(t().needSaid);
+  if (!draft.sheets.length) return fail(t().needPdf);
+  if (!draft.agreed) return fail(t().needConsent);
   view.querySelector(".error")?.remove();
   const body = new FormData();
-  let chosen = draft.policy;
+  let chosen;
   body.set("source", mode === "file" ? "recording" : "retelling");
   body.set("spoken", draft.spoken || lang);
   if (mode === "type") body.set("typed", draft.typed); else body.set("audio", sound);
   await busy(event.submitter || view.querySelector("[type=submit]"), t().reading, async mine => {
-    try {
-      const ready = [];
-      for (const file of chosen) ready.push(await shrinkPhoto(file)); // one at a time, to spare the phone's memory
-      chosen = ready;
-    } catch { throw new Error(t().badPhoto); }
+    try { chosen = await filesToSend(draft.sheets); } catch { throw new Error(t().badPhoto); }
     chosen.forEach(file => body.append("policy", file, file.name));
     const { job } = await call("api/read", { method: "POST", body });
     const result = await finish(job, mine);
@@ -262,7 +348,7 @@ async function submit(event) {
 }
 async function trySample(event) {
   await busy(event.target, "", async mine => {
-    const [data, heard] = await Promise.all([call(`api/sample?language=${voice()}`), fetch(`api/sample/call/${voice()}`).then(r => r.ok ? r.blob() : null).catch(() => null)]);
+    const [data, heard] = await Promise.all([call(`api/sample?language=${lang}`), fetch(`api/sample/call/${lang}`).then(r => r.ok ? r.blob() : null).catch(() => null)]);
     if (mine !== run) return;
     stopRecorder(); ownSound = sound;
     setSound(heard); read = data; received = data.received; sample = true;
@@ -275,20 +361,20 @@ function who(line) {
   return line.speaker === "" || read.source === "retelling" ? "" : `${t().speaker} ${Number(line.speaker) + 1 || line.speaker}`;
 }
 function review() {
-  return [h("h1", {}, t().review), h("p", {}, t().reviewIntro),
-    h("ol", { className: "lines" }, read.lines.map(line => h("li", {},
+  return [h("section", { className: "ask" }, h("h1", {}, t().review), h("p", { style: "margin-top:.6rem" }, t().reviewIntro)), h("section", { className: "band" },
+    h("ol", { className: "lines" }, read.lines.map(line => h("li", { className: line.speaker === read.lines[0].speaker ? "agent" : "" },
       h("div", { className: "soft" }, who(line), " ", playButton(line) || (line.start !== null && line.start !== undefined ? clock(line.start) : "")),
       h("textarea", { rows: 1, value: line.text, maxLength: 5000, "aria-label": `${who(line)} ${line.start ?? ""}`, oninput: e => { line.text = e.target.value; } })))),
-    h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: compare }, t().compare), again())];
+    h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: compare }, t().compare), again()))];
 }
 // "Start again" clears everything. After the sample, the visitor can also go back to what they had filled in.
 let ownSound = null;
 const again = () => {
   const leave = () => { run++; say(""); read = received = policyFile = null; show(start); };
-  const filled = sample && (ownSound || draft.typed.trim() || draft.policy.length || draft.received);
-  return [filled && h("button", { type: "button", onclick() { setSound(ownSound); leave(); } }, t().toDraft),
+  const filled = sample && (ownSound || draft.typed.trim() || draft.sheets.length || draft.received);
+  return [filled && h("button", { type: "button", onclick() { setSound(ownSound); leave(); show(steps); } }, t().toDraft),
     h("button", { type: "button", onclick() {
-      Object.assign(draft, { typed: "", policy: [], received: "", spoken: null });
+      Object.assign(draft, empty()); step = 1;
       mode = "file"; ownSound = null; setSound(null); leave();
     } }, t().back)];
 };
@@ -302,16 +388,17 @@ async function check(mine) {
   const body = { ...read, lines: read.lines.filter(x => x.text.trim()), received, sample };
   const { job } = await call("api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const done = await finish(job, mine);
-  if (done) { result = done; resultJob = job; letterText = done.letter; show(results); }
+  if (done) { result = done; resultJob = job; letterText = done.letter; shown = 0; show(results); }
 }
 
 const explain = text => h("details", { className: "how" }, h("summary", {}, t().how), h("p", {}, text));
 function deadline() {
   const d = result.deadline;
-  if (!d) return h("div", { className: "deadline late" }, h("b", {}, t().noWindow), t().noWindowHint);
-  if (d.days_left === undefined) return h("div", { className: "deadline" }, h("b", {}, d.window_days), t().window(d.window_days));
-  if (d.days_left < 0) return h("div", { className: "deadline late" }, h("b", {}, t().late), t().lateHint);
-  return h("div", { className: "deadline" }, h("b", {}, d.days_left), h("strong", {}, t().left(d.days_left)), h("div", { className: "soft" }, t().until(day(d.last_day))),
+  const words = (title, text) => h("div", { className: "calendar words" }, h("b", {}, title), h("div", { className: "text" }, text));
+  if (!d) return words(t().noWindow, t().noWindowHint);
+  if (d.days_left < 0) return words(t().late, t().lateHint);
+  if (d.days_left === undefined) return h("div", { className: "calendar" }, h("b", {}, d.window_days), h("div", { className: "text" }, t().window(d.window_days)));
+  return h("div", { className: "calendar" }, h("b", {}, d.days_left), h("div", { className: "text" }, h("strong", {}, t().left(d.days_left)), h("br"), t().until(day(d.last_day))),
     explain(t().deadlineHow(day(received), d.window_days, d.page)));
 }
 async function showPage(clause) {
@@ -365,19 +452,26 @@ function inShort(f) {
   if (["return", "guaranteed"].includes(f.check) && r?.guaranteed) return [t().bigSure(rupees(r.guaranteed.amount))];
   return null;
 }
+/** The clause, with the figures that settle it marked. */
+function marked(f) {
+  const sure = result.returns?.guaranteed, figures = f.verdict !== "differs" ? [] : f.policy_years ? [`${f.policy_years} years`, "yearly", "monthly"]
+    : ["return", "guaranteed"].includes(f.check) && sure ? [rupees(sure.amount).slice(1), "not guaranteed"] : [];
+  const parts = figures.length ? f.clause.quote.split(new RegExp(`(${figures.join("|")})`)) : [f.clause.quote];
+  return parts.map((part, i) => i % 2 ? h("mark", {}, part) : part);
+}
 function finding(f) {
-  const p = f.promise, short = inShort(f);
-  const big = short && h("p", { className: "big" }, short[0], short[1] && h("small", {}, short[1]));
+  const p = f.promise, short = inShort(f), quick = result === tried;
+  const url = quick && result.prepared ? `api/sample/call/${result.spoken}` : soundUrl;
   return h("article", { className: `finding ${f.verdict}` }, h("h3", {}, f.headline[lang]),
     h("div", { className: "pair" },
-      h("div", { className: "said" },
-        h("div", { className: "where" }, result.source === "recording" || result === tried ? t().said : t().recalled, playButton(p, result === tried && result.prepared ? `api/sample/call/${result.spoken}` : soundUrl) || (p.start !== null && h("span", {}, clock(p.start)))),
-        h("blockquote", { className: p.quote.length < 90 ? "loud" : "" }, p.quote), lang === "en" ? result.spoken !== "en" && p.english !== p.quote && h("p", { className: "english" }, p.english) : translated(p.quote)),
-      f.clause
-        ? h("div", { className: "paper" }, h("div", { className: "where" }, t().signed, h("span", {}, t().page(f.clause.page))), big, h("blockquote", { className: "clause", lang: "en" }, f.clause.quote),
-            translated(f.clause.quote),
-            h("button", { type: "button", className: "see", onclick: () => showPage(f.clause) }, t().seePage))
-        : h("div", { className: "empty" }, h("div", { className: "where" }, t().signed), big || (f.verdict === "missing" ? t().notFound : t().noClause))),
+      h("div", { className: "bubble" },
+        h("div", { className: "where" }, result.source === "recording" || quick ? t().said : t().recalled, playButton(p, url) || (p.start !== null && h("span", {}, clock(p.start)))),
+        h("blockquote", { className: p.quote.length < 110 ? "" : "long" }, p.quote), lang === "en" ? result.spoken !== "en" && p.english !== p.quote && h("p", { className: "english" }, p.english) : translated(p.quote)),
+      h("div", { className: "sheet-paper" }, h("div", { className: "where" }, t().signed, f.clause && h("span", {}, t().page(f.clause.page))),
+        short && h("div", { className: "stamp" }, h("span", {}, short[0], short[1] && h("small", {}, short[1]))),
+        f.clause ? [h("blockquote", { className: "clause", lang: "en" }, marked(f)), translated(f.clause.quote),
+          h("button", { type: "button", className: "see", onclick: () => showPage(f.clause) }, t().seePage)]
+          : h("p", {}, f.verdict === "missing" ? t().notFound : t().noClause))),
     h("p", { className: "why" }, t().why[f.verdict] || t().why[f.by]));
 }
 async function share() {
@@ -394,7 +488,7 @@ function save(blob, name) {
 async function sendEvidence(event) {
   await busy(event.currentTarget, "", async () => {
     const body = new FormData();
-    body.set("letter", letterText);
+    body.set("letter", letterText); body.set("language", lang);
     if (!sample) policyFile.forEach(file => body.append("policy", file, file.name));
     const response = await fetch(`api/jobs/${resultJob}/evidence`, { method: "POST", body }).catch(() => { throw new Error(t().offline); });
     if (!response.ok) throw new Error(local((await response.json().catch(() => ({}))).detail) || t().offline);
@@ -408,59 +502,87 @@ async function sendEvidence(event) {
 function returnsBlock() {
   const r = result.returns;
   if (!r) return null;
-  const best = r.guaranteed || r.projected;
-  return h("section", {}, h("h2", {}, t().money),
-    h("p", {}, (r.guaranteed ? t().moneyLine : t().moneyLineP)(rupees(r.total_paid), rupees(best.amount), r.term_years)),
-    h("div", { className: "rates" }, ["guaranteed", "projected"].filter(k => r[k]).map(k => h("div", {}, h("b", {}, `${r[k].yearly_return}%`), t()[k]))),
-    h("p", { className: "soft", style: "margin-top:1rem" }, t().moneyHint),
+  const best = r.guaranteed || r.projected, most = Math.max(r.total_paid, r.guaranteed?.amount || 0, r.projected?.amount || 0);
+  const bar = (name, amount, kind, rate) => h("div", { className: kind }, h("span", {}, name, h("b", {}, rupees(amount))), h("i", { style: `width:${amount / most * 100}%` }), rate && h("small", {}, `${rate}% ${t().aYear}`));
+  return h("section", { className: "band" }, h("h2", {}, t().money),
+    h("p", { style: "margin-top:.6rem" }, (r.guaranteed ? t().moneyLine : t().moneyLineP)(rupees(r.total_paid), rupees(best.amount), r.term_years)),
+    h("div", { className: "bars" }, bar(t().barPaid, r.total_paid, "paid"), r.guaranteed && bar(t().barSure, r.guaranteed.amount, "sure", r.guaranteed.yearly_return),
+      r.projected && bar(t().barHope, r.projected.amount, "hope", r.projected.yearly_return)),
+    h("p", { className: "soft" }, t().moneyHint),
     explain(t().returnsHow(rupees(best.amount), r.term_years, best.page)));
+}
+/** One promise at a time, with a button for each. All of them are on the page, so translations reach the hidden ones too. */
+let shown = 0;
+function deck() {
+  const all = result.findings;
+  shown = Math.min(shown, all.length - 1);
+  const cards = all.map(finding), picks = all.map((f, i) => h("li", {}, h("button", { type: "button", className: f.verdict, title: f.headline[lang], "aria-label": `${i + 1}. ${f.headline[lang]}`, onclick: () => turn(i) })));
+  const count = h("strong", { "aria-live": "polite" });
+  const prev = h("button", { type: "button", onclick: () => turn(shown - 1, true) }, "←"), next = h("button", { type: "button", className: "main", onclick: () => turn(shown + 1, true) }, t().nextPromise);
+  prev.setAttribute("aria-label", t().prev);
+  function turn(to, up) {
+    player.pause(); shown = to;
+    cards.forEach((card, i) => { card.hidden = i !== to; });
+    picks.forEach((pick, i) => pick.firstChild.setAttribute("aria-current", String(i === to)));
+    count.textContent = t().promiseOf(to + 1, all.length);
+    prev.disabled = !to; next.disabled = to === all.length - 1;
+    if (up) section.scrollIntoView({ behavior: motion() });
+  }
+  const section = h("section", { className: "band deck" }, h("h2", {}, t().findings), h("ol", { className: "picks" }, picks), cards,
+    all.length > 1 && h("div", { className: "turn" }, prev, count, next));
+  turn(shown);
+  return section;
+}
+function letterBox() {
+  const area = h("textarea", { className: "letter", lang: "en", value: letterText, "aria-label": t().letter, oninput: e => { letterText = e.target.value; } });
+  const mine = lang !== "en" && result.letters?.[lang];
+  return h("details", {}, h("summary", {}, t().letter), h("p", {}, t().letterHint),
+    mine && h("details", { className: "how", ontoggle(e) {
+      // By now the clauses may have been translated.
+      const texts = known[`${resultJob}/translations/${lang}`]?.texts || {};
+      e.target.querySelector("p").textContent = Object.entries(texts).reduce((text, [from, to]) => text.replaceAll(from, to), mine);
+    } }, h("summary", {}, t().letterMine), h("p", { style: "white-space:pre-wrap" }, mine)),
+    area, h("div", { className: "actions" },
+      h("button", { type: "button", async onclick(e) {
+        const button = e.currentTarget;
+        try { await navigator.clipboard.writeText(letterText); button.textContent = t().copied; } catch { area.select(); }
+      } }, t().copy),
+      h("button", { type: "button", onclick: () => save(new Blob([letterText], { type: "text/plain" }), "cancellation-letter.txt") }, t().download)));
 }
 function results() {
   setTimeout(translate); // once the result is on the page
   setTimeout(getReady, 1500); // so that a policy page opens at once
-  const bad = result.findings.filter(f => f.verdict === "differs" || f.verdict === "missing").length;
-  const open = result.findings.filter(f => f.verdict === "differs" || f.verdict === "missing");
-  const group = (verdict, title) => {
-    const found = result.findings.filter(f => f.verdict === verdict);
-    return found.length > 0 && h("details", { open: !bad || verdict === "not_sure" }, h("summary", {}, `${title} (${found.length})`), found.map(finding));
-  };
-  const unsure = result.findings.filter(f => f.verdict === "not_sure").length;
+  const count = verdict => result.findings.filter(f => f.verdict === verdict).length;
+  const bad = count("differs") + count("missing"), unsure = count("not_sure");
   const partly = result.pages_read < result.pages_total; // never an all-clear when some pages are unread
   const title = bad ? t().problems(bad) : partly && result.findings.length ? t().incomplete : unsure ? t().unsureTitle(unsure) : result.findings.length ? t().noProblems : t().noPromises;
-  const area = h("textarea", { className: "letter", lang: "en", value: letterText, "aria-label": t().letter, oninput: e => { letterText = e.target.value; } });
   return [
-    partly && h("p", { className: "notice unread", role: "status" }, title !== t().incomplete && h("strong", {}, `${t().incomplete}: `), t().pages(result.pages_read, result.pages_total)),
-    h("section", { className: "top" }, h("h1", {}, title), deadline()),
-    result.prepared && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().prepared),
-    (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
-      const button = e.currentTarget;
-      busy(button, "", async () => {
-        const response = await fetch(`api/jobs/${resultJob}/voice/${lang}`);
-        if (!response.ok) throw new Error(t().offline);
-        player.pause();
-        const spoken = h("audio", { controls: true, "aria-label": t().listen, src: URL.createObjectURL(await response.blob()) });
-        button.replaceWith(spoken); // the browser's own player can pause, go back and change the speed
-        spoken.focus(); await spoken.play().catch(() => {});
-      });
-    } }, t().listen),
-      h("button", { type: "button", onclick: share }, t().share)),
-    sample && soundUrl && h("section", { className: "whole" }, h("span", {}, t().wholeCall), h("audio", { controls: true, preload: "metadata", src: soundUrl })),
-    result.deadline?.window_days < 30 && h("p", { className: "notice", style: "margin-top:1.5rem" }, t().newRule(result.deadline.window_days)),
-    open.length > 0 && h("section", {}, h("h2", {}, t().findings), open.map(finding)),
-    group("not_sure", t().unsure), group("agrees", t().matches),
-    returnsBlock(),
-    h("details", {}, h("summary", {}, t().proposal), h("p", {}, t().proposalHint),
-      h("ul", { className: "ticks" }, t().proposalItems.map(item => h("li", {}, h("label", {}, h("input", { type: "checkbox" }), item))))),
-    bad > 0 && h("details", {}, h("summary", {}, t().letter), h("p", {}, t().letterHint), area,
-      h("div", { className: "actions" },
-        h("button", { type: "button", async onclick(e) {
+    h("section", { className: "top" },
+      partly && h("p", { className: "notice unread", role: "status" }, title !== t().incomplete && h("strong", {}, `${t().incomplete}: `), t().pages(result.pages_read, result.pages_total)),
+      h("h1", {}, title), deadline(),
+        (live || result.prepared) && h("div", { className: "actions" }, h("button", { type: "button", onclick(e) {
           const button = e.currentTarget;
-          try { await navigator.clipboard.writeText(letterText); button.textContent = t().copied; } catch { area.select(); }
-        } }, t().copy),
-        h("button", { type: "button", onclick: () => save(new Blob([letterText], { type: "text/plain" }), "cancellation-letter.txt") }, t().download))),
-    bad > 0 && h("section", { className: "send" }, h("h2", {}, t().evidence), h("p", {}, t().evidenceHint),
-      h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: sendEvidence }, "PDF ↓"))),
-    h("div", { className: "actions" }, again()),
+          busy(button, "", async () => {
+            const response = await fetch(`api/jobs/${resultJob}/voice/${lang}`);
+            if (!response.ok) throw new Error(t().offline);
+            player.pause();
+            const spoken = h("audio", { controls: true, "aria-label": t().listen, src: URL.createObjectURL(await response.blob()) });
+            button.replaceWith(spoken); // the browser's own player can pause, go back and change the speed
+            spoken.focus(); await spoken.play().catch(() => {});
+          });
+        } }, t().listen), h("button", { type: "button", onclick: share }, t().share)),
+        sample && soundUrl && h("div", { className: "whole" }, h("span", {}, t().wholeCall), h("audio", { controls: true, preload: "metadata", src: soundUrl })),
+      result.prepared && h("p", { className: "notice" }, t().prepared),
+      result.deadline?.window_days < 30 && h("p", { className: "notice" }, t().newRule(result.deadline.window_days))),
+    result.findings.length > 0 && deck(),
+    returnsBlock(),
+    h("section", { className: "band todo" }, h("h2", {}, t().todo),
+      bad > 0 && h("div", { className: "send" }, h("h3", {}, t().evidence), h("p", { style: "margin-top:.4rem" }, t().evidenceHint),
+        h("div", { className: "actions" }, h("button", { type: "button", className: "main", onclick: sendEvidence }, "PDF ↓"))),
+      bad > 0 && letterBox(),
+      h("details", {}, h("summary", {}, t().proposal), h("p", {}, t().proposalHint),
+        h("ul", { className: "ticks" }, t().proposalItems.map(item => h("li", {}, h("label", {}, h("input", { type: "checkbox" }), item))))),
+      h("div", { className: "actions" }, again())),
   ];
 }
 
@@ -472,5 +594,5 @@ function speak(language) {
 $("#lang").append(...Object.entries({ ...NAMES, en: "English" }).map(([code, name]) => h("option", { value: code, lang: code }, name)));
 $("#lang").addEventListener("change", e => speak(e.target.value));
 $("#english").addEventListener("click", () => speak("en"));
-live = (await call("api/status").catch(() => ({ live: false }))).live;
+({ live, support = "" } = await call("api/status").catch(() => ({ live: false })));
 show(start, false);

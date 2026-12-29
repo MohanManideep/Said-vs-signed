@@ -72,6 +72,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | వ్యక్తి |
 | 5 promises do not match | 5 హామీలు సరిపోలడం లేదు |
 | We are not sure about 5 promises | 5 హామీల గురించి మాకు కచ్చితంగా తెలియదు |
+| Next | తర్వాత |
+| Back | వెనక్కి |
+| Check and send | చూసి పంపండి |
+| Change | మార్చండి |
+| Add more pages | మరిన్ని పేజీలు జోడించండి |
+| 5 pages | 5 పేజీలు |
+| Move earlier | ముందుకు జరపండి |
+| Move later | వెనక్కి జరపండి |
+| Remove | తీసేయండి |
+| Hide details | వివరాలు దాచండి |
+| You can black out your name, phone number and policy number before anything leaves this device. | మీ పేరు, ఫోన్ నంబర్, పాలసీ నంబర్ మీద నల్ల రంగు వేయవచ్చు. అది ఈ ఫోన్‌లోనే జరుగుతుంది, ఏదీ పంపకముందే. |
+| Drag over anything you want to hide. | దాచాలనుకున్న చోట వేలితో లాగండి. |
+| Undo | వెనక్కి తీసుకోండి |
+| Done | పూర్తయింది |
+| Policy received | పాలసీ అందిన తేదీ |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | నేను ఇక్కడ ఇచ్చేది Sarvam AI చదువుతుందని, కాపీలు ఉంచుకోవచ్చని నాకు తెలుసు. నేను ఒప్పుకుంటున్నాను. |
+| Tick the box to agree first. | ముందు ఒప్పుకుంటున్నట్టు టిక్ చేయండి. |
+| [1] of [2] | [2]లో [1] |
+| Next promise | తర్వాతి హామీ |
+| What to do now | ఇప్పుడు ఏం చేయాలి |
+| Read the letter in your language | ఈ ఉత్తరాన్ని తెలుగులో చదవండి |
+| Found a mistake in this app, or need help with it? Write to us: | ఈ యాప్‌లో తప్పు కనిపించిందా, సహాయం కావాలా? మాకు రాయండి: |
+| You pay | మీరు కట్టేది |
+| You are sure to get | కచ్చితంగా వచ్చేది |
+| If bonuses are paid | బోనస్‌లు వస్తే |
+| a year | సంవత్సరానికి |
 | This check is not complete | ఈ పరిశీలన పూర్తి కాలేదు |
 | Back to my own details | నా వివరాలకు తిరిగి వెళ్ళండి |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | మీరు చెప్పేది, టైప్ చేసేది Sarvam AI కి వెళ్తుంది. అది కొంతకాలం కాపీలు ఉంచుకోవచ్చు, తన మోడల్స్ మెరుగుపరచడానికి వాడవచ్చు. పేర్లు, ఫోన్ నంబర్, పాలసీ నంబర్ చెప్పకండి. |
@@ -158,6 +184,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ఈ యాప్‌లో పొరపాటు కనిపించిందా? GitHub లో చెప్పండి. అక్కడ రాసింది ఎవరైనా చదవగలరు, కాబట్టి వ్యక్తిగత వివరాలు రాయకండి: |
 | Write to us | మాకు రాయండి |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ఇది ఒక స్వతంత్ర హ్యాకథాన్ ప్రాజెక్ట్. ఏ ఇన్సూరెన్స్ కంపెనీతోనూ, IRDAI తోనూ దీనికి సంబంధం లేదు. |
+
+## Letter and PDF pages in your language
+
+| English | Telugu |
+| --- | --- |
+| What was said and what was signed | చెప్పింది ఒకటి, సంతకం చేసింది ఇంకొకటి |
+| These pages are for you. Send the English pages to the company. | ఈ పేజీలు మీ కోసం. కంపెనీకి ఇంగ్లీష్ పేజీలు పంపండి. |
+| The agent said | ఏజెంట్ చెప్పింది |
+| You signed | మీరు సంతకం చేసింది |
+| page {n} | పేజీ {n} |
+| You pay in all: {x} | మీరు మొత్తం కట్టేది: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} సంవత్సరాల తర్వాత గ్యారంటీగా వచ్చేది: {x}. సంవత్సరానికి సుమారు {r}%. |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | బోనస్‌లు వస్తే: {x}. సంవత్సరానికి సుమారు {r}%. ఇది గ్యారంటీ కాదు. |
+| To: The Grievance Officer [insurance company name and address] | ఫిర్యాదుల అధికారికి [బీమా కంపెనీ పేరు, చిరునామా] |
+| Subject: Request to cancel policy number [policy number] | విషయం: పాలసీ నంబర్ [పాలసీ నంబర్] రద్దు చేయమని అభ్యర్థన |
+| Dear Sir or Madam, | అయ్యా / అమ్మా, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | ఈ పాలసీ నాకు {date} న అందింది. రద్దు చేసుకునే గడువు లోపలే దీన్ని రద్దు చేసి, పాలసీ నిబంధనల ప్రకారం నా ప్రీమియం తిరిగి ఇవ్వమని కోరుతున్నాను. |
+| [date you received the policy] | [పాలసీ అందిన తేదీ] |
+| The policy does not match what I was told when I bought it: | కొనేటప్పుడు నాకు చెప్పిన దానికీ పాలసీకీ పొంతన లేదు: |
+| I was told | నాకు చెప్పింది |
+| The policy says | పాలసీలో ఉన్నది |
+| I could not find this in the policy. | ఇది పాలసీలో నాకు కనిపించలేదు. |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | ఈ అభ్యర్థన అందిందని, తిరిగి ఇచ్చే మొత్తం, ఏవైనా కోతలు, చెల్లించే తేదీ రాతపూర్వకంగా తెలియజేయండి. |
+| Yours faithfully, [your name] [phone number and address] | ఇట్లు,  [మీ పేరు] [ఫోన్ నంబర్, చిరునామా] |
 
 ## Error messages
 

@@ -72,6 +72,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | વ્યક્તિ |
 | 5 promises do not match | 5 વચનો મેળ ખાતાં નથી |
 | We are not sure about 5 promises | 5 વચનો વિશે અમને ખાતરી નથી |
+| Next | આગળ |
+| Back | પાછળ |
+| Check and send | જોઈને મોકલો |
+| Change | બદલો |
+| Add more pages | વધુ પાનાં ઉમેરો |
+| 5 pages | 5 પાનાં |
+| Move earlier | આગળ ખસેડો |
+| Move later | પાછળ ખસેડો |
+| Remove | કાઢી નાખો |
+| Hide details | વિગતો છુપાવો |
+| You can black out your name, phone number and policy number before anything leaves this device. | તમે તમારું નામ, ફોન નંબર અને પોલિસી નંબર કાળા કરી શકો છો. કંઈ પણ મોકલતા પહેલાં, આ ફોન પર જ થાય છે. |
+| Drag over anything you want to hide. | જે છુપાવવું હોય તેના પર આંગળી ખેંચો. |
+| Undo | પાછું લો |
+| Done | થઈ ગયું |
+| Policy received | પોલિસી મળ્યાની તારીખ |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | હું જે આપું છું તે Sarvam AI વાંચશે અને નકલો રાખી શકે છે, એ મને ખબર છે. હું સંમત છું. |
+| Tick the box to agree first. | પહેલાં સંમતિના ખાનામાં ટિક કરો. |
+| [1] of [2] | [2] માંથી [1] |
+| Next promise | આગળનું વચન |
+| What to do now | હવે શું કરવું |
+| Read the letter in your language | આ પત્ર ગુજરાતીમાં વાંચો |
+| Found a mistake in this app, or need help with it? Write to us: | આ ઍપમાં ભૂલ મળી, કે મદદ જોઈએ છે? અમને લખો: |
+| You pay | તમે ભરશો |
+| You are sure to get | ચોક્કસ મળશે |
+| If bonuses are paid | બોનસ મળે તો |
+| a year | વર્ષે |
 | This check is not complete | આ તપાસ અધૂરી છે |
 | Back to my own details | મારી વિગતો પર પાછા જાઓ |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | તમે જે બોલો કે ટાઇપ કરો, તે Sarvam AI પાસે જાય છે. તે થોડો સમય નકલો રાખી શકે છે અને પોતાનાં મોડલ સુધારવા વાપરી શકે છે. નામ, ફોન નંબર અને પોલિસી નંબર ન કહો. |
@@ -158,6 +184,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | આ ઍપમાં ભૂલ મળી? GitHub પર જણાવો. ત્યાં લખેલું કોઈ પણ વાંચી શકે છે, એટલે અંગત વિગતો ન લખો: |
 | Write to us | અમને લખો |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | આ એક સ્વતંત્ર હૅકાથોન પ્રોજેક્ટ છે. કોઈ વીમા કંપની કે IRDAI સાથે તેનો સંબંધ નથી. |
+
+## Letter and PDF pages in your language
+
+| English | Gujarati |
+| --- | --- |
+| What was said and what was signed | કહ્યું કંઈક, સહી થઈ બીજા પર |
+| These pages are for you. Send the English pages to the company. | આ પાનાં તમારા માટે છે. કંપનીને અંગ્રેજી પાનાં મોકલો. |
+| The agent said | એજન્ટે જે કહ્યું |
+| You signed | તમે જેના પર સહી કરી |
+| page {n} | પાનું {n} |
+| You pay in all: {x} | તમે કુલ ભરશો: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} વર્ષ પછી ગેરંટી સાથે મળશે: {x}. વર્ષે આશરે {r}%. |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | બોનસ મળે તો: {x}. વર્ષે આશરે {r}%. આની ગેરંટી નથી. |
+| To: The Grievance Officer [insurance company name and address] | પ્રતિ, ફરિયાદ અધિકારી [વીમા કંપનીનું નામ અને સરનામું] |
+| Subject: Request to cancel policy number [policy number] | વિષય: પોલિસી નંબર [પોલિસી નંબર] રદ કરવાની વિનંતી |
+| Dear Sir or Madam, | સાહેબ / મેડમ, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | આ પોલિસી મને {date} ના રોજ મળી. રદ કરવાની મુદતની અંદર તેને રદ કરીને, પોલિસીની શરતો મુજબ મારું પ્રીમિયમ પાછું આપવા વિનંતી. |
+| [date you received the policy] | [પોલિસી મળ્યાની તારીખ] |
+| The policy does not match what I was told when I bought it: | ખરીદતી વખતે મને જે કહ્યું હતું, તે પોલિસી સાથે મળતું નથી: |
+| I was told | મને કહ્યું હતું |
+| The policy says | પોલિસીમાં લખ્યું છે |
+| I could not find this in the policy. | આ મને પોલિસીમાં મળ્યું નથી. |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | આ વિનંતી મળી છે, કેટલી રકમ પાછી મળશે, કોઈ કપાત થશે કે નહીં અને ચુકવણીની તારીખ લેખિતમાં જણાવશો. |
+| Yours faithfully, [your name] [phone number and address] | આપનો / આપની,  [તમારું નામ] [ફોન નંબર અને સરનામું] |
 
 ## Error messages
 

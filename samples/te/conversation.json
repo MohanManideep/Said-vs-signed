@@ -5,7 +5,11 @@
   "start": 0.01,
   "end": 5.27,
   "text": "నమస్కారం అండి. sample life నుంచి మాట్లాడుతున్నాను. మీకోసం ఒక మంచి savings plan ఉంది.",
-  "english": "Hello. I am calling from Sample Life. There is a good savings plan for you."
+  "english": "Hello. I am calling from Sample Life. There is a good savings plan for you.",
+  "pauses": [
+   1.07,
+   3.01
+  ]
  },
  {
   "id": "L2",
@@ -13,7 +17,10 @@
   "start": 5.79,
   "end": 8.47,
   "text": "చెప్పండి, డబ్బు ఎన్నిసార్లు కట్టాలి?",
-  "english": "Tell me. How many times do I have to pay?"
+  "english": "Tell me. How many times do I have to pay?",
+  "pauses": [
+   6.64
+  ]
  },
  {
   "id": "L3",
@@ -21,7 +28,10 @@
   "start": 8.99,
   "end": 14.61,
   "text": "ఒక్కసారి ₹1,00,000 కడితే చాలు, మళ్ళీ కట్టక్కర్లేదు. ఇది అచ్చం bank FD లాంటిదే.",
-  "english": "Pay ₹1,00,000 once and that is enough. You need not pay again. It is just like a bank FD."
+  "english": "Pay ₹1,00,000 once and that is enough. You need not pay again. It is just like a bank FD.",
+  "pauses": [
+   12.5
+  ]
  },
  {
   "id": "L4",
@@ -29,7 +39,11 @@
   "start": 15.13,
   "end": 17.47,
   "text": "మరి ఎంత తిరిగి వస్తుంది?",
-  "english": "And how much comes back?"
+  "english": "And how much comes back?",
+  "pauses": [
+   15.81,
+   16.87
+  ]
  },
  {
   "id": "L5",
@@ -37,7 +51,8 @@
   "start": 17.99,
   "end": 20.43,
   "text": "మీ డబ్బు రెట్టింపు అవుతుంది, అది guaranteed.",
-  "english": "Your money doubles, and that is guaranteed."
+  "english": "Your money doubles, and that is guaranteed.",
+  "pauses": []
  },
  {
   "id": "L6",
@@ -45,7 +60,8 @@
   "start": 20.91,
   "end": 23.09,
   "text": "మధ్యలో డబ్బు అవసరమైతే ఎలా?",
-  "english": "What if I need money in between?"
+  "english": "What if I need money in between?",
+  "pauses": []
  },
  {
   "id": "L7",
@@ -53,7 +69,16 @@
   "start": 23.63,
   "end": 35.43,
   "text": "ఎప్పుడు కావాలన్నా మొత్తం డబ్బు వెనక్కి తీసుకోవచ్చు. ఒక్క రూపాయి కూడా cut అవ్వదు. ఇంకో విషయం, ఈ policy తీసుకుంటే నెల రోజుల్లో మీకు 5,00,000 వడ్డీ లేని loan ఇస్తాం.",
-  "english": "You can take back all the money whenever you want. Not even one rupee is cut. Another thing: if you take this policy, within a month we will give you an interest-free loan of ₹5,00,000."
+  "english": "You can take back all the money whenever you want. Not even one rupee is cut. Another thing: if you take this policy, within a month we will give you an interest-free loan of ₹5,00,000.",
+  "pauses": [
+   24.91,
+   25.25,
+   26.99,
+   27.4,
+   29.14,
+   30.23,
+   32.67
+  ]
  },
  {
   "id": "L8",
@@ -61,7 +86,8 @@
   "start": 35.91,
   "end": 37.67,
   "text": "life cover కూడా ఉంటుందా?",
-  "english": "Is there life cover too?"
+  "english": "Is there life cover too?",
+  "pauses": []
  },
  {
   "id": "L9",
@@ -69,6 +95,7 @@
   "start": 38.21,
   "end": 40.67,
   "text": "ఉంటుందండి, 10,00,000 life cover ఉంటుంది.",
-  "english": "Yes, there is a life cover of ₹10,00,000."
+  "english": "Yes, there is a life cover of ₹10,00,000.",
+  "pauses": []
  }
 ]

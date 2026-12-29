@@ -1,0 +1,109 @@
+[
+ {
+  "id": "L1",
+  "speaker": "agent",
+  "start": 0.01,
+  "end": 5.03,
+  "text": "Hello, I am calling from Sample Life. We have a very good savings policy for you.",
+  "pauses": [
+   0.68,
+   2.61
+  ]
+ },
+ {
+  "id": "L2",
+  "speaker": "buyer",
+  "start": 5.63,
+  "end": 8.47,
+  "text": "Tell me how many times do I have to pay.",
+  "pauses": []
+ },
+ {
+  "id": "L3",
+  "speaker": "agent",
+  "start": 9.07,
+  "end": 13.31,
+  "text": "Just pay 1 lakh rupees once. You do not have to pay again.",
+  "pauses": [
+   11.25
+  ]
+ },
+ {
+  "id": "L4",
+  "speaker": "buyer",
+  "start": 13.89,
+  "end": 16.01,
+  "text": "And how much will I get back?",
+  "pauses": [
+   15.41
+  ]
+ },
+ {
+  "id": "L5",
+  "speaker": "agent",
+  "start": 16.61,
+  "end": 19.63,
+  "text": "Your money will double, and that is guaranteed.",
+  "pauses": [
+   18.11
+  ]
+ },
+ {
+  "id": "L6",
+  "speaker": "buyer",
+  "start": 20.23,
+  "end": 22.65,
+  "text": "What if I need the money in between?",
+  "pauses": []
+ },
+ {
+  "id": "L7",
+  "speaker": "agent",
+  "start": 23.27,
+  "end": 28.23,
+  "text": "Take out the full amount whenever you want. Not even one rupee will be cut.",
+  "pauses": [
+   24.78,
+   25.93,
+   26.83
+  ]
+ },
+ {
+  "id": "L8",
+  "speaker": "buyer",
+  "start": 28.83,
+  "end": 30.43,
+  "text": "Is there any other benefit?",
+  "pauses": []
+ },
+ {
+  "id": "L9",
+  "speaker": "agent",
+  "start": 31.11,
+  "end": 36.99,
+  "text": "Yes, within one month of taking the policy, we will also give you a loan of five lakhs without interest.",
+  "pauses": [
+   31.6,
+   35.82
+  ]
+ },
+ {
+  "id": "L10",
+  "speaker": "buyer",
+  "start": 37.59,
+  "end": 39.19,
+  "text": "Is there life cover also?",
+  "pauses": []
+ },
+ {
+  "id": "L11",
+  "speaker": "agent",
+  "start": 39.85,
+  "end": 42.71,
+  "text": "Yes, there is a life cover of ten lakhs.",
+  "pauses": [
+   40.4,
+   41.9
+  ]
+ }
+]

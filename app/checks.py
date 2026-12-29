@@ -6,6 +6,7 @@ up the words behind each number, so every quote is real, and falls back to
 """
 import json
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -150,17 +151,20 @@ def _each(work, items) -> list:
 
 
 def _split_line(line: dict) -> list[tuple[dict, str]]:
-    """Cut a long turn into sentences. Each gets its likely time in the recording, with a second to spare on both sides."""
+    """Cut a long turn into sentences. Each ends at the pause nearest to its likely time, so clips neither overlap nor cut a word."""
     texts = pieces(line["text"], SHORTEST_LINE, 300)
     start, end = line.get("start"), line.get("end")
     if len(texts) < 2 or start is None or end is None:
         return [(line, text) for text in texts]
-    parts, total, before = [], sum(map(len, texts)), 0
+    parts, total, before, first = [], sum(map(len, texts)), 0, start
     for text in texts:
-        first = start + (end - start) * before / total
         before += len(text)
-        last = start + (end - start) * before / total
-        parts.append(({**line, "start": round(max(start, first - 1), 2), "end": round(min(end, last + 1), 2)}, text))
+        last = likely = start + (end - start) * before / total
+        near = [p for p in line.get("pauses") or [] if first + 0.5 < p < end - 0.5 and abs(p - likely) < 2.5]
+        if text is not texts[-1] and near:
+            last = min(near, key=lambda p: abs(p - likely))
+        parts.append(({**line, "start": round(first, 2), "end": round(last, 2)}, text))
+        first = last
     return parts
 
 
@@ -268,10 +272,13 @@ def _worked_out(facts: dict, returned: dict | None) -> str:
 def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[dict]:
     policy = _numbered({i: x["quote"] for i, x in clauses.items()})
 
+    times = Counter(x["quote"] for x in clauses.values())  # what stands on three pages or more is a page header
+
     def chosen_from(found):
         # The model sometimes lists the whole policy; then only its best passage means anything.
         listed = found["passages"] if len(found["passages"]) <= 8 else []
-        return list(dict.fromkeys(_under(clauses, i) for i in [found["best"], *listed] if i in clauses))
+        chosen = list(dict.fromkeys(_under(clauses, i) for i in [found["best"], *listed] if i in clauses))
+        return [i for i in chosen if times[clauses[i]["quote"]] < 3]
 
     def is_promise(promise):
         reply = ask(f"is_promise:{promise['id']}", prompts.IS_PROMISE, _brief(promise), prompts.IS_PROMISE_SCHEMA, think=True)
@@ -290,11 +297,14 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
         return passage if passage in fitting else None
 
     def compare(promise):
-        """The model reads the policy once or twice. We return a verdict and clause that a second reader confirmed."""
+        """The model reads the policy up to three times. We return a verdict and clause that a second reader confirmed."""
         # The policy comes first so that Sarvam can reuse it between questions.
         question = f"Policy:\n{policy}{sums}\n\nPromise:\n{_brief(promise)}"
         doubtful, unread, disputed, seen = False, False, False, None
-        for reading in (1, 2):
+        early = (promise["check"] in ("lock_in", "exit_loss") or _WANTS_OUT.search(promise["english"])) and not _OTHER_MONEY.search(promise["english"])
+        for reading in (1, 2, 3):
+            if reading == 3 and (doubtful or not unread):
+                break  # a third reading is only for a promise that the first two left open without doubting it
             found = ask(f"match:{promise['id']}:{reading}", prompts.MATCH, question, prompts.MATCH_SCHEMA)
             if not found:
                 doubtful = True
@@ -305,7 +315,8 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
             if not chosen:
                 unread = True  # a verdict without evidence says nothing
                 continue
-            seen = seen or clauses[chosen[0]]
+            if not seen or (early and not _on_leaving(seen["quote"])):
+                seen = clauses[next((i for i in chosen if early and _on_leaving(clauses[i]["quote"])), chosen[0])]
             if found["verdict"] == "unclear":
                 doubtful = True
                 continue
@@ -321,8 +332,7 @@ def _judge(ask, promises, clauses, facts, sums, all_pages_read, report) -> list[
                 if found["verdict"] == "differs" and doubtful:
                     break  # an earlier reading saw it another way
                 passage = second["passage"]
-                early = promise["check"] in ("lock_in", "exit_loss") or _WANTS_OUT.search(promise["english"])
-                if found["verdict"] == "differs" and early and not _OTHER_MONEY.search(promise["english"]):
+                if found["verdict"] == "differs" and early:
                     passage = clause_on_leaving(promise, reading, passage, chosen)
                     if passage is None:
                         unread = True  # for example only a clause on maturity; the next reading may find the right one

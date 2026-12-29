@@ -4,76 +4,103 @@
   "speaker": "agent",
   "start": 0.01,
   "end": 4.75,
-  "text": "નમસ્તે, હું Sample Life-માંથી બોલું છું. તમારા માટે એક સારો savings plan છે."
+  "text": "નમસ્તે, હું Sample Life-માંથી બોલું છું. તમારા માટે એક સારો savings plan છે.",
+  "pauses": [
+   0.81,
+   2.48
+  ]
  },
  {
   "id": "L2",
   "speaker": "buyer",
   "start": 5.27,
   "end": 7.23,
-  "text": "કહો પૈસા કેટલી વાર ભરવાના?"
+  "text": "કહો પૈસા કેટલી વાર ભરવાના?",
+  "pauses": []
  },
  {
   "id": "L3",
   "speaker": "agent",
   "start": 7.77,
   "end": 11.29,
-  "text": "બસ એક જ વાર 1,00,000 રૂપિયા ભરો, ફરી ભરવાના નથી."
+  "text": "બસ એક જ વાર 1,00,000 રૂપિયા ભરો, ફરી ભરવાના નથી.",
+  "pauses": [
+   10.05
+  ]
  },
  {
   "id": "L4",
   "speaker": "buyer",
   "start": 11.81,
   "end": 13.53,
-  "text": "અને પાછા કેટલા મળશે?"
+  "text": "અને પાછા કેટલા મળશે?",
+  "pauses": []
  },
  {
   "id": "L5",
   "speaker": "agent",
   "start": 14.09,
   "end": 16.77,
-  "text": "તમારા પૈસા double થઈ જશે એ પણ guaranteed."
+  "text": "તમારા પૈસા double થઈ જશે એ પણ guaranteed.",
+  "pauses": [
+   15.79
+  ]
  },
  {
   "id": "L6",
   "speaker": "buyer",
   "start": 17.31,
   "end": 19.51,
-  "text": "વચ્ચે પૈસાની જરૂર પડે તો."
+  "text": "વચ્ચે પૈસાની જરૂર પડે તો.",
+  "pauses": [
+   17.65
+  ]
  },
  {
   "id": "L7",
   "speaker": "agent",
   "start": 20.09,
   "end": 24.85,
-  "text": "જ્યારે જોઈએ ત્યારે આખા પૈસા ઉપાડી લો. 1 રૂપિયો પણ નહીં કપાય."
+  "text": "જ્યારે જોઈએ ત્યારે આખા પૈસા ઉપાડી લો. 1 રૂપિયો પણ નહીં કપાય.",
+  "pauses": [
+   21.47,
+   23.12
+  ]
  },
  {
   "id": "L8",
   "speaker": "buyer",
   "start": 25.43,
   "end": 26.75,
-  "text": "બીજો કોઈ ફાયદો છે?"
+  "text": "બીજો કોઈ ફાયદો છે?",
+  "pauses": []
  },
  {
   "id": "L9",
   "speaker": "agent",
   "start": 27.27,
   "end": 32.87,
-  "text": "હા, આ policy લો તો 1 મહિનામાં 5 લાખની વ્યાજ વગરની loan પણ આપીશું."
+  "text": "હા, આ policy લો તો 1 મહિનામાં 5 લાખની વ્યાજ વગરની loan પણ આપીશું.",
+  "pauses": [
+   27.79
+  ]
  },
  {
   "id": "L10",
   "speaker": "buyer",
   "start": 33.39,
   "end": 34.75,
-  "text": "Life cover પણ છે."
+  "text": "Life cover પણ છે.",
+  "pauses": []
  },
  {
   "id": "L11",
   "speaker": "agent",
   "start": 35.27,
   "end": 37.19,
-  "text": "હા, 10,00,000-નું life cover છે."
+  "text": "હા, 10,00,000-નું life cover છે.",
+  "pauses": [
+   35.66
+  ]
  }
 ]

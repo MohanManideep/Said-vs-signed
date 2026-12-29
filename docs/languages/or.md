@@ -72,6 +72,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | ବ୍ୟକ୍ତି |
 | 5 promises do not match | 5ଟି ପ୍ରତିଶ୍ରୁତି ମେଳ ଖାଉନାହିଁ |
 | We are not sure about 5 promises | 5ଟି ପ୍ରତିଶ୍ରୁତି ବିଷୟରେ ଆମେ ନିଶ୍ଚିତ ନୁହଁ |
+| Next | ଆଗକୁ |
+| Back | ପଛକୁ |
+| Check and send | ଦେଖି ପଠାନ୍ତୁ |
+| Change | ବଦଳାନ୍ତୁ |
+| Add more pages | ଆହୁରି ପୃଷ୍ଠା ଯୋଡ଼ନ୍ତୁ |
+| 5 pages | 5ଟି ପୃଷ୍ଠା |
+| Move earlier | ଆଗକୁ ଘୁଞ୍ଚାନ୍ତୁ |
+| Move later | ପଛକୁ ଘୁଞ୍ଚାନ୍ତୁ |
+| Remove | କାଢ଼ିଦିଅନ୍ତୁ |
+| Hide details | ତଥ୍ୟ ଲୁଚାନ୍ତୁ |
+| You can black out your name, phone number and policy number before anything leaves this device. | ଆପଣ ନିଜ ନାମ, ଫୋନ୍ ନମ୍ବର ଓ ପଲିସି ନମ୍ବର କଳା କରିପାରିବେ। କିଛି ପଠାଇବା ପୂର୍ବରୁ ଏହା ଏହି ଫୋନ୍‌ରେ ହିଁ ହୁଏ। |
+| Drag over anything you want to hide. | ଯାହା ଲୁଚାଇବେ, ତା ଉପରେ ଆଙ୍ଗୁଠି ଟାଣନ୍ତୁ। |
+| Undo | ଫେରାଇ ନିଅନ୍ତୁ |
+| Done | ହୋଇଗଲା |
+| Policy received | ପଲିସି ମିଳିବା ତାରିଖ |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | ମୁଁ ଯାହା ଦେଉଛି, Sarvam AI ତାହା ପଢ଼ିବ ଓ କପି ରଖିପାରେ, ଏହା ମୁଁ ଜାଣେ। ମୁଁ ସହମତ। |
+| Tick the box to agree first. | ପ୍ରଥମେ ସହମତି ଘରେ ଟିକ୍ କରନ୍ତୁ। |
+| [1] of [2] | [2]ଟିରୁ [1] |
+| Next promise | ପରବର୍ତ୍ତୀ ପ୍ରତିଶ୍ରୁତି |
+| What to do now | ଏବେ କ'ଣ କରିବେ |
+| Read the letter in your language | ଏହି ଚିଠି ଓଡ଼ିଆରେ ପଢ଼ନ୍ତୁ |
+| Found a mistake in this app, or need help with it? Write to us: | ଏହି ଆପ୍‌ରେ ଭୁଲ୍ ମିଳିଲା, କିମ୍ବା ସାହାଯ୍ୟ ଦରକାର? ଆମକୁ ଲେଖନ୍ତୁ: |
+| You pay | ଆପଣ ଦେବେ |
+| You are sure to get | ନିଶ୍ଚିତ ମିଳିବ |
+| If bonuses are paid | ବୋନସ୍ ମିଳିଲେ |
+| a year | ବର୍ଷକୁ |
 | This check is not complete | ଏହି ଯାଞ୍ଚ ଅଧୁରା ଅଛି |
 | Back to my own details | ମୋ ତଥ୍ୟକୁ ଫେରନ୍ତୁ |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | ଆପଣ ଯାହା କହନ୍ତି ବା ଟାଇପ୍ କରନ୍ତି, ତାହା Sarvam AI ପାଖକୁ ଯାଏ। ସେ କିଛି ସମୟ କପି ରଖିପାରେ ଓ ନିଜ ମଡେଲ୍ ଉନ୍ନତ କରିବାକୁ ବ୍ୟବହାର କରିପାରେ। ନାମ, ଫୋନ୍ ନମ୍ବର ଓ ପଲିସି ନମ୍ବର କୁହନ୍ତୁ ନାହିଁ। |
@@ -158,6 +184,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | ଏହି ଆପ୍‌ରେ ଭୁଲ୍ ମିଳିଲା? GitHub ରେ ଜଣାନ୍ତୁ। ସେଠାରେ ଲେଖା ଯେ କେହି ପଢ଼ିପାରିବେ, ତେଣୁ ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ଲେଖନ୍ତୁ ନାହିଁ: |
 | Write to us | ଆମକୁ ଲେଖନ୍ତୁ |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | ଏହା ଏକ ସ୍ୱାଧୀନ ହ୍ୟାକାଥନ୍ ପ୍ରୋଜେକ୍ଟ। କୌଣସି ବୀମା କମ୍ପାନୀ କିମ୍ବା IRDAI ସହ ଏହାର ସମ୍ପର୍କ ନାହିଁ। |
+
+## Letter and PDF pages in your language
+
+| English | Odia |
+| --- | --- |
+| What was said and what was signed | କୁହାଗଲା ଗୋଟିଏ, ଦସ୍ତଖତ ହେଲା ଆଉ ଗୋଟିଏରେ |
+| These pages are for you. Send the English pages to the company. | ଏହି ପୃଷ୍ଠାଗୁଡ଼ିକ ଆପଣଙ୍କ ପାଇଁ। କମ୍ପାନୀକୁ ଇଂରାଜୀ ପୃଷ୍ଠା ପଠାନ୍ତୁ। |
+| The agent said | ଏଜେଣ୍ଟ ଯାହା କହିଲେ |
+| You signed | ଆପଣ ଯେଉଁଥିରେ ଦସ୍ତଖତ କଲେ |
+| page {n} | ପୃଷ୍ଠା {n} |
+| You pay in all: {x} | ଆପଣ ମୋଟ ଦେବେ: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} ବର୍ଷ ପରେ ଗ୍ୟାରେଣ୍ଟି ସହ ମିଳିବ: {x}। ବର୍ଷକୁ ପ୍ରାୟ {r}%। |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | ବୋନସ୍ ମିଳିଲେ: {x}। ବର୍ଷକୁ ପ୍ରାୟ {r}%। ଏହାର ଗ୍ୟାରେଣ୍ଟି ନାହିଁ। |
+| To: The Grievance Officer [insurance company name and address] | ପ୍ରତି, ଅଭିଯୋଗ ଅଧିକାରୀ [ବୀମା କମ୍ପାନୀର ନାମ ଓ ଠିକଣା] |
+| Subject: Request to cancel policy number [policy number] | ବିଷୟ: ପଲିସି ନମ୍ବର [ପଲିସି ନମ୍ବର] ବାତିଲ୍ କରିବାକୁ ଅନୁରୋଧ |
+| Dear Sir or Madam, | ମହାଶୟ / ମହାଶୟା, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | ଏହି ପଲିସି ମୋତେ {date} ରେ ମିଳିଲା। ବାତିଲ୍ କରିବା ସମୟସୀମା ଭିତରେ ଏହାକୁ ବାତିଲ୍ କରି, ପଲିସିର ସର୍ତ୍ତ ଅନୁସାରେ ମୋ ପ୍ରିମିୟମ୍ ଫେରାଇବାକୁ ଅନୁରୋଧ କରୁଛି। |
+| [date you received the policy] | [ପଲିସି ମିଳିବା ତାରିଖ] |
+| The policy does not match what I was told when I bought it: | କିଣିବା ବେଳେ ମୋତେ ଯାହା କୁହାଯାଇଥିଲା, ପଲିସି ସହ ତାହା ମେଳ ଖାଉନାହିଁ: |
+| I was told | ମୋତେ କୁହାଯାଇଥିଲା |
+| The policy says | ପଲିସିରେ ଲେଖା ଅଛି |
+| I could not find this in the policy. | ଏହା ମୋତେ ପଲିସିରେ ମିଳିଲା ନାହିଁ। |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | ଏହି ଅନୁରୋଧ ମିଳିଛି ବୋଲି, କେତେ ଟଙ୍କା ଫେରିବ, କିଛି କଟିବ କି ନାହିଁ ଏବଂ କେଉଁ ତାରିଖରେ ଟଙ୍କା ମିଳିବ, ଦୟାକରି ଲିଖିତ ଭାବେ ଜଣାନ୍ତୁ। |
+| Yours faithfully, [your name] [phone number and address] | ଆପଣଙ୍କ ବିଶ୍ୱସ୍ତ,  [ଆପଣଙ୍କ ନାମ] [ଫୋନ୍ ନମ୍ବର ଓ ଠିକଣା] |
 
 ## Error messages
 

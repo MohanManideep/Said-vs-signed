@@ -73,6 +73,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | व्यक्ती |
 | 5 promises do not match | 5 आश्वासनं जुळत नाहीत |
 | We are not sure about 5 promises | 5 आश्वासनांबद्दल आम्हाला खात्री नाही |
+| Next | पुढे |
+| Back | मागे |
+| Check and send | पाहून पाठवा |
+| Change | बदला |
+| Add more pages | आणखी पानं जोडा |
+| 5 pages | 5 पानं |
+| Move earlier | आधी न्या |
+| Move later | नंतर न्या |
+| Remove | काढून टाका |
+| Hide details | माहिती लपवा |
+| You can black out your name, phone number and policy number before anything leaves this device. | तुम्ही तुमचं नाव, फोन नंबर आणि पॉलिसी नंबर काळा करू शकता. काहीही पाठवण्याआधी, हे याच फोनवर होतं. |
+| Drag over anything you want to hide. | जे लपवायचं आहे, त्यावर बोट ओढा. |
+| Undo | मागे घ्या |
+| Done | झालं |
+| Policy received | पॉलिसी मिळाल्याची तारीख |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | मी दिलेलं Sarvam AI वाचेल आणि प्रती ठेवू शकेल, हे मला माहीत आहे. मी सहमत आहे. |
+| Tick the box to agree first. | आधी सहमतीच्या चौकटीत टिक करा. |
+| [1] of [2] | [2] पैकी [1] |
+| Next promise | पुढचं आश्वासन |
+| What to do now | आता काय करायचं |
+| Read the letter in your language | हे पत्र मराठीत वाचा |
+| Found a mistake in this app, or need help with it? Write to us: | या अ‍ॅपमध्ये चूक सापडली, किंवा मदत हवी आहे? आम्हाला लिहा: |
+| You pay | तुम्ही भराल |
+| You are sure to get | नक्की मिळेल |
+| If bonuses are paid | बोनस मिळाला तर |
+| a year | वर्षाला |
 | This check is not complete | ही तपासणी अपूर्ण आहे |
 | Back to my own details | माझ्या माहितीकडे परत जा |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | तुम्ही जे बोलता किंवा टाइप करता, ते Sarvam AI कडे जातं. ते काही काळ प्रती ठेवू शकतात आणि आपली मॉडेल्स सुधारण्यासाठी वापरू शकतात. नाव, फोन नंबर आणि पॉलिसी नंबर सांगू नका. |
@@ -159,6 +185,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | या अ‍ॅपमध्ये चूक सापडली? GitHub वर सांगा. तिथं लिहिलेलं कोणीही वाचू शकतं, म्हणून खासगी माहिती लिहू नका: |
 | Write to us | आम्हाला लिहा |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | हा एक स्वतंत्र हॅकेथॉन प्रोजेक्ट आहे. कोणत्याही विमा कंपनीशी किंवा IRDAI शी याचा संबंध नाही. |
+
+## Letter and PDF pages in your language
+
+| English | Marathi |
+| --- | --- |
+| What was said and what was signed | सांगितलं एक, सही केली दुसऱ्यावर |
+| These pages are for you. Send the English pages to the company. | ही पानं तुमच्यासाठी आहेत. कंपनीला इंग्रजी पानं पाठवा. |
+| The agent said | एजंटने सांगितलं |
+| You signed | तुम्ही सही केली |
+| page {n} | पान {n} |
+| You pay in all: {x} | तुम्ही एकूण भराल: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} वर्षांनंतर गॅरंटीने मिळेल: {x}. वर्षाला सुमारे {r}%. |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | बोनस मिळाला तर: {x}. वर्षाला सुमारे {r}%. याची गॅरंटी नाही. |
+| To: The Grievance Officer [insurance company name and address] | प्रति, तक्रार अधिकारी [विमा कंपनीचं नाव आणि पत्ता] |
+| Subject: Request to cancel policy number [policy number] | विषय: पॉलिसी नंबर [पॉलिसी नंबर] रद्द करण्याची विनंती |
+| Dear Sir or Madam, | महोदय / महोदया, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | ही पॉलिसी मला {date} रोजी मिळाली. रद्द करण्याच्या मुदतीत ती रद्द करून, पॉलिसीच्या नियमांप्रमाणे माझा प्रीमियम परत करावा, ही विनंती. |
+| [date you received the policy] | [पॉलिसी मिळाल्याची तारीख] |
+| The policy does not match what I was told when I bought it: | विकत घेताना मला जे सांगितलं, ते पॉलिसीशी जुळत नाही: |
+| I was told | मला सांगितलं |
+| The policy says | पॉलिसीत लिहिलं आहे |
+| I could not find this in the policy. | हे मला पॉलिसीत सापडलं नाही. |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | ही विनंती मिळाल्याचं, परत मिळणारी रक्कम, काही कपात आणि पैसे देण्याची तारीख कृपया लेखी कळवा. |
+| Yours faithfully, [your name] [phone number and address] | आपला / आपली,  [तुमचं नाव] [फोन नंबर आणि पत्ता] |
 
 ## Error messages
 

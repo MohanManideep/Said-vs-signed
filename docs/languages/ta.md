@@ -73,6 +73,32 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Speaker | நபர் |
 | 5 promises do not match | 5 வாக்குறுதிகள் பொருந்தவில்லை |
 | We are not sure about 5 promises | 5 வாக்குறுதிகள் பற்றி எங்களுக்கு உறுதியாகத் தெரியவில்லை |
+| Next | அடுத்து |
+| Back | பின்னால் |
+| Check and send | பார்த்து அனுப்புங்கள் |
+| Change | மாற்றுங்கள் |
+| Add more pages | இன்னும் பக்கங்களைச் சேருங்கள் |
+| 5 pages | 5 பக்கங்கள் |
+| Move earlier | முன்னால் நகர்த்துங்கள் |
+| Move later | பின்னால் நகர்த்துங்கள் |
+| Remove | நீக்குங்கள் |
+| Hide details | விவரங்களை மறையுங்கள் |
+| You can black out your name, phone number and policy number before anything leaves this device. | உங்கள் பெயர், போன் எண், பாலிசி எண் மீது கறுப்பு பூசலாம். எதையும் அனுப்பும் முன், இந்த போனிலேயே அது நடக்கும். |
+| Drag over anything you want to hide. | மறைக்க வேண்டிய இடத்தின் மேல் விரலால் இழுங்கள். |
+| Undo | திரும்பப் பெறுங்கள் |
+| Done | முடிந்தது |
+| Policy received | பாலிசி கிடைத்த தேதி |
+| I agree that Sarvam AI reads what I add here, and I know it may keep copies. | நான் தருவதை Sarvam AI படிக்கும், நகல்களை வைத்திருக்கலாம் என்று எனக்குத் தெரியும். சம்மதிக்கிறேன். |
+| Tick the box to agree first. | முதலில் சம்மதப் பெட்டியில் டிக் செய்யுங்கள். |
+| [1] of [2] | [2]-இல் [1] |
+| Next promise | அடுத்த வாக்குறுதி |
+| What to do now | இப்போது என்ன செய்யலாம் |
+| Read the letter in your language | இந்தக் கடிதத்தைத் தமிழில் படியுங்கள் |
+| Found a mistake in this app, or need help with it? Write to us: | இந்த ஆப்பில் தவறு இருக்கிறதா, உதவி வேண்டுமா? எங்களுக்கு எழுதுங்கள்: |
+| You pay | நீங்கள் கட்டுவது |
+| You are sure to get | நிச்சயம் கிடைப்பது |
+| If bonuses are paid | போனஸ் கிடைத்தால் |
+| a year | ஆண்டுக்கு |
 | This check is not complete | இந்தச் சரிபார்ப்பு முழுமையாகவில்லை |
 | Back to my own details | என் விவரங்களுக்குத் திரும்புங்கள் |
 | What you say or type goes to Sarvam AI. It may keep copies for a time and use them to improve its models. Leave out names, phone numbers and policy numbers. | நீங்கள் சொல்வதும் டைப் செய்வதும் Sarvam AI-க்குச் செல்லும். அது சில காலம் நகல்களை வைத்திருக்கலாம், தன் மாடல்களை மேம்படுத்தப் பயன்படுத்தலாம். பெயர், போன் எண், பாலிசி எண் சொல்ல வேண்டாம். |
@@ -159,6 +185,30 @@ Claude wrote this wording. Please mark anything that sounds wrong or unnatural. 
 | Found a mistake in this app? Tell us on GitHub. Anyone can read it there, so leave out personal details: | இந்த ஆப்பில் தவறு கண்டீர்களா? GitHub-இல் சொல்லுங்கள். அங்கே எழுதுவதை யாரும் படிக்கலாம், அதனால் சொந்த விவரங்களை எழுதாதீர்கள்: |
 | Write to us | எங்களுக்கு எழுதுங்கள் |
 | This is an independent hackathon project. It is not connected to any insurance company or to IRDAI. | இது ஒரு தனிப்பட்ட ஹேக்கத்தான் திட்டம். எந்தக் காப்பீட்டு நிறுவனத்துடனும் IRDAI-யுடனும் தொடர்பில்லை. |
+
+## Letter and PDF pages in your language
+
+| English | Tamil |
+| --- | --- |
+| What was said and what was signed | சொன்னது ஒன்று, கையெழுத்திட்டது வேறு |
+| These pages are for you. Send the English pages to the company. | இந்தப் பக்கங்கள் உங்களுக்கு. நிறுவனத்துக்கு ஆங்கிலப் பக்கங்களை அனுப்புங்கள். |
+| The agent said | ஏஜென்ட் சொன்னது |
+| You signed | நீங்கள் கையெழுத்திட்டது |
+| page {n} | பக்கம் {n} |
+| You pay in all: {x} | நீங்கள் மொத்தம் கட்டுவது: {x} |
+| Guaranteed after {y} years: {x}. About {r}% a year. | {y} ஆண்டுகளுக்குப் பிறகு உத்தரவாதமாகக் கிடைப்பது: {x}. ஆண்டுக்கு சுமார் {r}%. |
+| If bonuses are paid: {x}. About {r}% a year. This is not guaranteed. | போனஸ் கிடைத்தால்: {x}. ஆண்டுக்கு சுமார் {r}%. இதற்கு உத்தரவாதம் இல்லை. |
+| To: The Grievance Officer [insurance company name and address] | பெறுநர்: குறைதீர்ப்பு அதிகாரி [காப்பீட்டு நிறுவனத்தின் பெயர், முகவரி] |
+| Subject: Request to cancel policy number [policy number] | பொருள்: பாலிசி எண் [பாலிசி எண்] ரத்து செய்யக் கோரிக்கை |
+| Dear Sir or Madam, | ஐயா / அம்மா, |
+| I received this policy on {date}. I ask you to cancel it within the free-look period and refund my premium under the policy terms. | இந்த பாலிசி எனக்கு {date} அன்று கிடைத்தது. ரத்து செய்யும் காலத்துக்குள் இதை ரத்து செய்து, பாலிசி விதிகளின்படி என் பிரீமியத்தைத் திருப்பித் தருமாறு கேட்டுக்கொள்கிறேன். |
+| [date you received the policy] | [பாலிசி கிடைத்த தேதி] |
+| The policy does not match what I was told when I bought it: | வாங்கும்போது எனக்குச் சொன்னது பாலிசியுடன் பொருந்தவில்லை: |
+| I was told | எனக்குச் சொன்னது |
+| The policy says | பாலிசியில் இருப்பது |
+| I could not find this in the policy. | இது பாலிசியில் எனக்குக் கிடைக்கவில்லை. |
+| Please confirm in writing that you received this request, the refund amount, any deductions, and the payment date. | இந்தக் கோரிக்கை கிடைத்ததையும், திருப்பித் தரும் தொகை, பிடித்தம், பணம் தரும் தேதி ஆகியவற்றையும் எழுத்து மூலம் தெரிவியுங்கள். |
+| Yours faithfully, [your name] [phone number and address] | இப்படிக்கு,  [உங்கள் பெயர்] [போன் எண், முகவரி] |
 
 ## Error messages
 
