@@ -140,3 +140,4 @@ A fifth review (9 of 10) named three last points:
 - The yearly return was sometimes left out although the policy had the figures. We could repeat it: the model often overlooked a plain "Premium: Rs. 25,000 per annum". Now it reads again with clearer instructions when a figure is missing. In a small test on the real model, six of six readings then worked. If a figure is still missing, the page says which one.
 - The shared summary of the sample begins by saying that it is made up.
 - The waiting screen says that the comparison usually takes one to two minutes.
+- On a computer the page you black out was too small to read. It now fills the box.

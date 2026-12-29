@@ -228,6 +228,7 @@ footer summary { padding: .4rem 0; }
   body { font-size: 1.125rem; }
   body > * { width: min(100% - 5rem, 84rem); }
   header { padding-block: 1.1rem; } .mark { font-size: 1.75rem; }
+  .cover canvas { display: block; width: min(100%, 46rem); max-height: none; } /* large enough to read what you cover; the box scrolls */
   h1 { font-size: 3.5rem; } :lang(te) h1, :lang(ml) h1, :lang(kn) h1, :lang(or) h1, :lang(ta) h1, :lang(bn) h1, :lang(gu) h1, :lang(pa) h1, :lang(hi) h1, :lang(mr) h1 { font-size: 3rem; }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 5rem; }
   .hero > * { grid-column: 1; }
